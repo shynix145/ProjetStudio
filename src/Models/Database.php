@@ -12,17 +12,12 @@ class Database{
 
     private function __construct()
     {
-        $host = '127.0.0.1';
-        $dbname = 'cours_mvc';
-        $user = 'root';
-        $pass = 'root';
-        $charset = 'utf8mb4';
-        $port = 8889;
+        // Récupère les paramètres depuis config/database.php
+        $config = require __DIR__ . '/../../config/database.php';
 
+        $dsn = "mysql:host={$config['host']};port={$config['port']};dbname={$config['dbname']};charset={$config['charset']}";
 
-        $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
-
-        $this->connexion = new PDO($dsn, $user, $pass, [
+        $this->connexion = new PDO($dsn, $config['user'], $config['pass'], [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ]);
