@@ -1,5 +1,7 @@
 CREATE DATABASE IF NOT EXISTS adopte_un_etudiant;
 USE adopte_un_etudiant;
+DROP TABLE IF EXISTS etudiant_competence;
+DROP TABLE IF EXISTS etudiant;
 
 CREATE TABLE specialite (
     id  INT AUTO_INCREMENT PRIMARY KEY,
@@ -7,12 +9,13 @@ CREATE TABLE specialite (
 );
 
 CREATE TABLE etudiant (
-    id            INT AUTO_INCREMENT PRIMARY KEY,
-    prenom        VARCHAR(100) NOT NULL,
-    nom           VARCHAR(100) NOT NULL,
-    contrat       VARCHAR(50) NOT NULL,
-    niveau        VARCHAR(2) NOT NULL, 
-    description   TEXT NOT NULL,
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    prenom VARCHAR(100) NOT NULL,
+    nom  VARCHAR(100) NOT NULL,
+    age INT NOT NULL,
+    contratVARCHAR(50) NOT NULL,
+    niveau VARCHAR(2) NOT NULL, 
+    description TEXT NOT NULL,
     portfolio_url VARCHAR(255) NOT NULL,
     linkedin_url  VARCHAR(255) NOT NULL,
     specialite_id INT NOT NULL,
