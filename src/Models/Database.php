@@ -13,11 +13,11 @@ class Database{
     private function __construct()
     {
         // Récupère les paramètres depuis config/database.php
-        $config = require __DIR__ . '/../../config/database.php';
+        require __DIR__ . '/../../config/database.php';
 
-        $dsn = "mysql:host={$config['host']};port={$config['port']};dbname={$config['dbname']};charset={$config['charset']}";
+        $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";
 
-        $this->connexion = new PDO($dsn, $config['user'], $config['pass'], [
+        $this->connexion = new PDO($dsn, $user, $pass, [
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
         ]);

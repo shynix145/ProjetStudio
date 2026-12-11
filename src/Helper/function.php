@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+function render(string $view, array $donnees = []): void
+{
+    extract($donnees);
+    // démarre la mise en mémoire tampon de sortie
+    ob_start();
+
+    // Inclut la vue
+    require_once __DIR__ . '/../Views/' . $view . '.php';
+
+    // Récupère le contenu mis en mémoire tampon et le nettoie
+    $content = ob_get_clean();
+
+    // Inclut le layout principal (en-tête + pied de page écrits une seule fois)
+    require_once __DIR__ . '/../Views/layout.php';
+}
+
+// Crée un objet de la classe $classe et le remplit avec une ligne de la base :
+// pour chaque colonne, on appelle le setter du même nom (titre -> setTitre)
+function hydrate(string $classe, array $ligne): object
+{
+    $objet = new $classe();
+    foreach ($ligne as $colonne => $valeur) {
+        $setter = 'set' . ucfirst($colonne);
+        if (method_exists($objet, $setter)) {
+            $objet->$setter($valeur);
+        }
+    }
+    return $objet;
+}
