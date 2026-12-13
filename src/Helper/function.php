@@ -24,7 +24,8 @@ function hydrate(string $classe, array $ligne): object
 {
     $objet = new $classe();
     foreach ($ligne as $colonne => $valeur) {
-        $setter = 'set' . ucfirst($colonne);
+        // portfolio_url -> setPortfoliourl (on enlève le _)
+        $setter = 'set' . str_replace('_', '', ucfirst($colonne));
         if (method_exists($objet, $setter)) {
             $objet->$setter($valeur);
         }
