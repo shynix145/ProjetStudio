@@ -17,6 +17,7 @@ CREATE TABLE etudiant (
     description TEXT NOT NULL,
     portfolio_url VARCHAR(255) NOT NULL,
     linkedin_url  VARCHAR(255) NOT NULL,
+    photo         VARCHAR(255) NOT NULL,
     specialite_id INT NOT NULL,
     FOREIGN KEY (specialite_id) REFERENCES specialite(id)
 );
@@ -39,15 +40,16 @@ INSERT INTO specialite (nom) VALUES
 ('Développement Web'),
 ('Général');
 
-INSERT INTO etudiant (prenom, nom, age, contrat, niveau, description, portfolio_url, linkedin_url, specialite_id) VALUES
+-- photo : chemin depuis le dossier public/ (les images sont dans public/images/)
+INSERT INTO etudiant (prenom, nom, age, contrat, niveau, description, portfolio_url, linkedin_url, photo, specialite_id) VALUES
 ('Léa','Gallou',19,'stage et alternance', 'B2', 'En B2 Création, je cherche un stage et une alternance pour ma B3.',
-    ' https://portfolio-lea-gallou.vercel.app/', 'https://www.linkedin.com/in/l%C3%A9a-gallou-9453623a6/', 1),
+    ' https://portfolio-lea-gallou.vercel.app/', 'https://www.linkedin.com/in/l%C3%A9a-gallou-9453623a6/', 'images/lea.jpg', 1),
 ('Adem', 'Merhom',19, 'stage et alternance', 'B2', 'En B2 Développement, je cherche un stage et une alternance pour ma B3.',
-    'portfolio-b2-seven.vercel.app', 'https://www.linkedin.com/in/adem-merhom-940012364/', 2),
+    'portfolio-b2-seven.vercel.app', 'https://www.linkedin.com/in/adem-merhom-940012364/', 'images/adem.jpg', 2),
 ('Léonin','Charron',20,'stage et alternance','B2', 'En B2 Développement, je cherche un stage et une alternance pour ma B3.',
-    'https://portefoliopoke.vercel.app/', 'https://www.linkedin.com/in/leonin-charron-308a873a5/', 2),
+    'https://portefoliopoke.vercel.app/', 'https://www.linkedin.com/in/leonin-charron-308a873a5/', 'images/leonin.jpg', 2),
 ('Rina', 'Andre',19, 'stage', 'B1', 'En B1, je cherche un stage.',
-    'https://exemple.fr/rina','https://exemple.fr/linkedin-rina', 3);
+    'https://exemple.fr/rina','https://exemple.fr/linkedin-rina', 'images/rina.jpg', 3);
 
 INSERT INTO competence (nom, type) VALUES
 ('Identité visuelle','competence'),  
