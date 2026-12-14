@@ -17,7 +17,6 @@ class EtudiantControllers
     {
         $etudiants = (new EtudiantRepository())->findAll();
 
-        // id de la spécialité => l'objet Specialite (nom + titre du badge)
         $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {
             $specialites[$specialite->getId()] = $specialite;

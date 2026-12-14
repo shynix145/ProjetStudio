@@ -20,7 +20,6 @@ class WizardControllers
         'marketing' => 'Marketing digital, communication et stratégie commerciales'
     ];
 
-    // Les projets dépendent du domaine choisi à l'étape 1
     private array $projets = [
         'dev' => [
             'refonte' => 'Refonte de site web',
@@ -81,7 +80,6 @@ class WizardControllers
         $contrat = $this->lire('contrat', $this->contrats);
         $niveau = $this->lire('niveau', $this->niveaux);
 
-        // Ce qui change selon l'étape : le champ, la liste de choix, la question...
         $cache = []; // réponses des étapes précédentes, renvoyées en champs cachés
         $icones = [];
         $questionPc = '';
@@ -124,7 +122,6 @@ class WizardControllers
             $sens = 'retour';
         }
 
-        // Bouton Retour : étape précédente avec les réponses déjà données
         $retour = '?url=accueil';
         if ($etape > 1) {
             $retour = '?url=wizard&sens=retour&etape=' . ($etape - 1);
@@ -133,7 +130,6 @@ class WizardControllers
             }
         }
 
-        // Bouton Valider : étape suivante, ou la page des résultats après l'étape 4
         $suivant = ['url' => 'resultats'];
         if ($etape < 4) {
             $suivant = ['url' => 'wizard', 'etape' => $etape + 1];
@@ -161,7 +157,6 @@ class WizardControllers
         $contrat = $this->lire('contrat', $this->contrats);
         $niveau = $this->lire('niveau', $this->niveaux);
 
-        // Domaine choisi => id des spécialités en base
         $specialites = [1];
         if ($domaine === 'dev') {
             $specialites = [2];
@@ -179,7 +174,6 @@ class WizardControllers
             $contratsOk = ['stage et alternance'];
         }
 
-        // On garde les 3 premiers profils qui correspondent
         $trouves = [];
         foreach ((new EtudiantRepository())->findAll() as $etudiant) {
             if (!in_array($etudiant->getSpecialiteId(), $specialites)) {
@@ -189,7 +183,6 @@ class WizardControllers
             if ($contratsOk && !in_array($etudiant->getContrat(), $contratsOk)) {
                 continue;
             }
-            // "Sans importance" : tous les niveaux sont acceptés
             if ($niveau !== 'tous' && $etudiant->getNiveau() !== $niveau) {
                 continue;
             }
@@ -199,8 +192,6 @@ class WizardControllers
             }
         }
 
-        // Mêmes données que la page des badges (EtudiantControllers) :
-        // id de la spécialité => l'objet Specialite ; id de l'étudiant => réseaux / compétences
         $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {
             $specialites[$specialite->getId()] = $specialite;

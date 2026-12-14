@@ -5,11 +5,13 @@
 $id = $etudiant->getId();
 $specialite = $specialites[$etudiant->getSpecialiteId()] ?? null;
 $titreBadge = $specialite ? ($specialite->getTitre() ?: $specialite->getNom()) : '';
-$mesCompetences = $competences[$id]['competences'] ?? [];
+[$competencesRecto, $competencesVerso] = repartirCompetences(
+    $competences[$id]['competences'] ?? [],
+    $specialite?->getTitre() === 'DEVELOPER'
+);
 $mesLogiciels = $competences[$id]['logiciels'] ?? [];
 $mesReseaux = $reseaux[$id] ?? [];
 ?>
-    <!-- la classe badge-X donne la couleur selon la spécialité -->
     <article class="badge badge-<?= e($etudiant->getSpecialiteId()) ?>" data-id="<?= e($id) ?>" data-prenom="<?= e($etudiant->getPrenom()) ?>">
         <!-- bout de lanière qui reste accroché quand on coupe (js/decoupe.js) -->
         <div class="badge-bout" aria-hidden="true"></div>
@@ -69,9 +71,9 @@ $mesReseaux = $reseaux[$id] ?? [];
                     </div>
                 </div>
 
-                <?php if ($mesCompetences): ?>
+                <?php if ($competencesRecto): ?>
                     <ul class="badge-competences">
-                        <?php foreach ($mesCompetences as $competence): ?>
+                        <?php foreach ($competencesRecto as $competence): ?>
                             <li><?= e($competence->getNom()) ?></li>
                         <?php endforeach; ?>
                     </ul>
@@ -89,6 +91,17 @@ $mesReseaux = $reseaux[$id] ?? [];
             <!-- ===== VERSO ===== -->
             <div class="badge-face badge-verso">
                 <p class="badge-description"><?= e($etudiant->getDescription()) ?></p>
+
+                <?php if ($competencesVerso): ?>
+                    <div class="badge-bloc">
+                        <h3 class="badge-bloc-titre">Mes compétences</h3>
+                        <ul class="badge-competences">
+                            <?php foreach ($competencesVerso as $competence): ?>
+                                <li><?= e($competence->getNom()) ?></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
                 <?php if ($mesReseaux): ?>
                     <div class="badge-bloc">
@@ -126,7 +139,7 @@ $mesReseaux = $reseaux[$id] ?? [];
                 <?php endif; ?>
             </div>
         </div>
-        </div><!-- /.badge-pendule -->
+        </div>
 
         <p class="badge-astuce">
             <span class="badge-astuce-mobile">Appuyez</span><span class="badge-astuce-pc">Survolez</span>

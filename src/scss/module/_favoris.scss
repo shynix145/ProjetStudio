@@ -1,7 +1,7 @@
 @use '../base' as *;
 
 // ============================================================
-// Page favoris (Views/Favoris/liste.php, js/favoris.js)
+// Page favoris (Views/Favoris/liste.php et detail.php)
 // Cartes compactes comme sur le Figma : photo à gauche,
 // ville / niveau / compétences / logiciels à droite.
 // ============================================================
@@ -17,7 +17,6 @@
     font-size: $taille-petit;
 }
 
-// Message après une action ("Léa a été retirée de vos favoris.")
 .favoris-message {
     width: fit-content;
     margin: 0 auto $espace-xl;
@@ -55,7 +54,6 @@
     max-width: $favori-largeur;
 }
 
-// Bouton × en haut à droite de la carte : retire le favori
 .favori-supprimer {
     position: absolute;
     top: $espace-s;

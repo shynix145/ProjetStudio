@@ -117,7 +117,6 @@
         font-size: var(--chiffre-etape);
         font-weight: $poids-moyen;
 
-        // trait vers l'étape suivante
         &::after {
             content: '';
             position: absolute;
@@ -133,7 +132,6 @@
         display: none;
     }
 
-    // étape passée : contour turquoise
     &__etape--faite &__rond,
     &__etape--courante &__rond {
         border-color: $couleur-turquoise;
@@ -143,7 +141,6 @@
         }
     }
 
-    // étape en cours : rond plein bleu
     &__etape--courante &__rond {
         background: $couleur-bleu;
         color: $couleur-blanc;
@@ -151,6 +148,23 @@
 
     &__etape--courante {
         font-weight: $poids-moyen;
+    }
+
+    // ----- Panneau (PC) : question + choix dans une carte blanche au halo rose -----
+    &__panneau {
+        display: contents;   // mobile : pas de panneau, les enfants restent dans le flux
+
+        @include pc {
+            display: block;
+            width: 100%;
+            max-width: $choix-zone-pc + 2 * $panneau-padding-pc;
+            margin-top: $wizard-ecart-pc;
+            padding: $espace-xxl $panneau-padding-pc $panneau-padding-pc;
+            border: $panneau-bordure;
+            border-radius: $rayon-l;
+            background: $couleur-blanc;
+            box-shadow: $panneau-halo;
+        }
     }
 
     // ----- Question -----
@@ -162,7 +176,7 @@
         font-weight: $poids-gras;
 
         @include pc {
-            margin: $wizard-ecart-pc 0;
+            margin: 0 0 $espace-xxxl;
             padding: 0;
             font-size: $taille-question-pc;
             text-align: center;
@@ -234,7 +248,6 @@
 
         @include pc { font-size: $taille-choix-pc; }
 
-        // texte décalé à droite quand une icône est présente
         &--icone {
             justify-content: flex-start;
             padding-left: $choix-texte-decalage;
@@ -338,7 +351,6 @@
         margin-top: auto;
         padding: $espace-xxxl $espace-xxl 37px;
 
-        // PC : boutons centrés sous les choix
         @include pc {
             justify-content: center;
             gap: $espace-xl;

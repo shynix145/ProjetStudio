@@ -1,4 +1,3 @@
-<!-- Page favoris : les talents "coupés" dans le swipe (gardés en session, FavorisControllers) -->
 <section class="favoris">
     <p class="favoris-intro">Retrouvez ici vos talents enregistrés.</p>
 
@@ -16,11 +15,13 @@
     <ul class="favoris-liste">
         <?php foreach ($etudiants as $etudiant):
             $id = $etudiant->getId();
-            $mesCompetences = array_slice($competences[$id]['competences'] ?? [], 0, 3);
+            [$mesCompetences] = repartirCompetences(
+                $competences[$id]['competences'] ?? [],
+                ($specialites[$etudiant->getSpecialiteId()] ?? null)?->getTitre() === 'DEVELOPER'
+            );
             $mesLogiciels = $competences[$id]['logiciels'] ?? [];
         ?>
             <li class="favori badge-<?= e($etudiant->getSpecialiteId()) ?>">
-                <!-- ouvre le badge complet : ?url=favori&id=... (FavorisControllers::show) -->
                 <a class="favori-carte" href="?url=favori&amp;id=<?= e($id) ?>"
                    aria-label="Voir le badge de <?= e($etudiant->getPrenom()) ?>">
                     <span class="favori-fente"></span>
@@ -79,7 +80,6 @@
                     </span>
                 </a>
 
-                <!-- supprimer ce favori : formulaire POST (FavorisControllers::retirer) -->
                 <form class="favori-supprimer-form" method="post" action="?url=favori-retirer">
                     <input type="hidden" name="id" value="<?= e($id) ?>">
                     <button type="submit" class="favori-supprimer"

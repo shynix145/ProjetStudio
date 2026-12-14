@@ -23,6 +23,7 @@
             <?php endforeach; ?>
         </ol>
 
+        <div class="wizard__panneau">
         <h2 class="wizard__question">
             <?php if ($questionPc !== ''): ?>
                 <span class="wizard__mobile"><?= e($question) ?></span>
@@ -56,6 +57,7 @@
                     </label>
                 </div>
             <?php endforeach; ?>
+        </div>
         </div>
 
         <div class="wizard__actions">

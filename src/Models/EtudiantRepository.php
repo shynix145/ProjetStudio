@@ -59,7 +59,6 @@ class EtudiantRepository
         }
         $query->execute();
 
-        // id => étudiant, puis on remet dans l'ordre demandé
         $parId = [];
         foreach ($query->fetchAll() as $ligne) {
             $parId[(int) $ligne['id']] = hydrate(Etudiant::class, $ligne);

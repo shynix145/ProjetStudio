@@ -12,12 +12,10 @@ const TOLERANCE = 14;       // px au-dessus / en dessous des pointillés qui com
 const message = document.querySelector('.swipe-message');
 let minuterieMessage = null;
 
-// Les pointillés du badge du centre (hors vue tableau), s'il y en a
 const ligneActive = () => document.querySelector(
     '.swipe:not(.swipe--tableau) .badge.est-actif:not(.est-coupe) .badge-decoupe'
 );
 
-// Le point (x, y) est-il sur les pointillés ?
 // La zone .badge-decoupe est plus large que les pointillés : on mesure depuis son centre.
 const surLaLigne = (zone, x, y) => {
     const rect = zone.getBoundingClientRect();
@@ -53,7 +51,6 @@ const couper = (badge) => {
             : 'Oups, le favori n\'a pas pu être enregistré.'))
         .catch(() => afficherMessage('Oups, le favori n\'a pas pu être enregistré.'));
 
-    // après la chute : une nouvelle lanière, la carte revient
     setTimeout(() => {
         badge.classList.remove('est-coupe');
         badge.classList.add('est-revenu');

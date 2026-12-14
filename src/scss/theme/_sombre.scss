@@ -2,7 +2,7 @@
 
 // ============================================================
 // Mode sombre : actif quand <html data-theme="sombre">
-// (bouton engrenage du header, voir js/theme.js)
+// (cookie posé par ThemeControllers)
 // On ne fait que remplacer des couleurs : la mise en page ne change pas.
 // ============================================================
 [data-theme='sombre'] {
@@ -53,7 +53,6 @@
         color: $couleur-noir;
     }
 
-    // Logiciels : carrés blancs, lettres noires
     .badge-logiciel-texte {
         color: $couleur-noir;
         background: $sombre-texte;
@@ -84,6 +83,10 @@
     .wizard {
         background: $sombre-fond;
         color: $sombre-texte;
+    }
+
+    .wizard__panneau {
+        background: $sombre-carte;
     }
 
     .wizard__bleu {

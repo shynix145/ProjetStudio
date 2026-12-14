@@ -1,6 +1,5 @@
 @use '../base' as *;
 
-// Le badge monte un peu au survol
 .badge {
     transition: transform $duree-transition;
 
@@ -9,7 +8,6 @@
     }
 }
 
-// Les boutons de l'accueil s'éclaircissent au survol / focus clavier
 .home__bouton {
     transition: background $duree-transition, color $duree-transition;
 

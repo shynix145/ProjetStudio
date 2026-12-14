@@ -31,7 +31,6 @@ class ReseauRepository
         return $reseaux;
     }
 
-    // Les réseaux d'un seul étudiant (pour une future page détail)
     public function findByEtudiant(int $etudiantId): array
     {
         $sql = 'SELECT * FROM reseau WHERE etudiant_id = :etudiant_id ORDER BY nom';

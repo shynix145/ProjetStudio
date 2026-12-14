@@ -8,7 +8,7 @@ body {
 
 body {
   font-family: "Manrope", sans-serif;
-  background: #f4f4f4;
+  background: #fff;
   color: #111;
 }
 
@@ -85,6 +85,9 @@ body {
 [data-theme=sombre] .wizard {
   background: #121212;
   color: #fff;
+}
+[data-theme=sombre] .wizard__panneau {
+  background: #1c1c1c;
 }
 [data-theme=sombre] .wizard__bleu {
   color: #4a8fc0;
@@ -723,7 +726,7 @@ main {
     overflow: visible;
   }
   .swipe-fil-cache {
-    fill: #f4f4f4;
+    fill: #fff;
   }
   .swipe-fil-trait {
     fill: none;
@@ -1035,6 +1038,22 @@ main {
 .wizard__etape--courante {
   font-weight: 500;
 }
+.wizard__panneau {
+  display: contents;
+}
+@media (min-width: 768px) {
+  .wizard__panneau {
+    display: block;
+    width: 100%;
+    max-width: 1218px;
+    margin-top: 72px;
+    padding: 28px 52px 52px;
+    border: 2px solid rgba(234, 165, 201, 0.9);
+    border-radius: 28px;
+    background: #fff;
+    box-shadow: 0 0 18px rgba(224, 42, 136, 0.35);
+  }
+}
 .wizard__question {
   grid-area: question;
   margin: 40px 0 40px;
@@ -1044,7 +1063,7 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__question {
-    margin: 72px 0;
+    margin: 0 0 40px;
     padding: 0;
     font-size: 2rem;
     text-align: center;

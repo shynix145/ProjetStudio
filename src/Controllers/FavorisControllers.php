@@ -16,7 +16,6 @@ require_once __DIR__ . '/../Helper/function.php';
 // dans public/index.php.
 class FavorisControllers
 {
-    // ?url=favoris : la liste des favoris
     public function index(): void
     {
         $etudiants = (new EtudiantRepository())->findByIds($this->lire());
@@ -30,7 +29,6 @@ class FavorisControllers
         ]);
     }
 
-    // ?url=favori&id=3 : le badge complet d'un étudiant (comme show() dans Bibliothèque)
     public function show(): void
     {
         $id = (int) ($_GET['id'] ?? 0);
@@ -57,7 +55,7 @@ class FavorisControllers
     {
         $id = $this->idEnvoye();
         if ($id === null) {
-            http_response_code(400);   // requête invalide
+            http_response_code(400);
             return;
         }
 
@@ -66,10 +64,9 @@ class FavorisControllers
             $favoris[] = $id;
             $_SESSION['favoris'] = $favoris;
         }
-        http_response_code(204);       // OK, rien à renvoyer
+        http_response_code(204);
     }
 
-    // POST ?url=favori-retirer : bouton × de la liste ou "Retirer des favoris" du badge
     public function retirer(): void
     {
         $id = $this->idEnvoye();
@@ -87,13 +84,11 @@ class FavorisControllers
         exit;
     }
 
-    // Les id en session (toujours des entiers)
     private function lire(): array
     {
         return array_map('intval', $_SESSION['favoris'] ?? []);
     }
 
-    // L'id envoyé en POST, s'il est valide et que l'étudiant existe ; sinon null
     private function idEnvoye(): ?int
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -114,7 +109,6 @@ class FavorisControllers
         return $message;
     }
 
-    // id de la spécialité => l'objet Specialite
     private function specialites(): array
     {
         $specialites = [];

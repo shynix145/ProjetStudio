@@ -1,4 +1,3 @@
-<!-- Carrousel : on fait défiler les badges de droite à gauche (voir js/swipe.js) -->
 <div class="swipe">
     <!-- PC : les badges pendent à un fil (le dessin cache le haut des lanières) -->
     <p class="swipe-consigne">Le talent vous intéresse ? <strong>Coupez le badge</strong> pour l'enregistrer !</p>
@@ -7,8 +6,6 @@
         <path class="swipe-fil-trait" d="M0 4 Q720 148 1440 4" />
     </svg>
 
-    <!-- Bouton swipe <-> tableau (voir js/swipe.js) -->
-    <!-- message après une découpe ("Léa est dans vos favoris") -->
     <p class="swipe-message" role="status" aria-live="polite"></p>
 
     <button type="button" class="swipe-vue" aria-pressed="false" aria-label="Afficher tous les profils en tableau">

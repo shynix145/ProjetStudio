@@ -1,11 +1,10 @@
-// Toutes les variables du projet sont ici (les autres dossiers les utilisent)
 
 // Couleurs
-$couleur-fond: #f4f4f4;
-$couleur-texte: #111;
 $couleur-blanc: #fff;
+$couleur-fond: $couleur-blanc;
+$couleur-texte: #111;
 $couleur-noir: #000;
-$couleur-ombre: rgba(0, 0, 0, .15);
+$couleur-ombre: rgba(0, 0, 0, 0.15);
 
 // Couleurs de la charte (maquette Figma)
 $couleur-rose: #e02a88;
@@ -13,7 +12,7 @@ $couleur-bleu: #1c4e6d;
 $couleur-turquoise: #50b9a8;
 $couleur-gris-clair: #d7d7d7;
 $couleur-gris-bordure: #b2b2b2;
-$teinte-selection: rgba(#eaa5c9, .14); // fond d'un choix sélectionné
+$teinte-selection: rgba(#eaa5c9, 0.14);
 
 // Mode sombre (maquette "dark") : voir theme/_sombre.scss
 $sombre-fond: #121212;
@@ -21,34 +20,36 @@ $sombre-carte: #1c1c1c;
 $sombre-texte: #fff;
 $sombre-bordure: #3d3d3d;
 $sombre-fente: #2e2e2e;
-$sombre-bleu: #4a8fc0;               // bleu éclairci : le bleu foncé ne se lit pas sur du noir
-$sombre-lueur: 0 0 40px rgba(255, 255, 255, .16); // halo blanc autour des cartes
+$sombre-bleu: #4a8fc0; // bleu éclairci : le bleu foncé ne se lit pas sur du noir
+$sombre-lueur: 0 0 40px rgba(255, 255, 255, 0.16);
 
 // Couleur du badge selon l'id de la spécialité en base
 $couleurs-specialite: (
-    1: $couleur-rose, // Création / Design / Marketing
-    2: $couleur-bleu, // Développement web
-    3: $couleur-turquoise // Général (provisoire)
+  1: $couleur-rose,
+  // Création / Design / Marketing
+  2: $couleur-bleu,
+  // Développement web
+  3: $couleur-turquoise, // Général (provisoire)
 );
-$opacite-teinte: .25; // fond derrière la photo
+$opacite-teinte: 0.25;
 
 // Typographie
-$police: 'Manrope', sans-serif;
+$police: "Manrope", sans-serif;
 $taille-titre: 2rem;
-$taille-texte: .9rem;
-$taille-petit: .8rem;
+$taille-texte: 0.9rem;
+$taille-petit: 0.8rem;
 $poids-leger: 300;
 $poids-gras: 700;
 $poids-tres-gras: 800;
 $poids-fin: 100;
 
 // Typographie de l'accueil (polices de la maquette, pas encore chargées)
-$police-texte: 'Agenda', 'Manrope', sans-serif;
-$taille-titre-accueil: 2.5rem;  // 40px
-$taille-logo: 6rem;             // 96px
-$taille-bouton: 1.25rem;        // 20px
-$interlettrage-titre: .1em;     // 4px sur 40px
-$interlettrage-logo: .2em;      // 19.2px sur 96px
+$police-texte: "Agenda", "Manrope", sans-serif;
+$taille-titre-accueil: 2.5rem;
+$taille-logo: 6rem;
+$taille-bouton: 1.25rem;
+$interlettrage-titre: 0.1em;
+$interlettrage-logo: 0.2em;
 $interligne-titre: 1.1;
 
 // Espacements
@@ -74,78 +75,83 @@ $largeur-badge: 340px;
 // Lanière + fente (mesures du Figma) : la lanière, droite, descend SUR la carte
 // et s'arrête au milieu de la fente, qui est dessinée dans le haut de la carte
 $sangle-largeur: 46px;
-$sangle-visible: 130px;          // partie de la lanière au-dessus de la carte
+$sangle-visible: 130px; // partie de la lanière au-dessus de la carte
 $fente-largeur: 80px;
 $fente-hauteur: 15px;
-$fente-dans-carte: 30px;         // distance entre le haut de la carte et la fente
-$sangle-hauteur: $sangle-visible + $fente-dans-carte + $fente-hauteur * .5;
-$fente-decalage: -$fente-hauteur * .5;              // la fente remonte sur le bout de la lanière
+$fente-dans-carte: 30px; // distance entre le haut de la carte et la fente
+$sangle-hauteur: $sangle-visible + $fente-dans-carte + $fente-hauteur * 0.5;
+$fente-decalage: -$fente-hauteur * 0.5; // la fente remonte sur le bout de la lanière
 $carte-decalage: -($fente-dans-carte + $fente-hauteur); // la carte remonte sous la lanière
-$carte-haut: $fente-dans-carte + $fente-hauteur + $espace-l; // espace sous la fente
+$carte-haut: $fente-dans-carte + $fente-hauteur + $espace-l;
 $niveau-taille: 56px;
 $ratio-photo: 1;
 $z-sangle: 2;
 $z-fente: 3;
 $taille-age: 1.4rem;
 $taille-titre-badge: 2.6rem;
-$taille-tag: .7rem;
+$taille-tag: 0.7rem;
 $logiciel-taille: 30px;
 $icone-ville: 14px;
 $bordure-verso: 3px;
 $perspective-carte: 1200px;
-$duree-retournement: .7s;
-$delai-survol: 0.4s;             // PC : temps de survol avant que la carte se retourne
+$duree-retournement: 0.7s;
+$delai-survol: 0.4s; // PC : temps de survol avant que la carte se retourne
 
 // Carrousel (swipe) : sur PC, les badges autour de celui du centre sont plus petits et floutés
-$swipe-echelle-cote: .82;
+$swipe-echelle-cote: 0.82;
 $swipe-flou-cote: 3px;
-$swipe-opacite-cote: .6;
-$swipe-ecart-pc: clamp(#{$espace-xxxl}, 12vw, 260px); // écart entre les badges : plus l'écran est large, plus ils s'écartent (3 badges visibles)
+$swipe-opacite-cote: 0.6;
+$swipe-ecart-pc: clamp(
+  #{$espace-xxxl},
+  12vw,
+  260px
+); // écart entre les badges : plus l'écran est large, plus ils s'écartent (3 badges visibles)
 $swipe-fleche-taille: 48px;
-$duree-swipe: .3s;
+$duree-swipe: 0.3s;
 
 // Balancement au swipe : le badge pend à sa lanière (réglages dans js/swipe.js)
 // la carte bascule autour de la fente, dont le centre est à cette hauteur
-$pivot-bascule: $fente-dans-carte + $fente-hauteur * .5;
-$duree-redressement: .5s;   // le badge qui quitte le centre revient droit
+$pivot-bascule: $fente-dans-carte + $fente-hauteur * 0.5;
+$duree-redressement: 0.5s; // le badge qui quitte le centre revient droit
 
 // Fil (PC) : les badges pendent à un fil courbé (mesures du Figma)
-$fil-hauteur: 80px;              // zone du dessin, en haut de la liste
-$fil-centre: 76px;               // le fil est au plus bas au centre (y = 76)
+$fil-hauteur: 80px; // zone du dessin, en haut de la liste
+$fil-centre: 76px; // le fil est au plus bas au centre (y = 76)
 $fil-epaisseur: 8px;
-$fil-sous-le-fil: 150px;         // lanière visible entre le fil et la carte (badge du centre)
-$fil-decoupe: 69px;              // pointillés "coupez ici" sous le fil
+$fil-sous-le-fil: 150px; // lanière visible entre le fil et la carte (badge du centre)
+$fil-decoupe: 69px; // pointillés "coupez ici" sous le fil
 $fil-decoupe-largeur: 100px;
-$fil-inclinaison-cote: 5deg;     // les badges sur les côtés penchent vers l'extérieur
-$sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $fente-dans-carte + $fente-hauteur * .5;
+$fil-inclinaison-cote: 5deg; // les badges sur les côtés penchent vers l'extérieur
+$sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $fente-dans-carte +
+  $fente-hauteur * 0.5;
 
 // Découpe : pointillés sur la lanière, la souris ou le doigt qui passe dessus coupe le badge
-$decoupe-haut: 45px;                           // mobile : distance depuis le haut de la lanière
-$decoupe-haut-pc: $fil-centre + $fil-decoupe;  // PC : juste sous le fil
-$decoupe-largeur: $fil-decoupe-largeur;        // longueur des pointillés
-$decoupe-zone-largeur: 260px;                  // zone où le doigt peut glisser sans faire défiler
+$decoupe-haut: 45px; // mobile : distance depuis le haut de la lanière
+$decoupe-haut-pc: $fil-centre + $fil-decoupe; // PC : juste sous le fil
+$decoupe-largeur: $fil-decoupe-largeur; // longueur des pointillés
+$decoupe-zone-largeur: 260px; // zone où le doigt peut glisser sans faire défiler
 $decoupe-zone-hauteur: 44px;
-$duree-chute: .9s;                             // à garder égal à DUREE_CHUTE (js/decoupe.js)
-$duree-retour-badge: .5s;
+$duree-chute: 0.9s; // à garder égal à DUREE_CHUTE (js/decoupe.js)
+$duree-retour-badge: 0.5s;
 
 // Vue tableau : les badges sont réduits (zoom) et rangés en grille
-$tableau-zoom: .45;              // mobile : 340px -> 153px (2 colonnes)
-$tableau-zoom-pc: .85;           // PC : 340px -> 289px (4 colonnes sur 1440px)
+$tableau-zoom: 0.45; // mobile : 340px -> 153px (2 colonnes)
+$tableau-zoom-pc: 0.85; // PC : 340px -> 289px (4 colonnes sur 1440px)
 $tableau-ecart: 12px;
 $tableau-ecart-pc: $espace-xxxl;
 $vue-bouton-taille: 40px;
 
 // Typographie du wizard (polices de la maquette, pas encore chargées)
-$police-choix: 'Lexend Deca', 'Manrope', sans-serif;
-$police-logo: 'Agenda', 'Manrope', sans-serif;
-$taille-question: 1.5rem;       // 24px
-$taille-question-pc: 2rem;      // 32px
-$taille-titre-wizard: 1.5rem;   // 24px
-$taille-titre-wizard-pc: 2.5rem; // 40px
-$taille-choix: 1rem;            // 16px
-$taille-choix-pc: 1.25rem;      // 20px
-$taille-bouton-wizard: .75rem;  // 12px
-$taille-nav: 2rem;              // 32px
+$police-choix: "Lexend Deca", "Manrope", sans-serif;
+$police-logo: "Agenda", "Manrope", sans-serif;
+$taille-question: 1.5rem;
+$taille-question-pc: 2rem;
+$taille-titre-wizard: 1.5rem;
+$taille-titre-wizard-pc: 2.5rem;
+$taille-choix: 1rem;
+$taille-choix-pc: 1.25rem;
+$taille-bouton-wizard: 0.75rem;
+$taille-nav: 2rem;
 $poids-moyen: 500;
 $poids-tres-gras-logo: 900;
 
@@ -158,8 +164,8 @@ $etape-ligne-pc: 68px;
 $etape-marge: 8px;
 $etape-marge-pc: 14px;
 $etape-trait: 2px;
-$etape-nom: .9375rem;           // 15px
-$etape-nom-pc: 1.25rem;         // 20px
+$etape-nom: 0.9375rem;
+$etape-nom-pc: 1.25rem;
 $etape-chiffre: 1rem;
 $etape-chiffre-pc: 2rem;
 $choix-liste-hauteur: 60px;
@@ -170,7 +176,7 @@ $choix-niveau-hauteur: 72px;
 $choix-largeur-max-pc: 478px;
 $choix-rayon: 23px;
 $choix-icone-decalage: 23px;
-$choix-texte-decalage: 71px;    // texte décalé quand il y a une icône
+$choix-texte-decalage: 71px; // texte décalé quand il y a une icône
 $coche-taille: 24px;
 $bouton-wizard-largeur: 90px;
 $bouton-wizard-hauteur: 35px;
@@ -180,34 +186,37 @@ $gap-grille-y: 19px;
 $gap-niveaux: 14px;
 $marge-pc: 69px;
 // Wizard sur PC (mesures du Figma, écran 1440px)
-$wizard-ecart-pc: 72px;          // espace étapes -> question -> choix -> boutons
-$choix-zone-pc: 1114px;          // largeur de la zone des choix (2 colonnes)
-$gap-choix-pc-x: 158px;          // écart entre les 2 colonnes
-$gap-choix-pc-y: 38px;           // écart entre les lignes
+$wizard-ecart-pc: 72px; // espace étapes -> question -> choix -> boutons
+$choix-zone-pc: 1114px; // largeur de la zone des choix (2 colonnes)
+$panneau-padding-pc: 52px; // panneau blanc autour de la question et des choix
+$panneau-bordure: 2px solid rgba(#eaa5c9, 0.9);
+$panneau-halo: 0 0 18px rgba($couleur-rose, 0.35);
+$gap-choix-pc-x: 158px; // écart entre les 2 colonnes
+$gap-choix-pc-y: 38px; // écart entre les lignes
 $bouton-wizard-largeur-pc: 140px;
 $bouton-wizard-hauteur-pc: 48px;
-$taille-bouton-wizard-pc: 1rem;  // 16px
-$echelle-icone-pc: 1.28;        // icônes 25px -> 32px sur PC
+$taille-bouton-wizard-pc: 1rem;
+$echelle-icone-pc: 1.28; // icônes 25px -> 32px sur PC
 $gap-nav-pc: 32px;
-$chemin-images: '../images/wizard/';
+$chemin-images: "../images/wizard/";
 
 // Dimensions de l'accueil
-$largeur-texte-accueil: 309px;  // largeur du bloc de texte sur mobile
+$largeur-texte-accueil: 309px;
 $largeur-texte-accueil-pc: 700px;
-$bouton-padding: $espace-s + 2px $espace-xl - 2px; // 10px 18px
+$bouton-padding: $espace-s + 2px $espace-xl - 2px;
 $hauteur-ecran: 100svh;
 
 // Breakpoint : au-dessus, on passe en version desktop
 $breakpoint-pc: 768px;
 
 // Animation
-$duree-transition: .2s;
+$duree-transition: 0.2s;
 $decalage-survol: -4px;
-$duree-slide: .4s;       // défilement d'une étape du wizard
+$duree-slide: 0.4s; // défilement d'une étape du wizard
 $decalage-slide: 60px;
 
 // Page favoris
 $favoris-largeur-max: 1100px;
-$favori-largeur: 300px;          // carte compacte (Figma : 295px)
+$favori-largeur: 300px; // carte compacte (Figma : 295px)
 $favori-detail-largeur-pc: 460px; // fenêtre du badge complet sur PC
-$favori-supprimer-taille: 30px;   // bouton × sur une carte favori
+$favori-supprimer-taille: 30px;

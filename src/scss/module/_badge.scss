@@ -2,7 +2,7 @@
 
 .badge {
     position: relative;                    // repère du bout de lanière (.badge-bout)
-    --decoupe-haut: #{$decoupe-haut};      // hauteur des pointillés sur la lanière
+    --decoupe-haut: #{$decoupe-haut};
     width: 100%;
     max-width: $largeur-badge;
     display: flex;
@@ -52,7 +52,6 @@
     z-index: $z-sangle; // au-dessus de la carte (z-index marche sur un élément flex)
 }
 
-// Fente noire du badge
 .badge-fente {
     width: $fente-largeur;
     height: $fente-hauteur;
@@ -125,7 +124,6 @@
     font-weight: $poids-gras;
 }
 
-// Prénom Nom surligné avec la teinte de la spécialité
 .badge-nom {
     background: linear-gradient(transparent 55%, var(--teinte) 55%);
 }
@@ -166,7 +164,6 @@
     }
 }
 
-// Ville en haut à gauche de la photo
 .badge-ville {
     position: absolute;
     top: $espace-s;
@@ -196,7 +193,6 @@
     background: var(--couleur);
 }
 
-// Colonne de droite : niveau + logiciels
 .badge-cote {
     display: flex;
     flex-direction: column;
@@ -247,7 +243,6 @@
     background: $couleur-noir;
 }
 
-// Étiquettes de compétences
 .badge-competences {
     list-style: none;
     margin: $espace-m 0 0;
@@ -277,7 +272,6 @@
     font-size: $taille-texte;
 }
 
-// Blocs "Mes réseaux", "Mon portfolio", "Contactez-moi !"
 .badge-bloc {
     margin-top: $espace-l;
     font-size: $taille-texte;
@@ -341,7 +335,6 @@
     touch-action: none;   // téléphone : le geste coupe au lieu de faire défiler
     cursor: crosshair;
 
-    // les pointillés visibles
     &::before {
         content: '';
         position: absolute;
@@ -386,7 +379,6 @@
     }
 }
 
-// La carte revient (nouvelle lanière) après la chute
 .badge.est-revenu .badge-pendule {
     animation: badge-retour $duree-retour-badge ease-out;
 }

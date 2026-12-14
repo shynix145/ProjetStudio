@@ -1,11 +1,9 @@
 <!DOCTYPE html>
-<!-- data-theme="sombre" : mode sombre choisi (cookie, voir ThemeControllers) -->
 <html lang="fr"<?= themeSombre() ? ' data-theme="sombre"' : '' ?>>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adopte un étudiant | <?= e($titre ?? '') ?></title>
-    <!-- Police de la charte La Manu -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700;800&display=swap">

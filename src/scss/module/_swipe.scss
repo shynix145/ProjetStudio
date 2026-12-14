@@ -203,7 +203,6 @@
         stroke-width: 1.8;
     }
 
-    // vue tableau active : carrés pleins
     &[aria-pressed='true'] svg {
         fill: currentColor;
     }
@@ -219,7 +218,6 @@
 // On garde le recto de la carte, sans lanière ni animation.
 // ============================================================
 .swipe.swipe--tableau {
-    // éléments du swipe inutiles en tableau
     .swipe-fil,
     .swipe-fleche,
     .badge-sangle,
@@ -253,7 +251,7 @@
             width: $largeur-badge;
             max-width: none;
             padding: 0;
-            zoom: $tableau-zoom;     // la carte entière est réduite
+            zoom: $tableau-zoom;
             scale: none;
             filter: none;
             opacity: 1;

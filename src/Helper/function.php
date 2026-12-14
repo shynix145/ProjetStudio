@@ -5,16 +5,12 @@ declare(strict_types=1);
 function render(string $view, array $donnees = []): void
 {
     extract($donnees);
-    // démarre la mise en mémoire tampon de sortie
     ob_start();
 
-    // Inclut la vue
     require_once __DIR__ . '/../Views/' . $view . '.php';
 
-    // Récupère le contenu mis en mémoire tampon et le nettoie
     $content = ob_get_clean();
 
-    // Inclut le layout principal 
     require_once __DIR__ . '/../Views/layout.php';
 }
 
@@ -42,14 +38,34 @@ function e(mixed $valeur): string
 function date_fr(string $date): string
 {
     $mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
-             'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+            'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
     $d = new DateTime($date);
 
     return $d->format('j') . ' ' . $mois[(int) $d->format('n') - 1] . ' ' . $d->format('Y');
 }
 
-// Mode sombre choisi ? (cookie posé par ThemeControllers)
 function themeSombre(): bool
 {
     return ($_COOKIE['theme'] ?? '') === 'sombre';
+}
+
+// Sépare les compétences entre le recto (3 au maximum) et le verso (le reste).
+// Développeurs : seulement Back-end et Front-end au recto.
+function repartirCompetences(array $competences, bool $estDev): array
+{
+    if ($estDev) {
+        $recto = [];
+        foreach (['Back-end', 'Front-end'] as $nom) {
+            foreach ($competences as $competence) {
+                if ($competence->getNom() === $nom) {
+                    $recto[] = $competence;
+                }
+            }
+        }
+    } else {
+        $recto = array_slice($competences, 0, 3);
+    }
+
+    $verso = array_values(array_filter($competences, fn($c) => !in_array($c, $recto, true)));
+    return [$recto, $verso];
 }

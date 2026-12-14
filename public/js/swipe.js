@@ -18,7 +18,7 @@ if (liste) {
     const originaux = [...liste.querySelectorAll('.badge')];
     const nb = originaux.length;
     const enBoucle = nb > 1 && liste.dataset.boucle !== 'non';
-    const series = Math.ceil(MIN_COTE / Math.max(nb, 1));   // séries de copies par côté
+    const series = Math.ceil(MIN_COTE / Math.max(nb, 1));
 
     if (enBoucle) {
         const copier = (badge) => {
@@ -35,7 +35,7 @@ if (liste) {
     }
 
     const badges = [...liste.querySelectorAll('.badge')];
-    const debut = enBoucle ? nb * series : 0;   // position du premier vrai badge
+    const debut = enBoucle ? nb * series : 0;
     const precedent = document.querySelector('.swipe-fleche--precedent');
     const suivant = document.querySelector('.swipe-fleche--suivant');
     let indexActif = debut;
@@ -47,7 +47,7 @@ if (liste) {
     // de s'arrêter, comme un swipe fait à la main.
     // ------------------------------------------------------------
     const DUREE_GLISSEMENT = 750;   // durée d'un passage au badge suivant (ms)
-    let glissement = null;          // animation en cours
+    let glissement = null;
 
     // accélère puis ralentit (courbe "ease-in-out")
     const adoucir = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -80,7 +80,6 @@ if (liste) {
         glissement = requestAnimationFrame(etape);
     };
 
-    // Fait glisser le badge n° index au centre
     const allerA = (index) => {
         const badge = badges[Math.max(0, Math.min(index, badges.length - 1))];
         if (!badge) return;
@@ -106,7 +105,6 @@ if (liste) {
         });
 
         if (meilleur !== indexActif) {
-            // le badge qui quitte le centre se remet sur son recto
             badges[indexActif]?.querySelector('.badge-carte')?.classList.remove('est-retourne');
         }
         indexActif = meilleur;
@@ -172,7 +170,6 @@ if (liste) {
         const dt = dernierTemps === null ? 1 / 60 : Math.min((temps - dernierTemps) / 1000, 1 / 30);
         dernierTemps = temps;
 
-        // plus de défilement depuis un moment : la liste est arrêtée
         if (performance.now() - dernierEvenement > 60) vitesseListe = 0;
 
         // la liste part vers la gauche → le bas du badge traîne vers la droite
@@ -182,7 +179,6 @@ if (liste) {
         angle = borner(angle + vitesse * dt, ANGLE_MAX);
         appliquer();
 
-        // presque immobile et liste arrêtée : on arrête la boucle
         if (vitesseListe === 0 && Math.abs(angle) < 0.02 && Math.abs(vitesse) < 0.05) {
             angle = 0;
             vitesse = 0;
@@ -257,16 +253,15 @@ if (liste) {
         cancelAnimationFrame(attente);
         attente = requestAnimationFrame(majActif);
         clearTimeout(finDefilement);
-        finDefilement = setTimeout(recaler, 150);   // défilement terminé
+        finDefilement = setTimeout(recaler, 150);
     });
     window.addEventListener('resize', majActif);
 
     precedent?.addEventListener('click', () => allerA(indexActif - 1));
     suivant?.addEventListener('click', () => allerA(indexActif + 1));
 
-    // Flèches du clavier
     document.addEventListener('keydown', (evenement) => {
-        if (enTableau()) return;   // pas de défilement en vue tableau
+        if (enTableau()) return;
         if (evenement.key === 'ArrowLeft') allerA(indexActif - 1);
         if (evenement.key === 'ArrowRight') allerA(indexActif + 1);
     });
@@ -280,7 +275,6 @@ if (liste) {
     const boutonVue = swipe?.querySelector('.swipe-vue');
     const enTableau = () => swipe?.classList.contains('swipe--tableau');
 
-    // place le badge n° index au centre, sans animation
     const centrer = (index) => {
         sansAnimation(() => {
             const rect = badges[index].getBoundingClientRect();
@@ -319,7 +313,6 @@ if (liste) {
         });
     });
 
-    // Au chargement : le premier vrai badge au centre
     sansAnimation(() => {
         const badge = badges[debut];
         const rect = badge.getBoundingClientRect();
