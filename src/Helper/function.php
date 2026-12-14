@@ -14,11 +14,10 @@ function render(string $view, array $donnees = []): void
     // Récupère le contenu mis en mémoire tampon et le nettoie
     $content = ob_get_clean();
 
-    // Inclut le layout principal (en-tête + pied de page écrits une seule fois)
+    // Inclut le layout principal 
     require_once __DIR__ . '/../Views/layout.php';
 }
 
-// Crée un objet de la classe $classe et le remplit avec une ligne de la base :
 // pour chaque colonne, on appelle le setter du même nom (titre -> setTitre)
 function hydrate(string $classe, array $ligne): object
 {
@@ -31,4 +30,10 @@ function hydrate(string $classe, array $ligne): object
         }
     }
     return $objet;
+}
+
+// Échappe un texte avant de l'afficher dans une vue (protection XSS)
+function e(mixed $valeur): string
+{
+    return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
 }
