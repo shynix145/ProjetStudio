@@ -1,10 +1,21 @@
 -- Active: 1770213399978@@127.0.0.1@8889
 CREATE DATABASE IF NOT EXISTS adopte_un_etudiant;
+
+
+
 USE adopte_un_etudiant;
 
+
+DROP TABLE IF EXISTS reseau;
+DROP TABLE IF EXISTS etudiant_competence;
+DROP TABLE IF EXISTS etudiant;
+DROP TABLE IF EXISTS competence;
+DROP TABLE IF EXISTS specialite;
+
 CREATE TABLE specialite (
-    id  INT AUTO_INCREMENT PRIMARY KEY,
-    nom VARCHAR(100) NOT NULL
+    id    INT AUTO_INCREMENT PRIMARY KEY,
+    nom   VARCHAR(100) NOT NULL,
+    titre VARCHAR(50)  NOT NULL DEFAULT ''   -- grand titre du badge : DESIGNER, DEVELOPER, MARKETING
 );
 
 CREATE TABLE etudiant (
@@ -12,10 +23,15 @@ CREATE TABLE etudiant (
     prenom VARCHAR(100) NOT NULL,
     nom  VARCHAR(100) NOT NULL,
     age INT NOT NULL,
+    ville VARCHAR(100) NOT NULL DEFAULT '',
     contrat VARCHAR(50) NOT NULL,
-    niveau VARCHAR(2) NOT NULL, 
+    duree_stage VARCHAR(50) NULL,               -- ex. "4 mois" (NULL si alternance seule)
+    date_disponibilite DATE NULL,               -- NULL = "Disponible maintenant !"
+    niveau VARCHAR(2) NOT NULL,
     description TEXT NOT NULL,
     portfolio_url VARCHAR(255) NOT NULL,
+    email     VARCHAR(255) NOT NULL DEFAULT '',
+    telephone VARCHAR(20)  NOT NULL DEFAULT '',
     linkedin_url  VARCHAR(255) NOT NULL,
     photo         VARCHAR(255) NOT NULL,
     specialite_id INT NOT NULL,
@@ -24,8 +40,9 @@ CREATE TABLE etudiant (
 
 CREATE TABLE competence (
     id   INT AUTO_INCREMENT PRIMARY KEY,
-    nom  VARCHAR(100) NOT NULL,
-    type VARCHAR(20) NOT NULL
+    nom   VARCHAR(100) NOT NULL,
+    type  VARCHAR(20) NOT NULL,
+    icone VARCHAR(255) NULL                     -- image du logiciel (Ps, Ai, Figma...), NULL pour une compétence
 );
 
 CREATE TABLE etudiant_competence (
@@ -35,10 +52,20 @@ CREATE TABLE etudiant_competence (
     FOREIGN KEY (competence_id) REFERENCES competence(id)
 );
 
-INSERT INTO specialite (nom) VALUES
-('Création/Design/Marketing Digital'),
-('Développement Web'),
-('Création/Design');
+-- "Mes réseaux" : un étudiant peut avoir plusieurs réseaux (Instagram, TikTok, X, LinkedIn...)
+CREATE TABLE reseau (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    nom         VARCHAR(50)  NOT NULL,
+    pseudo      VARCHAR(100) NOT NULL,
+    url         VARCHAR(255) NOT NULL,
+    etudiant_id INT NOT NULL,
+    FOREIGN KEY (etudiant_id) REFERENCES etudiant(id) ON DELETE CASCADE
+);
+
+INSERT INTO specialite (nom, titre) VALUES
+('Création/Design/Marketing Digital', 'DESIGNER'),
+('Développement Web', 'DEVELOPER'),
+('Création/Design', 'DESIGNER');
 
 -- photo : chemin depuis le dossier public/ (les images sont dans public/images/)
 INSERT INTO etudiant (prenom, nom, age, contrat, niveau, description, portfolio_url, linkedin_url, photo, specialite_id) VALUES
@@ -75,3 +102,37 @@ INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES
 (2, 5), (2, 6), (2, 8), (2, 10), (2, 11), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16),
 (3, 5), (3, 6), (3, 8), (3, 10), (3, 11), (3, 12), (3, 13), (3, 14), (3, 15), (3, 16),
 (4, 1), (4, 2), (4, 3), (4, 5), (4, 11), (4, 12), (4, 14);
+
+
+-- réseaux de chaque étudiant (etudiant_id = id de l'étudiant)
+-- pour l'instant : les LinkedIn déjà connus, ajouter Instagram / TikTok / X sur le même modèle
+INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
+('LinkedIn', 'Léa Gallou',      'https://www.linkedin.com/in/l%C3%A9a-gallou-9453623a6/', 1),
+('LinkedIn', 'Adem Merhom',     'https://www.linkedin.com/in/adem-merhom-940012364/',     2),
+('LinkedIn', 'Léonin Charron',  'https://www.linkedin.com/in/leonin-charron-308a873a5/',  3),
+('LinkedIn', 'Rina Andre',      'https://exemple.fr/linkedin-rina',                       4);
+
+-- ville, durée de stage, disponibilité, email, téléphone : à remplir pour chaque étudiant
+-- (en attendant : ville / email / téléphone vides, durée et date à NULL = "Disponible maintenant !")
+-- exemple :
+-- UPDATE etudiant SET ville = 'Chartres', duree_stage = '4 mois', date_disponibilite = '2026-04-27',
+--        email = 'prenom.nom@exemple.fr', telephone = '01.02.03.04.05' WHERE id = 1;
+
+-- icônes des logiciels (images à mettre dans public/images/logiciels/)
+-- exemple :
+-- UPDATE competence SET icone = 'images/logiciels/figma.svg' WHERE nom = 'Figma';
+
+
+-- ============================================================
+-- Base DÉJÀ créée ? Lancer seulement ces lignes dans phpMyAdmin
+-- ============================================================
+-- ALTER TABLE etudiant
+--     ADD ville              VARCHAR(100) NOT NULL DEFAULT '' AFTER age,
+--     ADD duree_stage        VARCHAR(50)  NULL     AFTER contrat,
+--     ADD date_disponibilite DATE         NULL     AFTER duree_stage,
+--     ADD email              VARCHAR(255) NOT NULL DEFAULT '' AFTER portfolio_url,
+--     ADD telephone          VARCHAR(20)  NOT NULL DEFAULT '' AFTER email;
+-- ALTER TABLE specialite ADD titre VARCHAR(50) NOT NULL DEFAULT '' AFTER nom;
+-- ALTER TABLE competence ADD icone VARCHAR(255) NULL AFTER type;
+-- UPDATE specialite SET titre = 'DESIGNER'  WHERE id IN (1, 3);
+-- UPDATE specialite SET titre = 'DEVELOPER' WHERE id = 2;

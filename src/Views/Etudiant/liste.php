@@ -18,6 +18,20 @@
                 <div class="badge-niveau"><?= e($etudiant->getNiveau()) ?></div>
             </div>
             <p class="badge-description"><?= e($etudiant->getDescription()) ?></p>
+
+            <?php if (!empty($reseaux[$etudiant->getId()])): ?>
+                <div class="badge-reseaux">
+                    <h3 class="badge-reseaux-titre">Mes réseaux</h3>
+                    <ul>
+                        <?php foreach ($reseaux[$etudiant->getId()] as $reseau): ?>
+                            <li>
+                                <?= e($reseau->getNom()) ?> :
+                                <a href="<?= e($reseau->getUrl()) ?>" target="_blank" rel="noopener"><?= e($reseau->getPseudo()) ?></a>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
         </div>
     </article>
 <?php endforeach; ?>

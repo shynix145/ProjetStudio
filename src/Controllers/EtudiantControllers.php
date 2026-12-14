@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Models\EtudiantRepository;
+use App\Models\ReseauRepository;
 use App\Models\SpecialiteRepository;
 
 require_once __DIR__ . '/../Helper/function.php';
@@ -21,9 +22,13 @@ class EtudiantControllers
             $noms[$specialite->getId()] = $specialite->getNom();
         }
 
+        // id de l'étudiant => ses réseaux (une seule requête pour tous)
+        $reseaux = (new ReseauRepository())->findAllParEtudiant();
+
         render('Etudiant/liste', [
             'etudiants' => $etudiants,
             'noms' => $noms,
+            'reseaux' => $reseaux,
             'titre' => 'Les badges'
         ]);
     }
