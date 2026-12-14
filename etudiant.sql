@@ -1,10 +1,6 @@
 -- Active: 1770213399978@@127.0.0.1@8889
 CREATE DATABASE IF NOT EXISTS adopte_un_etudiant;
-
-
-
 USE adopte_un_etudiant;
-
 
 DROP TABLE IF EXISTS reseau;
 DROP TABLE IF EXISTS etudiant_competence;

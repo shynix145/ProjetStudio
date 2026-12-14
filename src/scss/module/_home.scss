@@ -21,6 +21,25 @@
                 display: none;
             }
         }
+
+        // Mobile : un seul écran à la fois.
+        // Le choix est caché tant qu'on n'a pas cliqué sur "C'est parti !" (lien #choix)
+        &--choix {
+            display: none;
+
+            &:target {
+                display: flex;
+            }
+
+            @include pc {
+                display: flex;
+            }
+        }
+    }
+
+    // Quand #choix est affiché, on cache l'écran de bienvenue
+    &:has(.home__ecran--choix:target) .home__ecran--bienvenue {
+        display: none;
     }
 
     // Logo + trait : uniquement sur PC

@@ -5,11 +5,4 @@ main {
     display: block;
 }
 
-// Liste des badges : un badge par ligne et centré (mobile first)
-.liste-badges {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: $espace-xxxl;
-    padding: 0 $espace-l $espace-xxxl;
-}
+// La liste des badges est un carrousel horizontal : voir module/_swipe.scss

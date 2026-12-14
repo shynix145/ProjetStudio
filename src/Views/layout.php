@@ -4,9 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Adopte un étudiant | <?= e($titre ?? '') ?></title>
-    <link rel="stylesheet" href="css/style.css">
+    <!-- Police de la charte La Manu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;700;800&display=swap">
+    <!-- ?v=... change à chaque recompilation : le navigateur recharge la CSS au lieu de garder l'ancienne -->
+    <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../../public/css/style.css') ?>">
 </head>
 <body>
     <main><?= $content ?></main>
+    <script src="js/badge.js?v=<?= filemtime(__DIR__ . '/../../public/js/badge.js') ?>" defer></script>
+    <script src="js/swipe.js?v=<?= filemtime(__DIR__ . '/../../public/js/swipe.js') ?>" defer></script>
 </body>
 </html>

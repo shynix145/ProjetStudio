@@ -1,0 +1,103 @@
+@use '../base' as *;
+
+// ============================================================
+// Carrousel des badges : défilement de droite à gauche.
+// Le défilement est natif (doigt, trackpad) ; scroll-snap
+// aligne toujours un badge au centre.
+// ============================================================
+.swipe {
+    position: relative;
+}
+
+.liste-badges {
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;    // le swipe ne fait pas "page précédente" sur mobile
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    padding-bottom: $espace-xxxl;
+    scrollbar-width: none;             // Firefox : barre de défilement cachée
+
+    &::-webkit-scrollbar {
+        display: none;                 // Chrome / Safari
+    }
+
+    // Mobile : un badge = toute la largeur de l'écran
+    > .badge {
+        flex: 0 0 100%;
+        max-width: none;
+        padding: 0 $espace-l;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;      // un swipe = un badge, même si on swipe fort
+    }
+
+    .badge-carte,
+    .badge-astuce {
+        max-width: $largeur-badge;
+    }
+
+    // PC : plusieurs badges visibles, celui du centre est mis en avant
+    @include pc {
+        gap: $swipe-ecart-pc;
+        // marge pour que le premier et le dernier badge puissent être au centre
+        padding-inline: calc(50% - #{$largeur-badge} / 2);
+
+        > .badge {
+            flex: 0 0 $largeur-badge;
+            padding: 0;
+            transition: scale $duree-swipe, filter $duree-swipe, opacity $duree-swipe;
+
+            &:not(.est-actif) {
+                scale: $swipe-echelle-cote;
+                filter: blur($swipe-flou-cote);
+                opacity: $swipe-opacite-cote;
+                cursor: pointer;
+
+                // un badge sur le côté ne se retourne pas : un clic le ramène au centre
+                .badge-carte {
+                    pointer-events: none;
+                }
+            }
+        }
+    }
+}
+
+// Flèches précédent / suivant : uniquement sur PC (souris)
+.swipe-fleche {
+    display: none;
+}
+
+@media (hover: hover) and (min-width: $breakpoint-pc) {
+    .swipe-fleche {
+        position: absolute;
+        top: 50%;
+        z-index: 2;
+        width: $swipe-fleche-taille;
+        height: $swipe-fleche-taille;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 50%;
+        font-size: $taille-titre;
+        line-height: 1;
+        color: $couleur-blanc;
+        background: $couleur-bleu;
+        box-shadow: $ombre-carte;
+        cursor: pointer;
+        transform: translateY(-50%);
+
+        &:disabled {
+            opacity: .3;
+            cursor: default;
+        }
+
+        &--precedent {
+            left: $espace-xl;
+        }
+
+        &--suivant {
+            right: $espace-xl;
+        }
+    }
+}

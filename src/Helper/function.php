@@ -37,3 +37,13 @@ function e(mixed $valeur): string
 {
     return htmlspecialchars((string) $valeur, ENT_QUOTES, 'UTF-8');
 }
+
+// Date de la base (2026-04-27) -> texte français (27 avril 2026)
+function date_fr(string $date): string
+{
+    $mois = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin',
+             'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+    $d = new DateTime($date);
+
+    return $d->format('j') . ' ' . $mois[(int) $d->format('n') - 1] . ' ' . $d->format('Y');
+}

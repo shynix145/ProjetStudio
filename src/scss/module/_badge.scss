@@ -8,12 +8,46 @@
     align-items: center;
 }
 
-// Lanière : un trapèze avec clip-path
+// ============================================================
+// Balancement : tout le bloc (lanière + fente + carte) tourne autour
+// du haut de la lanière (--balancement), et la carte bascule en plus
+// autour de la fente (--bascule). Les angles viennent de js/swipe.js.
+// ============================================================
+.badge-pendule {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;           // accroché en haut de la lanière
+    rotate: var(--balancement, 0deg);
+    will-change: rotate;
+}
+
+.badge-fente {
+    rotate: var(--bascule, 0deg);      // la fente est le trou de la carte : elle suit la carte
+}
+
+.badge-carte {
+    transform-origin: 50% $pivot-bascule; // pivote autour de la fente
+    rotate: var(--bascule, 0deg);
+}
+
+// Seul le badge du centre se balance : celui qui quitte le centre
+// revient droit en douceur au lieu de se redresser d'un coup
+.badge:not(.est-actif) {
+    .badge-pendule,
+    .badge-fente,
+    .badge-carte {
+        transition: rotate $duree-redressement ease-out;
+    }
+}
+
+// Lanière : une bande droite qui passe par-dessus le haut de la carte
 .badge-sangle {
     width: $sangle-largeur;
     height: $sangle-hauteur;
     background: var(--couleur);
-    clip-path: $sangle-forme;
+    z-index: $z-sangle; // au-dessus de la carte (z-index marche sur un élément flex)
 }
 
 // Fente noire du badge
@@ -26,36 +60,93 @@
     z-index: $z-fente;
 }
 
+// ============================================================
+// Carte qui se retourne : recto et verso empilés dans la même case
+// de grille (la carte prend la hauteur de la face la plus haute)
+// ============================================================
 .badge-carte {
     width: 100%;
     margin-top: $carte-decalage;
-    padding: $espace-xxl $espace-xl $espace-xl;
+    display: grid;
+    perspective: $perspective-carte;
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: none;
+
+        .badge-face {
+            box-shadow: 0 0 0 $bordure-verso var(--couleur), $ombre-carte;
+        }
+    }
+}
+
+.badge-face {
+    grid-area: 1 / 1;
+    padding: $carte-haut $espace-xl $espace-xl; // le contenu commence sous la fente
     background: $couleur-blanc;
     border-radius: $rayon-l;
     box-shadow: $ombre-carte;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden; // Safari
+    transition: transform $duree-retournement;
 }
 
+.badge-verso {
+    transform: rotateY(180deg);
+    border: $bordure-verso solid var(--couleur);
+}
+
+// Carte retournée : au clic (classe ajoutée par js/badge.js)…
+.badge-carte.est-retourne {
+    .badge-recto { transform: rotateY(-180deg); }
+    .badge-verso { transform: rotateY(0); }
+}
+
+// …ou au survol sur PC (souris uniquement)
+@media (hover: hover) and (min-width: $breakpoint-pc) {
+    .badge-carte:hover {
+        .badge-recto { transform: rotateY(-180deg); }
+        .badge-verso { transform: rotateY(0); }
+    }
+}
+
+// ============================================================
+// RECTO
+// ============================================================
 .badge-entete {
     display: flex;
     justify-content: space-between;
+    align-items: baseline;
     font-weight: $poids-gras;
 }
 
+// Prénom Nom surligné avec la teinte de la spécialité
+.badge-nom {
+    background: linear-gradient(transparent 55%, var(--teinte) 55%);
+}
+
+.badge-age {
+    font-size: $taille-age;
+}
+
 .badge-titre {
-    margin: $espace-l 0;
-    font-size: $taille-titre;
+    margin: $espace-xs 0 $espace-m;
+    font-size: $taille-titre-badge;
     font-weight: $poids-leger;
+    line-height: 1;
     text-transform: uppercase;
     color: var(--couleur);
+    overflow-wrap: anywhere; // "Création/Design…" ne déborde pas
 }
 
 .badge-milieu {
     display: flex;
     gap: $espace-m;
-    align-items: flex-end;
+    align-items: flex-start;
 }
 
 .badge-photo {
+    position: relative;
     flex: 1;
     border: $bordure-photo solid var(--couleur);
     border-radius: $rayon-m;
@@ -70,6 +161,27 @@
     }
 }
 
+// Ville en haut à gauche de la photo
+.badge-ville {
+    position: absolute;
+    top: $espace-s;
+    left: $espace-s;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: $taille-petit;
+    font-weight: $poids-gras;
+    color: $couleur-blanc;
+    text-shadow: 0 1px 3px $couleur-ombre;
+
+    svg {
+        width: $icone-ville;
+        height: $icone-ville;
+        fill: currentColor;
+    }
+}
+
 .badge-recherche {
     margin: 0;
     padding: $espace-xs $espace-s;
@@ -77,6 +189,14 @@
     font-weight: $poids-gras;
     color: $couleur-blanc;
     background: var(--couleur);
+}
+
+// Colonne de droite : niveau + logiciels
+.badge-cote {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espace-s;
 }
 
 .badge-niveau {
@@ -90,13 +210,70 @@
     background: var(--couleur);
 }
 
+.badge-logiciels {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $espace-xs;
+
+    img,
+    .badge-logiciel-texte {
+        width: $logiciel-taille;
+        height: $logiciel-taille;
+        border-radius: $rayon-s;
+    }
+
+    img {
+        display: block;
+        object-fit: contain;
+    }
+}
+
+// Logiciel sans icône : carré noir avec 2 lettres (comme Ps / Ai)
+.badge-logiciel-texte {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: $taille-petit;
+    font-weight: $poids-gras;
+    color: $couleur-blanc;
+    background: $couleur-noir;
+}
+
+// Étiquettes de compétences
+.badge-competences {
+    list-style: none;
+    margin: $espace-m 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $espace-xs;
+
+    li {
+        padding: 2px $espace-s;
+        border: $bordure-fine solid $couleur-texte;
+        border-radius: $rayon-pilule;
+        font-size: $taille-tag;
+    }
+}
+
+.badge-dispo {
+    margin: $espace-m 0 0;
+    font-weight: $poids-gras;
+}
+
+// ============================================================
+// VERSO
+// ============================================================
 .badge-description {
     margin: $espace-l 0 0;
     font-size: $taille-texte;
 }
 
-// "Mes réseaux" : titre à la couleur de la spécialité, comme sur la maquette
-.badge-reseaux {
+// Blocs "Mes réseaux", "Mon portfolio", "Contactez-moi !"
+.badge-bloc {
     margin-top: $espace-l;
     font-size: $taille-texte;
 
@@ -108,12 +285,31 @@
 
     a {
         color: inherit;
+        overflow-wrap: anywhere;
     }
 }
 
-.badge-reseaux-titre {
-    margin: 0 0 0.25em;
-    font-size: inherit;
+.badge-bloc-titre {
+    margin: 0 0 .25em;
+    font-size: 1rem;
     font-weight: $poids-gras;
     color: var(--couleur);
+}
+
+// ============================================================
+// Phrase d'aide sous le badge
+// ============================================================
+.badge-astuce {
+    margin: $espace-m 0 0;
+    font-size: $taille-petit;
+    text-align: center;
+}
+
+.badge-astuce-pc {
+    display: none;
+}
+
+@media (hover: hover) and (min-width: $breakpoint-pc) {
+    .badge-astuce-mobile { display: none; }
+    .badge-astuce-pc { display: inline; }
 }

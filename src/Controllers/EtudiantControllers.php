@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\CompetenceRepository;
 use App\Models\EtudiantRepository;
 use App\Models\ReseauRepository;
 use App\Models\SpecialiteRepository;
@@ -16,19 +17,21 @@ class EtudiantControllers
     {
         $etudiants = (new EtudiantRepository())->findAll();
 
-        // id de la spécialité => son nom (évite un JOIN pour l'instant)
-        $noms = [];
+        // id de la spécialité => l'objet Specialite (nom + titre du badge)
+        $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {
-            $noms[$specialite->getId()] = $specialite->getNom();
+            $specialites[$specialite->getId()] = $specialite;
         }
 
-        // id de l'étudiant => ses réseaux (une seule requête pour tous)
+        // id de l'étudiant => ses réseaux / ses compétences et logiciels (une requête chacun pour tous)
         $reseaux = (new ReseauRepository())->findAllParEtudiant();
+        $competences = (new CompetenceRepository())->findAllParEtudiant();
 
         render('Etudiant/liste', [
             'etudiants' => $etudiants,
-            'noms' => $noms,
+            'specialites' => $specialites,
             'reseaux' => $reseaux,
+            'competences' => $competences,
             'titre' => 'Les badges'
         ]);
     }

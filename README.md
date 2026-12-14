@@ -122,11 +122,11 @@ sass --watch src/scss/main.scss public/css/style.css
 ## Fonctionnalités prévues
 
 **Téléphone**
-- Défilement des cartes de haut en bas, comme sur les réseaux sociaux
+- Défilement des cartes de droite a gauche, comme sur les réseaux sociaux
 - Un clic retourne la carte
 - Au verso : un bouton pour découvrir l'étudiant en détail
 
 **Ordinateur**
-- Défilement des cartes de haut en bas, comme sur les réseaux sociaux
+- Défilement des cartes de droite à gauche : le badge du centre est mis en avant, les autres sont floutés (flèches, touches ← → ou clic sur un badge)
 - Au survol, la carte se retourne
 - Au verso : un bouton pour découvrir l'étudiant en détail
