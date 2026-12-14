@@ -5,6 +5,22 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 14/12/2026 — Effet de glissement à chaque étape du wizard
+
+**Demande** : un effet « scroll » à chaque clic sur suivant. Chaque étape est une nouvelle page PHP, donc j'ai fait un **glissement en CSS** : le contenu de l'étape arrive de la droite quand on clique sur *valider*, et de la gauche quand on clique sur *Retour*. Pas de JavaScript.
+
+### Comment ça marche
+1. **`@keyframes`** (dans `_wizard.scss`) : `wizard-glisse-droite` et `wizard-glisse-gauche`. Seul le point de départ est écrit (`opacity: 0` + `translateX(±60px)`), le navigateur anime jusqu'à l'état normal de l'élément.
+2. **`animation`** sur `.wizard__form` : se joue **au chargement de la page**, donc à chaque étape. Le header et le titre ne bougent pas.
+3. **Le sens** : le lien *Retour* ajoute `&sens=retour` dans l'URL. Le contrôleur lit ce paramètre (`'retour'` ou `'suivant'` par défaut, sinon on ignore) et la vue ajoute la classe `wizard__form--retour` ou `wizard__form--suivant`.
+4. **Variables** : durée (`$duree-slide`) et distance (`$decalage-slide`) dans `base/_variables.scss`.
+5. **Accessibilité** : `@media (prefers-reduced-motion: reduce)` coupe l'animation pour ceux qui l'ont désactivée dans leur système.
+
+### Limite
+Ce n'est pas un vrai scroll : la page est rechargée à chaque étape. Un scroll fluide entre les 4 étapes demanderait de les mettre toutes sur la même page + du JavaScript (hors du cours).
+
+---
+
 ## 14/12/2026 — Le wizard (4 étapes, mobile + PC)
 
 **Source** : maquette Figma (frames `Wizard`, `Wizard(dev)`, `Wizard(market)`, `Wizard (designer)` et la version PC `Wizard` 1440px), lue avec le connecteur Figma. Branche : `adem-wizard`.

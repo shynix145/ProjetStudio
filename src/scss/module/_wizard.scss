@@ -117,6 +117,15 @@
         }
     }
 
+    // Glissement à chaque étape : "suivant" arrive de la droite, "retour" de la gauche
+    &__form--suivant {
+        animation: wizard-glisse-droite $duree-slide ease-out;
+    }
+
+    &__form--retour {
+        animation: wizard-glisse-gauche $duree-slide ease-out;
+    }
+
     // ----- Indicateur d'étapes -----
     &__etapes {
         grid-area: etapes;
@@ -391,6 +400,28 @@
             background: $couleur-rose;
             color: $couleur-blanc;
         }
+    }
+}
+
+// Animations du wizard (opacité + décalage horizontal)
+@keyframes wizard-glisse-droite {
+    from {
+        opacity: 0;
+        transform: translateX($decalage-slide);
+    }
+}
+
+@keyframes wizard-glisse-gauche {
+    from {
+        opacity: 0;
+        transform: translateX(-$decalage-slide);
+    }
+}
+
+// Pas d'animation pour les personnes qui l'ont désactivée dans leur système
+@media (prefers-reduced-motion: reduce) {
+    .wizard__form {
+        animation: none;
     }
 }
 

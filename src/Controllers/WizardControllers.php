@@ -116,10 +116,16 @@ class WizardControllers
             $cache = ['domaine' => $domaine, 'projet' => $projet, 'contrat' => $contrat];
         }
 
+        // Sens de la navigation : sert à choisir le côté d'où l'étape arrive (animation CSS)
+        $sens = 'suivant';
+        if (($_GET['sens'] ?? '') === 'retour') {
+            $sens = 'retour';
+        }
+
         // Bouton Retour : étape précédente avec les réponses déjà données
         $retour = '?url=accueil';
         if ($etape > 1) {
-            $retour = '?url=wizard&etape=' . ($etape - 1);
+            $retour = '?url=wizard&sens=retour&etape=' . ($etape - 1);
             foreach ($cache as $nom => $reponse) {
                 $retour .= '&' . $nom . '=' . $reponse;
             }
@@ -141,6 +147,7 @@ class WizardControllers
             'variante' => $variante,
             'icones' => $icones,
             'retour' => $retour,
+            'sens' => $sens,
             'champsCaches' => $suivant + $cache,
             'titre' => 'Trouvez votre étudiant parfait'
         ]);

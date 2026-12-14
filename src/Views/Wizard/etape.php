@@ -15,7 +15,7 @@
         <span class="wizard__pc">TROUVEZ VOTRE <strong class="wizard__bleu">ETUDIANT</strong> <strong class="wizard__rose">PARFAIT</strong> !</span>
     </h1>
 
-    <form class="wizard__form" method="get" action="">
+    <form class="wizard__form wizard__form--<?= $sens ?>" method="get" action="">
         <ol class="wizard__etapes">
             <?php foreach (['domaine', 'projet', 'contrat', 'niveau'] as $i => $nom): ?>
                 <?php

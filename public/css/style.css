@@ -339,6 +339,12 @@ main {
     padding: 40px 69px 0;
   }
 }
+.wizard__form--suivant {
+  animation: wizard-glisse-droite 0.4s ease-out;
+}
+.wizard__form--retour {
+  animation: wizard-glisse-gauche 0.4s ease-out;
+}
 .wizard__etapes {
   grid-area: etapes;
   display: flex;
@@ -628,6 +634,23 @@ main {
   color: #fff;
 }
 
+@keyframes wizard-glisse-droite {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+@keyframes wizard-glisse-gauche {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wizard__form {
+    animation: none;
+  }
+}
 .resultats {
   padding: 20px 16px 40px;
   text-align: center;
