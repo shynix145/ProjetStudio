@@ -1,0 +1,116 @@
+@use '../base' as *;
+
+// ============================================================
+// Mode sombre : actif quand <html data-theme="sombre">
+// (bouton engrenage du header, voir js/theme.js)
+// On ne fait que remplacer des couleurs : la mise en page ne change pas.
+// ============================================================
+[data-theme='sombre'] {
+    color-scheme: dark;
+
+    body {
+        background: $sombre-fond;
+        color: $sombre-texte;
+    }
+
+    // ----- Header -----
+    .entete {
+        background: $sombre-fond;
+    }
+
+    .entete__logo,
+    .entete__lien,
+    .entete__reglages {
+        color: $sombre-texte;
+    }
+
+    // ----- Badges -----
+    // Développement : bleu éclairci pour la lanière, le titre, le cadre photo...
+    .badge-2 {
+        --couleur: #{$sombre-bleu};
+        --teinte: #{rgba($sombre-bleu, $opacite-teinte)};
+    }
+
+    .badge-face {
+        background: $sombre-carte;
+        box-shadow: $sombre-lueur;
+    }
+
+    .badge-carte:focus-visible .badge-face {
+        box-shadow: 0 0 0 $bordure-verso var(--couleur), $sombre-lueur;
+    }
+
+    .badge-fente {
+        background: $sombre-fente;
+    }
+
+    // Logiciels : carrés blancs, lettres noires
+    .badge-logiciel-texte {
+        color: $couleur-noir;
+        background: $sombre-texte;
+    }
+
+    .badge-competences li {
+        border-color: $sombre-texte;
+    }
+
+    // ----- Swipe -----
+    .swipe-fil-cache {
+        fill: $sombre-fond;   // cache le haut des lanières avec la couleur du fond
+    }
+
+    .swipe-fil-trait {
+        stroke: $sombre-bleu;
+    }
+
+    .swipe-fleche {
+        background: $sombre-bleu;
+    }
+
+    .swipe-vue {
+        color: $sombre-texte;
+    }
+
+    // ----- Wizard -----
+    .wizard {
+        background: $sombre-fond;
+        color: $sombre-texte;
+    }
+
+    .wizard__bleu {
+        color: $sombre-bleu;
+    }
+
+    .wizard__rond,
+    .wizard__rond::after {
+        border-color: $sombre-bordure;
+    }
+
+    .wizard__etape--faite .wizard__rond,
+    .wizard__etape--courante .wizard__rond {
+        border-color: $couleur-turquoise;
+
+        &::after {
+            border-top-color: $couleur-turquoise;
+        }
+    }
+
+    .wizard__option {
+        background: $sombre-carte;
+        border-color: $sombre-bordure;
+        color: $sombre-texte;
+    }
+
+    .wizard__radio:checked + .wizard__option {
+        border-color: $couleur-rose;
+        background: rgba($couleur-rose, .18);
+    }
+
+    .wizard__icone {
+        color: $sombre-texte;
+    }
+
+    .wizard__radio:checked + .wizard__option .wizard__icone {
+        color: $couleur-rose;
+    }
+}

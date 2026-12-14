@@ -19,5 +19,6 @@ $liens = [
         <?php endforeach; ?>
     </nav>
 
-    <img class="entete__reglages" src="images/wizard/gear.svg" alt="Réglages">
+    <!-- Réglages : un clic bascule entre mode clair et mode sombre (js/theme.js) -->
+    <button type="button" class="entete__reglages" aria-pressed="false" aria-label="Activer le mode sombre"></button>
 </header>

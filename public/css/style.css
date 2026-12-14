@@ -27,6 +27,89 @@ body {
   --teinte: rgba(80, 185, 168, 0.25);
 }
 
+[data-theme=sombre] {
+  color-scheme: dark;
+}
+[data-theme=sombre] body {
+  background: #121212;
+  color: #fff;
+}
+[data-theme=sombre] .entete {
+  background: #121212;
+}
+[data-theme=sombre] .entete__logo,
+[data-theme=sombre] .entete__lien,
+[data-theme=sombre] .entete__reglages {
+  color: #fff;
+}
+[data-theme=sombre] .badge-2 {
+  --couleur: #4a8fc0;
+  --teinte: rgba(74, 143, 192, 0.25);
+}
+[data-theme=sombre] .badge-face {
+  background: #1c1c1c;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.16);
+}
+[data-theme=sombre] .badge-carte:focus-visible .badge-face {
+  box-shadow: 0 0 0 3px var(--couleur), 0 0 40px rgba(255, 255, 255, 0.16);
+}
+[data-theme=sombre] .badge-fente {
+  background: #2e2e2e;
+}
+[data-theme=sombre] .badge-logiciel-texte {
+  color: #000;
+  background: #fff;
+}
+[data-theme=sombre] .badge-competences li {
+  border-color: #fff;
+}
+[data-theme=sombre] .swipe-fil-cache {
+  fill: #121212;
+}
+[data-theme=sombre] .swipe-fil-trait {
+  stroke: #4a8fc0;
+}
+[data-theme=sombre] .swipe-fleche {
+  background: #4a8fc0;
+}
+[data-theme=sombre] .swipe-vue {
+  color: #fff;
+}
+[data-theme=sombre] .wizard {
+  background: #121212;
+  color: #fff;
+}
+[data-theme=sombre] .wizard__bleu {
+  color: #4a8fc0;
+}
+[data-theme=sombre] .wizard__rond,
+[data-theme=sombre] .wizard__rond::after {
+  border-color: #3d3d3d;
+}
+[data-theme=sombre] .wizard__etape--faite .wizard__rond,
+[data-theme=sombre] .wizard__etape--courante .wizard__rond {
+  border-color: #50b9a8;
+}
+[data-theme=sombre] .wizard__etape--faite .wizard__rond::after,
+[data-theme=sombre] .wizard__etape--courante .wizard__rond::after {
+  border-top-color: #50b9a8;
+}
+[data-theme=sombre] .wizard__option {
+  background: #1c1c1c;
+  border-color: #3d3d3d;
+  color: #fff;
+}
+[data-theme=sombre] .wizard__radio:checked + .wizard__option {
+  border-color: #e02a88;
+  background: rgba(224, 42, 136, 0.18);
+}
+[data-theme=sombre] .wizard__icone {
+  color: #fff;
+}
+[data-theme=sombre] .wizard__radio:checked + .wizard__option .wizard__icone {
+  color: #e02a88;
+}
+
 main {
   display: block;
 }
@@ -69,6 +152,17 @@ main {
 .entete__reglages {
   width: 41px;
   height: 41px;
+  padding: 0;
+  border: none;
+  color: #000;
+  cursor: pointer;
+  background: currentColor;
+  -webkit-mask: url("../images/wizard/gear.svg") center/contain no-repeat;
+  mask: url("../images/wizard/gear.svg") center/contain no-repeat;
+  transition: rotate 0.7s;
+}
+.entete__reglages[aria-pressed=true] {
+  rotate: 90deg;
 }
 @media (min-width: 768px) {
   .entete__reglages {

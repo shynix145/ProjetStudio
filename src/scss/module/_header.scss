@@ -41,9 +41,21 @@
         text-underline-offset: 6px;
     }
 
+    // Bouton réglages : l'engrenage est coloré avec "color" (masque SVG)
     &__reglages {
         width: 41px;
         height: 41px;
+        padding: 0;
+        border: none;
+        color: $couleur-noir;
+        cursor: pointer;
+        @include icone-masque('#{$chemin-images}gear.svg');
+        transition: rotate $duree-retournement;
+
+        // petit tour de l'engrenage quand le mode sombre est actif
+        &[aria-pressed='true'] {
+            rotate: 90deg;
+        }
 
         @include pc {
             justify-self: end;
