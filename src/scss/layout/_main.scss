@@ -1,7 +1,12 @@
 @use '../base' as *;
 
-// Mobile first : un badge par ligne et centré
+// Pleine largeur : chaque page gère son propre espacement
 main {
+    display: block;
+}
+
+// Liste des badges : un badge par ligne et centré (mobile first)
+.liste-badges {
     display: flex;
     flex-direction: column;
     align-items: center;

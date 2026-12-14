@@ -1,0 +1,8 @@
+@use 'variables' as *;
+
+// Mobile first : on écrit le mobile, puis on surcharge à partir du PC
+@mixin pc {
+    @media (min-width: $breakpoint-pc) {
+        @content;
+    }
+}

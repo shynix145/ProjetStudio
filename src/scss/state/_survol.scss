@@ -8,3 +8,14 @@
         transform: translateY($decalage-survol);
     }
 }
+
+// Les boutons de l'accueil s'éclaircissent au survol / focus clavier
+.home__bouton {
+    transition: background $duree-transition, color $duree-transition;
+
+    &:hover,
+    &:focus-visible {
+        background: $couleur-blanc;
+        color: $couleur-rose;
+    }
+}

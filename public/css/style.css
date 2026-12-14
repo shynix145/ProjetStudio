@@ -28,6 +28,10 @@ body {
 }
 
 main {
+  display: block;
+}
+
+.liste-badges {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -127,11 +131,96 @@ main {
   font-size: 0.9rem;
 }
 
+.home {
+  color: #fff;
+  text-align: center;
+}
+.home__ecran {
+  background: linear-gradient(to bottom, #e02a88, #1c4e6d);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+@media (min-width: 768px) {
+  .home__ecran--bienvenue {
+    display: none;
+  }
+}
+.home__logo {
+  display: none;
+  margin: 0 0 8px;
+  padding: 0 0 6px 0.2em;
+  border-bottom: 1px solid #fff;
+  font-size: 6rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .home__logo {
+    display: inline-block;
+  }
+}
+.home__titre {
+  max-width: 309px;
+  margin: 0 0 12px;
+  font-size: 2.5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+}
+@media (min-width: 768px) {
+  .home__titre {
+    max-width: 700px;
+  }
+}
+.home__texte {
+  max-width: 309px;
+  margin: 0 0 40px;
+  font-family: "Agenda", "Manrope", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 100;
+  color: #d7d7d7;
+}
+@media (min-width: 768px) {
+  .home__texte {
+    max-width: none;
+  }
+}
+.home__boutons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+.home__bouton {
+  padding: 10px 18px;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  font-family: "Agenda", "Manrope", sans-serif;
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 .badge {
   transition: transform 0.2s;
 }
 .badge:hover {
   transform: translateY(-4px);
+}
+
+.home__bouton {
+  transition: background 0.2s, color 0.2s;
+}
+.home__bouton:hover, .home__bouton:focus-visible {
+  background: #fff;
+  color: #e02a88;
 }
 
 /*# sourceMappingURL=style.css.map */
