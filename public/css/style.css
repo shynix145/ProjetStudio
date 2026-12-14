@@ -31,6 +31,51 @@ main {
   display: block;
 }
 
+.entete {
+  height: 69px;
+  padding: 8px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+}
+@media (min-width: 768px) {
+  .entete {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+}
+.entete__logo, .entete__lien {
+  font-family: "Agenda", "Manrope", sans-serif;
+  font-size: 2rem;
+  font-style: italic;
+  font-weight: 900;
+  color: #000;
+  text-decoration: none;
+}
+.entete__nav {
+  display: none;
+}
+@media (min-width: 768px) {
+  .entete__nav {
+    display: flex;
+    gap: 32px;
+  }
+}
+.entete__lien[aria-current=page] {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.entete__reglages {
+  width: 41px;
+  height: 41px;
+}
+@media (min-width: 768px) {
+  .entete__reglages {
+    justify-self: end;
+  }
+}
+
 .badge {
   width: 100%;
   max-width: 340px;
@@ -102,7 +147,7 @@ main {
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  transition: transform 0.6s;
+  transition: transform 0.7s;
 }
 
 .badge-verso {
@@ -118,6 +163,9 @@ main {
 }
 
 @media (hover: hover) and (min-width: 768px) {
+  .badge-carte:hover .badge-face {
+    transition-delay: 0.4s;
+  }
   .badge-carte:hover .badge-recto {
     transform: rotateY(-180deg);
   }
@@ -430,7 +478,7 @@ main {
 }
 @media (min-width: 768px) {
   .liste-badges {
-    gap: 40px;
+    gap: clamp(40px, 12vw, 260px);
     padding-inline: calc(50% - 340px / 2);
   }
   .liste-badges > .badge {
@@ -447,6 +495,70 @@ main {
   .liste-badges > .badge:not(.est-actif) .badge-carte {
     pointer-events: none;
   }
+}
+
+.swipe-consigne,
+.swipe-fil {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .swipe-consigne {
+    display: block;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+  .swipe-fil {
+    display: block;
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 80px;
+    z-index: 1;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .swipe-fil-cache {
+    fill: #f4f4f4;
+  }
+  .swipe-fil-trait {
+    fill: none;
+    stroke: #1c4e6d;
+    stroke-width: 8px;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .liste-badges > .badge {
+    transform-origin: 50% 0;
+  }
+  .liste-badges > .badge .badge-sangle {
+    height: 263.5px;
+  }
+  .liste-badges > .badge .badge-pendule {
+    transform-origin: 50% 76px;
+  }
+  .liste-badges > .badge.est-gauche {
+    --balancement: 5deg;
+  }
+  .liste-badges > .badge.est-droite {
+    --balancement: -5deg;
+  }
+  .liste-badges > .badge.est-actif .badge-sangle {
+    position: relative;
+  }
+  .liste-badges > .badge.est-actif .badge-sangle::after {
+    content: "";
+    position: absolute;
+    top: 145px;
+    left: 50%;
+    width: 100px;
+    border-top: 2px dashed #000;
+    transform: translateX(-50%);
+  }
+}
+.liste-badges.sans-transition .badge,
+.liste-badges.sans-transition .badge * {
+  transition: none !important;
 }
 
 .swipe-fleche {
@@ -484,6 +596,96 @@ main {
     right: 20px;
   }
 }
+.swipe-vue {
+  position: absolute;
+  top: 8px;
+  left: 16px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  padding: 6px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: #000;
+  cursor: pointer;
+}
+.swipe-vue svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.swipe-vue[aria-pressed=true] svg {
+  fill: currentColor;
+}
+@media (min-width: 768px) {
+  .swipe-vue {
+    top: 0;
+    left: 28px;
+  }
+}
+
+.swipe.swipe--tableau .swipe-fil,
+.swipe.swipe--tableau .swipe-fleche,
+.swipe.swipe--tableau .badge-sangle,
+.swipe.swipe--tableau .badge-fente,
+.swipe.swipe--tableau .badge-astuce,
+.swipe.swipe--tableau .badge-verso,
+.swipe.swipe--tableau .badge-niveau,
+.swipe.swipe--tableau .badge-recherche,
+.swipe.swipe--tableau .badge-dispo,
+.swipe.swipe--tableau .liste-badges > .badge.est-copie {
+  display: none;
+}
+.swipe.swipe--tableau .liste-badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(153px, 1fr));
+  justify-items: center;
+  gap: 12px;
+  overflow: visible;
+  scroll-snap-type: none;
+  padding: 52px 12px 40px;
+}
+@media (min-width: 768px) {
+  .swipe.swipe--tableau .liste-badges {
+    grid-template-columns: repeat(auto-fill, minmax(289px, 1fr));
+    gap: 40px;
+    padding: 56px 28px 40px;
+  }
+}
+.swipe.swipe--tableau .liste-badges > .badge {
+  flex: none;
+  width: 340px;
+  max-width: none;
+  padding: 0;
+  zoom: 0.45;
+  scale: none;
+  filter: none;
+  opacity: 1;
+  cursor: pointer;
+}
+@media (min-width: 768px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.85;
+  }
+}
+.swipe.swipe--tableau .badge-pendule,
+.swipe.swipe--tableau .badge-carte,
+.swipe.swipe--tableau .badge-fente {
+  rotate: none !important;
+}
+.swipe.swipe--tableau .badge-carte {
+  margin-top: 0;
+  pointer-events: auto;
+}
+.swipe.swipe--tableau .badge-face {
+  padding-top: 20px;
+  transform: none !important;
+  transition: none;
+}
+
 .wizard {
   --cercle: 36px;
   --ligne: 28px;
@@ -491,7 +693,7 @@ main {
   --nom-etape: 0.9375rem;
   --chiffre-etape: 1rem;
   --echelle: 1;
-  min-height: 100svh;
+  min-height: calc(100svh - 69px);
   display: flex;
   flex-direction: column;
   background: #fff;
@@ -505,45 +707,6 @@ main {
     --nom-etape: 1.25rem;
     --chiffre-etape: 2rem;
     --echelle: 1.28;
-  }
-}
-.wizard__entete {
-  height: 69px;
-  padding: 8px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-@media (min-width: 768px) {
-  .wizard__entete {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-  }
-}
-.wizard__logo, .wizard__lien {
-  font-family: "Agenda", "Manrope", sans-serif;
-  font-size: 2rem;
-  font-style: italic;
-  font-weight: 900;
-  color: #000;
-  text-decoration: none;
-}
-.wizard__nav {
-  display: none;
-}
-@media (min-width: 768px) {
-  .wizard__nav {
-    display: flex;
-    gap: 32px;
-  }
-}
-.wizard__reglages {
-  width: 41px;
-  height: 41px;
-}
-@media (min-width: 768px) {
-  .wizard__reglages {
-    justify-self: end;
   }
 }
 .wizard__titre {
@@ -588,10 +751,7 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__form {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    grid-template-areas: "question etapes" "choix choix" "actions actions";
-    align-content: start;
+    align-items: center;
     padding: 40px 69px 0;
   }
 }
@@ -611,7 +771,6 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__etapes {
-    justify-self: end;
     margin: 0;
   }
 }
@@ -671,11 +830,10 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__question {
-    margin: 0;
-    padding: 0 0 0 5px;
+    margin: 72px 0;
+    padding: 0;
     font-size: 2rem;
-    text-decoration: underline;
-    text-decoration-color: #50b9a8;
+    text-align: center;
   }
 }
 .wizard__choix {
@@ -685,9 +843,11 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__choix {
-    max-width: 497px;
-    margin-top: 40px;
-    padding: 0 0 0 19px;
+    width: 100%;
+    max-width: 1114px;
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 158px;
   }
 }
 .wizard__choix--liste {
@@ -695,12 +855,17 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__choix--liste {
-    gap: 40px;
+    gap: 38px 158px;
   }
 }
 .wizard__choix--grille {
   grid-template-columns: 1fr 1fr;
   gap: 19px 13px;
+}
+@media (min-width: 768px) {
+  .wizard__choix--grille {
+    gap: 38px 158px;
+  }
 }
 .wizard__choix--niveaux {
   grid-template-columns: repeat(3, 82px);
@@ -709,7 +874,8 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__choix--niveaux {
-    justify-content: start;
+    grid-template-columns: repeat(3, 82px);
+    gap: 14px;
   }
 }
 .wizard__radio {
@@ -862,9 +1028,10 @@ main {
 }
 @media (min-width: 768px) {
   .wizard__actions {
-    justify-content: flex-start;
+    justify-content: center;
     gap: 20px;
-    padding: 40px 0 40px 19px;
+    margin-top: 0;
+    padding: 72px 0 40px;
   }
 }
 .wizard__bouton {
@@ -880,6 +1047,13 @@ main {
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
+}
+@media (min-width: 768px) {
+  .wizard__bouton {
+    width: 140px;
+    height: 48px;
+    font-size: 1rem;
+  }
 }
 .wizard__bouton--retour {
   background: rgba(234, 165, 201, 0.14);

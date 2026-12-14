@@ -84,13 +84,14 @@ $logiciel-taille: 30px;
 $icone-ville: 14px;
 $bordure-verso: 3px;
 $perspective-carte: 1200px;
-$duree-retournement: .6s;
+$duree-retournement: .7s;
+$delai-survol: 0.4s;             // PC : temps de survol avant que la carte se retourne
 
 // Carrousel (swipe) : sur PC, les badges autour de celui du centre sont plus petits et floutés
 $swipe-echelle-cote: .82;
 $swipe-flou-cote: 3px;
 $swipe-opacite-cote: .6;
-$swipe-ecart-pc: $espace-xxxl;
+$swipe-ecart-pc: clamp(#{$espace-xxxl}, 12vw, 260px); // écart entre les badges : plus l'écran est large, plus ils s'écartent (3 badges visibles)
 $swipe-fleche-taille: 48px;
 $duree-swipe: .3s;
 
@@ -98,6 +99,23 @@ $duree-swipe: .3s;
 // la carte bascule autour de la fente, dont le centre est à cette hauteur
 $pivot-bascule: $fente-dans-carte + $fente-hauteur * .5;
 $duree-redressement: .5s;   // le badge qui quitte le centre revient droit
+
+// Fil (PC) : les badges pendent à un fil courbé (mesures du Figma)
+$fil-hauteur: 80px;              // zone du dessin, en haut de la liste
+$fil-centre: 76px;               // le fil est au plus bas au centre (y = 76)
+$fil-epaisseur: 8px;
+$fil-sous-le-fil: 150px;         // lanière visible entre le fil et la carte (badge du centre)
+$fil-decoupe: 69px;              // pointillés "coupez ici" sous le fil
+$fil-decoupe-largeur: 100px;
+$fil-inclinaison-cote: 5deg;     // les badges sur les côtés penchent vers l'extérieur
+$sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $fente-dans-carte + $fente-hauteur * .5;
+
+// Vue tableau : les badges sont réduits (zoom) et rangés en grille
+$tableau-zoom: .45;              // mobile : 340px -> 153px (2 colonnes)
+$tableau-zoom-pc: .85;           // PC : 340px -> 289px (4 colonnes sur 1440px)
+$tableau-ecart: 12px;
+$tableau-ecart-pc: $espace-xxxl;
+$vue-bouton-taille: 40px;
 
 // Typographie du wizard (polices de la maquette, pas encore chargées)
 $police-choix: 'Lexend Deca', 'Manrope', sans-serif;
@@ -143,6 +161,14 @@ $gap-grille-x: 13px;
 $gap-grille-y: 19px;
 $gap-niveaux: 14px;
 $marge-pc: 69px;
+// Wizard sur PC (mesures du Figma, écran 1440px)
+$wizard-ecart-pc: 72px;          // espace étapes -> question -> choix -> boutons
+$choix-zone-pc: 1114px;          // largeur de la zone des choix (2 colonnes)
+$gap-choix-pc-x: 158px;          // écart entre les 2 colonnes
+$gap-choix-pc-y: 38px;           // écart entre les lignes
+$bouton-wizard-largeur-pc: 140px;
+$bouton-wizard-hauteur-pc: 48px;
+$taille-bouton-wizard-pc: 1rem;  // 16px
 $echelle-icone-pc: 1.28;        // icônes 25px -> 32px sur PC
 $gap-nav-pc: 32px;
 $chemin-images: '../images/wizard/';

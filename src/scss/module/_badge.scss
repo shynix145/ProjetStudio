@@ -102,9 +102,12 @@
     .badge-verso { transform: rotateY(0); }
 }
 
-// …ou au survol sur PC (souris uniquement)
+// …ou au survol sur PC (souris uniquement) : la souris doit rester
+// $delai-survol sur la carte avant qu'elle se retourne.
+// Si on part avant, rien ne se passe ; en partant, elle revient tout de suite.
 @media (hover: hover) and (min-width: $breakpoint-pc) {
     .badge-carte:hover {
+        .badge-face { transition-delay: $delai-survol; }
         .badge-recto { transform: rotateY(-180deg); }
         .badge-verso { transform: rotateY(0); }
     }

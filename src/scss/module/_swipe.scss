@@ -62,6 +62,93 @@
     }
 }
 
+// ============================================================
+// Fil (PC) : un fil courbé traverse l'écran, les badges y pendent.
+// Le dessin remplit le dessus du fil avec la couleur du fond :
+// il cache le haut des lanières, qui semblent sortir du fil.
+// ============================================================
+.swipe-consigne,
+.swipe-fil {
+    display: none;
+}
+
+@include pc {
+    .swipe-consigne {
+        display: block;
+        margin-bottom: $espace-l;
+        text-align: center;
+    }
+
+    .swipe-fil {
+        display: block;
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: $fil-hauteur;
+        z-index: 1;              // au-dessus des lanières, sous les flèches
+        pointer-events: none;    // ne bloque pas les clics
+        overflow: visible;
+    }
+
+    .swipe-fil-cache {
+        fill: $couleur-fond;
+    }
+
+    .swipe-fil-trait {
+        fill: none;
+        stroke: $couleur-bleu;
+        stroke-width: $fil-epaisseur;
+        stroke-linecap: round;
+        vector-effect: non-scaling-stroke; // épaisseur constante même si le dessin est étiré
+    }
+
+    .liste-badges > .badge {
+        transform-origin: 50% 0; // les badges de côté rapetissent sans quitter le fil
+
+        // les lanières sont plus longues : leur haut passe derrière le fil
+        .badge-sangle {
+            height: $sangle-hauteur-pc;
+        }
+
+        // le badge pivote à l'endroit où la lanière sort du fil
+        .badge-pendule {
+            transform-origin: 50% $fil-centre;
+        }
+
+        // badges de côté : penchés vers l'extérieur, comme sur le Figma
+        &.est-gauche {
+            --balancement: #{$fil-inclinaison-cote};
+        }
+
+        &.est-droite {
+            --balancement: #{-$fil-inclinaison-cote};
+        }
+
+        // pointillés "coupez ici" sur la lanière du badge du centre
+        &.est-actif .badge-sangle {
+            position: relative;
+
+            &::after {
+                content: '';
+                position: absolute;
+                top: $fil-centre + $fil-decoupe;
+                left: 50%;
+                width: $fil-decoupe-largeur;
+                border-top: 2px dashed $couleur-noir;
+                transform: translateX(-50%);
+            }
+        }
+    }
+}
+
+// Saut invisible de la boucle (js/swipe.js) : aucune animation pendant le saut
+.liste-badges.sans-transition {
+    .badge,
+    .badge * {
+        transition: none !important;
+    }
+}
+
 // Flèches précédent / suivant : uniquement sur PC (souris)
 .swipe-fleche {
     display: none;
@@ -99,5 +186,110 @@
         &--suivant {
             right: $espace-xl;
         }
+    }
+}
+
+// ============================================================
+// Bouton swipe <-> tableau (icône 4 carrés, comme le Figma)
+// En haut à gauche, par-dessus la liste (ne décale pas le fil ni les badges)
+// ============================================================
+.swipe-vue {
+    position: absolute;
+    top: $espace-s;
+    left: $espace-l;
+    z-index: 3;
+    width: $vue-bouton-taille;
+    height: $vue-bouton-taille;
+    padding: $espace-xs;
+    border: none;
+    border-radius: $rayon-s;
+    background: none;
+    color: $couleur-noir;
+    cursor: pointer;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+    }
+
+    // vue tableau active : carrés pleins
+    &[aria-pressed='true'] svg {
+        fill: currentColor;
+    }
+
+    @include pc {
+        top: 0;
+        left: $espace-xxl;
+    }
+}
+
+// ============================================================
+// Vue tableau : tous les profils en grille, chacun une seule fois.
+// On garde le recto de la carte, sans lanière ni animation.
+// ============================================================
+.swipe.swipe--tableau {
+    // éléments du swipe inutiles en tableau
+    .swipe-fil,
+    .swipe-fleche,
+    .badge-sangle,
+    .badge-fente,
+    .badge-astuce,
+    .badge-verso,
+    .badge-niveau,
+    .badge-recherche,
+    .badge-dispo,
+    .liste-badges > .badge.est-copie {   // les copies de la boucle : pas de doublon
+        display: none;
+    }
+
+    .liste-badges {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax($largeur-badge * $tableau-zoom, 1fr));
+        justify-items: center;
+        gap: $tableau-ecart;
+        overflow: visible;
+        scroll-snap-type: none;
+        padding: $vue-bouton-taille + $espace-m $espace-m $espace-xxxl;
+
+        @include pc {
+            grid-template-columns: repeat(auto-fill, minmax($largeur-badge * $tableau-zoom-pc, 1fr));
+            gap: $tableau-ecart-pc;
+            padding: $vue-bouton-taille + $espace-l $espace-xxl $espace-xxxl;
+        }
+
+        > .badge {
+            flex: none;
+            width: $largeur-badge;
+            max-width: none;
+            padding: 0;
+            zoom: $tableau-zoom;     // la carte entière est réduite
+            scale: none;
+            filter: none;
+            opacity: 1;
+            cursor: pointer;
+
+            @include pc { zoom: $tableau-zoom-pc; }
+        }
+    }
+
+    // pas de balancement ni de retournement en tableau
+    .badge-pendule,
+    .badge-carte,
+    .badge-fente {
+        rotate: none !important;
+    }
+
+    .badge-carte {
+        margin-top: 0;
+        pointer-events: auto;
+    }
+
+    .badge-face {
+        padding-top: $espace-xl;
+        transform: none !important;
+        transition: none;
     }
 }

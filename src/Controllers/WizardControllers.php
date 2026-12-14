@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
+use App\Models\CompetenceRepository;
 use App\Models\EtudiantRepository;
 use App\Models\ReseauRepository;
 use App\Models\SpecialiteRepository;
@@ -196,16 +197,18 @@ class WizardControllers
             }
         }
 
-        // id de la spécialité => son nom ; id de l'étudiant => ses réseaux (comme pour les badges)
-        $noms = [];
+        // Mêmes données que la page des badges (EtudiantControllers) :
+        // id de la spécialité => l'objet Specialite ; id de l'étudiant => réseaux / compétences
+        $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {
-            $noms[$specialite->getId()] = $specialite->getNom();
+            $specialites[$specialite->getId()] = $specialite;
         }
 
         render('Wizard/resultats', [
             'etudiants' => $trouves,
-            'noms' => $noms,
+            'specialites' => $specialites,
             'reseaux' => (new ReseauRepository())->findAllParEtudiant(),
+            'competences' => (new CompetenceRepository())->findAllParEtudiant(),
             'titre' => 'Vos profils'
         ]);
     }

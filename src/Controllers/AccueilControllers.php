@@ -10,7 +10,10 @@ class AccueilControllers
 {
     public function index(): void
     {
-        render('Accueil/home',
-         ['titre' => 'Accueil']);
+        // l'accueil est un écran plein (dégradé) : pas d'en-tête
+        render('Accueil/home', [
+            'titre' => 'Accueil',
+            'sansEntete' => true,
+        ]);
     }
 }

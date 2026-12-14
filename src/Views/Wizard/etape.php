@@ -1,18 +1,8 @@
 <section class="wizard">
-    <header class="wizard__entete">
-        <a class="wizard__logo" href="?url=accueil">UPLY</a>
-        <nav class="wizard__nav">
-            <a class="wizard__lien" href="?url=badges">SWIPE</a>
-            <a class="wizard__lien" href="?url=wizard">WIZARD</a>
-            <a class="wizard__lien" href="?url=favoris">FAVORIS</a>
-        </nav>
-        <img class="wizard__reglages" src="images/wizard/gear.svg" alt="Réglages">
-    </header>
-
     <!-- Deux versions du titre mobile et PC (une seule est visible selon l'écran) -->
     <h1 class="wizard__titre">
         <span class="wizard__mobile">TROUVEZ VOTRE <strong class="wizard__bleu">FUTUR</strong><br><strong class="wizard__rose">TALENT</strong> !</span>
-        <span class="wizard__pc">TROUVEZ VOTRE <strong class="wizard__bleu">ETUDIANT</strong> <strong class="wizard__rose">PARFAIT</strong> !</span>
+        <span class="wizard__pc">TROUVEZ VOTRE <strong class="wizard__bleu">FUTUR</strong> <strong class="wizard__rose">TALENT</strong> !</span>
     </h1>
 
     <form class="wizard__form wizard__form--<?= $sens ?>" method="get" action="">
@@ -42,7 +32,6 @@
             <?php endif; ?>
         </h2>
 
-        <
         <?php foreach ($champsCaches as $nom => $reponse): ?>
             <input type="hidden" name="<?= e($nom) ?>" value="<?= e($reponse) ?>">
         <?php endforeach; ?>
