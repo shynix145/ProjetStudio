@@ -1,0 +1,10 @@
+@use '../base' as *;
+
+// Mobile first : un badge par ligne et centré
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espace-xxxl;
+    padding: 0 $espace-l $espace-xxxl;
+}

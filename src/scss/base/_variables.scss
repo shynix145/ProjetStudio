@@ -1,0 +1,57 @@
+// Toutes les variables du projet sont ici (les autres dossiers les utilisent)
+
+// Couleurs
+$couleur-fond: #f4f4f4;
+$couleur-texte: #111;
+$couleur-blanc: #fff;
+$couleur-noir: #000;
+$couleur-ombre: rgba(0, 0, 0, .15);
+
+// Couleur du badge selon l'id de la spécialité en base
+$couleurs-specialite: (
+    1: #e02a88, // Création / Design / Marketing
+    2: #1c4e6d, // Développement web
+    3: #50b9a8  // Général (provisoire)
+);
+$opacite-teinte: .25; // fond derrière la photo
+
+// Typographie
+$police: 'Manrope', sans-serif;
+$taille-titre: 2rem;
+$taille-texte: .9rem;
+$taille-petit: .8rem;
+$poids-leger: 300;
+$poids-gras: 700;
+
+// Espacements
+$espace-xs: 6px;
+$espace-s: 8px;
+$espace-m: 12px;
+$espace-l: 16px;
+$espace-xl: 20px;
+$espace-xxl: 28px;
+$espace-xxxl: 40px;
+
+// Arrondis, bordures, ombre
+$rayon-s: 7px;
+$rayon-m: 16px;
+$rayon-l: 28px;
+$bordure-photo: 3px;
+$ombre-carte: 0 10px 30px $couleur-ombre;
+
+// Dimensions du badge
+$largeur-badge: 340px;
+$sangle-largeur: 70px;
+$sangle-hauteur: 90px;
+$sangle-forme: polygon(0 0, 100% 0, 78% 100%, 22% 100%); // trapèze
+$fente-largeur: 80px;
+$fente-hauteur: 14px;
+$fente-decalage: -8px;
+$carte-decalage: -7px;
+$niveau-taille: 56px;
+$ratio-photo: 1;
+$z-fente: 1;
+
+// Animation
+$duree-transition: .2s;
+$decalage-survol: -4px;

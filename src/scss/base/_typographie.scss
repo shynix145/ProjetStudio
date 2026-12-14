@@ -1,0 +1,7 @@
+@use 'variables' as *;
+
+body {
+    font-family: $police;
+    background: $couleur-fond;
+    color: $couleur-texte;
+}

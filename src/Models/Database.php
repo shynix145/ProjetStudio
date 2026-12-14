@@ -12,7 +12,7 @@ class Database{
 
     private function __construct()
     {
-        // Récupère les paramètres depuis config/database.php
+        
         require __DIR__ . '/../../config/database.php';
 
         $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=$charset";

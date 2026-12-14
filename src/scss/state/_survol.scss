@@ -1,0 +1,10 @@
+@use '../base' as *;
+
+// Le badge monte un peu au survol
+.badge {
+    transition: transform $duree-transition;
+
+    &:hover {
+        transform: translateY($decalage-survol);
+    }
+}

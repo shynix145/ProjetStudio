@@ -1,0 +1,96 @@
+@use '../base' as *;
+
+.badge {
+    width: 100%;
+    max-width: $largeur-badge;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+// Lanière : un trapèze avec clip-path
+.badge-sangle {
+    width: $sangle-largeur;
+    height: $sangle-hauteur;
+    background: var(--couleur);
+    clip-path: $sangle-forme;
+}
+
+// Fente noire du badge
+.badge-fente {
+    width: $fente-largeur;
+    height: $fente-hauteur;
+    background: $couleur-noir;
+    border-radius: $rayon-s;
+    margin-top: $fente-decalage;
+    z-index: $z-fente;
+}
+
+.badge-carte {
+    width: 100%;
+    margin-top: $carte-decalage;
+    padding: $espace-xxl $espace-xl $espace-xl;
+    background: $couleur-blanc;
+    border-radius: $rayon-l;
+    box-shadow: $ombre-carte;
+}
+
+.badge-entete {
+    display: flex;
+    justify-content: space-between;
+    font-weight: $poids-gras;
+}
+
+.badge-titre {
+    margin: $espace-l 0;
+    font-size: $taille-titre;
+    font-weight: $poids-leger;
+    text-transform: uppercase;
+    color: var(--couleur);
+}
+
+.badge-milieu {
+    display: flex;
+    gap: $espace-m;
+    align-items: flex-end;
+}
+
+.badge-photo {
+    flex: 1;
+    border: $bordure-photo solid var(--couleur);
+    border-radius: $rayon-m;
+    overflow: hidden;
+    background: var(--teinte);
+
+    img {
+        display: block;
+        width: 100%;
+        aspect-ratio: $ratio-photo;
+        object-fit: cover;
+    }
+}
+
+.badge-recherche {
+    margin: 0;
+    padding: $espace-xs $espace-s;
+    font-size: $taille-petit;
+    font-weight: $poids-gras;
+    color: $couleur-blanc;
+    background: var(--couleur);
+}
+
+.badge-niveau {
+    width: $niveau-taille;
+    height: $niveau-taille;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: $poids-gras;
+    color: $couleur-blanc;
+    background: var(--couleur);
+}
+
+.badge-description {
+    margin: $espace-l 0 0;
+    font-size: $taille-texte;
+}
