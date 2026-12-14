@@ -54,7 +54,8 @@ class WizardControllers
         'inconnu' => 'Je ne sais pas'
     ];
 
-    private array $niveaux = ['B1' => 'B1', 'B2' => 'B2', 'B3' => 'B3'];
+    // 'tous' = Sans importance : on ne filtre pas sur le niveau
+    private array $niveaux = ['B1' => 'B1', 'B2' => 'B2', 'B3' => 'B3', 'tous' => 'Sans importance'];
 
     // Lit une réponse dans l'URL ; si elle est absente ou invalide, on prend le 1er choix
     // (on n'accepte que les valeurs de la liste : l'URL peut être modifiée par n'importe qui)
@@ -188,7 +189,8 @@ class WizardControllers
             if ($contratsOk && !in_array($etudiant->getContrat(), $contratsOk)) {
                 continue;
             }
-            if ($etudiant->getNiveau() !== $niveau) {
+            // "Sans importance" : tous les niveaux sont acceptés
+            if ($niveau !== 'tous' && $etudiant->getNiveau() !== $niveau) {
                 continue;
             }
             $trouves[] = $etudiant;

@@ -781,9 +781,6 @@ main {
   align-items: center;
   font-size: var(--nom-etape);
 }
-.wizard__etape:last-child {
-  width: var(--cercle);
-}
 .wizard__rond {
   position: relative;
   width: var(--cercle);
@@ -801,7 +798,7 @@ main {
   content: "";
   position: absolute;
   top: 50%;
-  left: calc(100% + var(--marge-etape));
+  left: calc(100% + var(--marge-etape) + 2px);
   width: var(--ligne);
   border-top: 2px solid #b2b2b2;
 }
@@ -923,6 +920,14 @@ main {
   min-height: 72px;
   font-family: "Manrope", sans-serif;
   font-weight: 500;
+}
+.wizard__choix--niveaux .wizard__item:last-child {
+  grid-column: 1/-1;
+}
+.wizard__choix--niveaux .wizard__item:last-child .wizard__option {
+  width: 100%;
+  min-height: auto;
+  padding: 8px 12px;
 }
 .wizard__radio:checked + .wizard__option {
   border-color: #e02a88;

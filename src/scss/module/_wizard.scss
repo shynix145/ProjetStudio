@@ -94,16 +94,14 @@
     }
 
     &__etape {
-        // largeur = rond + marge + trait + marge (le dernier n'a pas de trait)
+        // toutes les étapes ont la même largeur (rond + marge + trait + marge) :
+        // les ronds sont centrés, donc l'écart entre deux ronds est toujours
+        // marge + trait + marge, et le trait ne touche jamais le rond suivant
         width: calc(var(--cercle) + var(--ligne) + 2 * var(--marge-etape));
         display: flex;
         flex-direction: column;
         align-items: center;
         font-size: var(--nom-etape);
-
-        &:last-child {
-            width: var(--cercle);
-        }
     }
 
     &__rond {
@@ -124,7 +122,8 @@
             content: '';
             position: absolute;
             top: 50%;
-            left: calc(100% + var(--marge-etape));
+            // part du bord extérieur du rond (100% s'arrête à l'intérieur de sa bordure)
+            left: calc(100% + var(--marge-etape) + #{$etape-trait});
             width: var(--ligne);
             border-top: $etape-trait solid $couleur-gris-bordure;
         }
@@ -254,6 +253,17 @@
         min-height: $choix-niveau-hauteur;
         font-family: $police;
         font-weight: $poids-moyen;
+    }
+
+    // "Sans importance" (dernier choix) : seul sur sa ligne, sous B1 B2 B3
+    &__choix--niveaux &__item:last-child {
+        grid-column: 1 / -1;
+
+        .wizard__option {
+            width: 100%;
+            min-height: auto;
+            padding: $espace-s $espace-m;
+        }
     }
 
     // État sélectionné (sélecteur frère : la case est juste avant le label)
