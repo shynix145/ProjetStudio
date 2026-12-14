@@ -47,3 +47,9 @@ function date_fr(string $date): string
 
     return $d->format('j') . ' ' . $mois[(int) $d->format('n') - 1] . ' ' . $d->format('Y');
 }
+
+// Mode sombre choisi ? (cookie posé par ThemeControllers)
+function themeSombre(): bool
+{
+    return ($_COOKIE['theme'] ?? '') === 'sombre';
+}

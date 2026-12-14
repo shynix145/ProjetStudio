@@ -41,6 +41,15 @@
         text-underline-offset: 6px;
     }
 
+    // Formulaire du mode sombre : à droite sur PC
+    &__theme {
+        display: flex;
+
+        @include pc {
+            justify-self: end;
+        }
+    }
+
     // Bouton réglages : l'engrenage est coloré avec "color" (masque SVG)
     &__reglages {
         width: 41px;
@@ -50,15 +59,10 @@
         color: $couleur-noir;
         cursor: pointer;
         @include icone-masque('#{$chemin-images}gear.svg');
-        transition: rotate $duree-retournement;
 
-        // petit tour de l'engrenage quand le mode sombre est actif
+        // engrenage tourné d'un quart de tour quand le mode sombre est actif
         &[aria-pressed='true'] {
             rotate: 90deg;
-        }
-
-        @include pc {
-            justify-self: end;
         }
     }
 }

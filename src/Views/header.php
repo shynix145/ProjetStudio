@@ -22,6 +22,12 @@ $liens = [
         <?php endforeach; ?>
     </nav>
 
-    <!-- Réglages : un clic bascule entre mode clair et mode sombre (js/theme.js) -->
-    <button type="button" class="entete__reglages" aria-pressed="false" aria-label="Activer le mode sombre"></button>
+    <!-- Réglages : un clic bascule entre mode clair et mode sombre (ThemeControllers),
+         puis on revient sur cette même page -->
+    <form class="entete__theme" method="post" action="?url=theme">
+        <input type="hidden" name="retour" value="?<?= e($_SERVER['QUERY_STRING'] ?: 'url=accueil') ?>">
+        <button type="submit" class="entete__reglages"
+                aria-pressed="<?= themeSombre() ? 'true' : 'false' ?>"
+                aria-label="<?= themeSombre() ? 'Activer le mode clair' : 'Activer le mode sombre' ?>"></button>
+    </form>
 </header>

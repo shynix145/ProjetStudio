@@ -5,6 +5,7 @@ require_once '../vendor/autoload.php';
 use App\Controllers\AccueilControllers;
 use App\Controllers\EtudiantControllers;
 use App\Controllers\FavorisControllers;
+use App\Controllers\ThemeControllers;
 use App\Controllers\WizardControllers;
 
 // Session : garde les favoris d'un visiteur d'une page à l'autre (FavorisControllers)
@@ -15,6 +16,7 @@ $AccueilController = new AccueilControllers;
 $EtudiantController = new EtudiantControllers;
 $WizardController = new WizardControllers;
 $FavorisController = new FavorisControllers;
+$ThemeController = new ThemeControllers;
 
 match ($url) {
     'accueil' => $AccueilController->index(),
@@ -25,5 +27,6 @@ match ($url) {
     'favori' => $FavorisController->show(),
     'favori-ajouter' => $FavorisController->ajouter(),
     'favori-retirer' => $FavorisController->retirer(),
+    'theme' => $ThemeController->basculer(),
     default => $EtudiantController->PageErreur()
 };
