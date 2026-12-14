@@ -4,17 +4,26 @@ require_once '../vendor/autoload.php';
 
 use App\Controllers\AccueilControllers;
 use App\Controllers\EtudiantControllers;
+use App\Controllers\FavorisControllers;
 use App\Controllers\WizardControllers;
+
+// Session : garde les favoris d'un visiteur d'une page à l'autre (FavorisControllers)
+session_start();
 
 $url = $_GET['url'] ?? 'accueil';
 $AccueilController = new AccueilControllers;
 $EtudiantController = new EtudiantControllers;
 $WizardController = new WizardControllers;
+$FavorisController = new FavorisControllers;
 
 match ($url) {
     'accueil' => $AccueilController->index(),
     'badges' => $EtudiantController->index(),
     'wizard' => $WizardController->index(),
     'resultats' => $WizardController->resultats(),
+    'favoris' => $FavorisController->index(),
+    'favori' => $FavorisController->show(),
+    'favori-ajouter' => $FavorisController->ajouter(),
+    'favori-retirer' => $FavorisController->retirer(),
     default => $EtudiantController->PageErreur()
 };

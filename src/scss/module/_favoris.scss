@@ -1,0 +1,285 @@
+@use '../base' as *;
+
+// ============================================================
+// Page favoris (Views/Favoris/liste.php, js/favoris.js)
+// Cartes compactes comme sur le Figma : photo à gauche,
+// ville / niveau / compétences / logiciels à droite.
+// ============================================================
+.favoris {
+    max-width: $favoris-largeur-max;
+    margin: 0 auto;
+    padding: $espace-l $espace-l $espace-xxxl;
+}
+
+.favoris-intro {
+    margin: 0 0 $espace-xxl;
+    text-align: center;
+    font-size: $taille-petit;
+}
+
+// Message après une action ("Léa a été retirée de vos favoris.")
+.favoris-message {
+    width: fit-content;
+    margin: 0 auto $espace-xl;
+    padding: $espace-s $espace-l;
+    border-radius: $rayon-pilule;
+    background: $couleur-texte;
+    color: $couleur-blanc;
+    font-weight: $poids-moyen;
+    text-align: center;
+}
+
+.favoris-vide {
+    text-align: center;
+    line-height: 1.6;
+
+    a {
+        color: $couleur-rose;
+        font-weight: $poids-gras;
+    }
+}
+
+.favoris-liste {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($favori-largeur, 1fr));
+    justify-items: center;
+    gap: $espace-xxl;
+}
+
+.favori {
+    position: relative;     // repère du bouton de suppression
+    width: 100%;
+    max-width: $favori-largeur;
+}
+
+// Bouton × en haut à droite de la carte : retire le favori
+.favori-supprimer {
+    position: absolute;
+    top: $espace-s;
+    right: $espace-s;
+    width: $favori-supprimer-taille;
+    height: $favori-supprimer-taille;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: $bordure-fine solid $couleur-gris-bordure;
+    border-radius: 50%;
+    background: $couleur-blanc;
+    color: $couleur-texte;
+    cursor: pointer;
+    transition: background $duree-transition, color $duree-transition, border-color $duree-transition;
+
+    svg {
+        width: 55%;
+        height: 55%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+    }
+
+    &:hover,
+    &:focus-visible {
+        border-color: $couleur-rose;
+        background: $couleur-rose;
+        color: $couleur-blanc;
+    }
+}
+
+.favori-carte {
+    display: flex;
+    flex-direction: column;
+    padding: $espace-m $espace-l $espace-l;
+    background: $couleur-blanc;
+    border-radius: $rayon-m;
+    box-shadow: $ombre-carte;
+    color: inherit;
+    text-decoration: none;
+    transition: translate $duree-transition;
+
+    &:hover,
+    &:focus-visible {
+        translate: 0 -4px;
+    }
+}
+
+.favori-fente {
+    align-self: center;
+    width: $fente-largeur;
+    height: $fente-hauteur;
+    margin-bottom: $espace-xs;
+    background: $couleur-noir;
+    border-radius: $rayon-s;
+}
+
+.favori-entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.125rem;
+    font-weight: $poids-gras;
+}
+
+.favori-nom {
+    background: linear-gradient(transparent 55%, var(--teinte) 55%);
+}
+
+.favori-corps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $espace-s;
+    margin-top: $espace-s;
+}
+
+.favori-photo {
+    aspect-ratio: 1 / 1.05;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 4px solid var(--couleur);
+    border-radius: $rayon-s;
+    background: var(--teinte);
+
+    img {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        object-fit: cover;
+    }
+}
+
+.favori-contrat {
+    padding: 3px $espace-xs;
+    background: var(--couleur);
+    color: $couleur-blanc;
+    font-size: .6rem;
+    font-weight: $poids-gras;
+}
+
+.favori-infos {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $espace-xs;
+    font-size: $taille-tag;
+}
+
+.favori-ligne {
+    align-self: stretch;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.favori-ville {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-weight: $poids-gras;
+
+    svg {
+        width: 12px;
+        height: 12px;
+        fill: currentColor;
+    }
+}
+
+.favori-niveau {
+    padding: 2px $espace-xs;
+    background: var(--couleur);
+    color: $couleur-blanc;
+    font-weight: $poids-gras;
+}
+
+.favori-tag {
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;        // une seule ligne : "Intégration HT…" si trop long
+    text-overflow: ellipsis;
+    padding: 1px $espace-s;
+    border: $bordure-fine solid $couleur-texte;
+    border-radius: $rayon-pilule;
+}
+
+.favori-logiciels {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.favori-logiciel {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    background: $couleur-noir;
+    color: $couleur-blanc;
+    font-size: .55rem;
+    font-weight: $poids-gras;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+}
+
+.favori-dispo {
+    margin-top: $espace-m;
+    font-weight: $poids-gras;
+}
+
+// ----- Page d'un badge complet (?url=favori&id=..., Favoris/detail.php) -----
+.favori-detail {
+    max-width: $favori-detail-largeur-pc;
+    margin: 0 auto;
+    padding: $espace-l $espace-l $espace-xxxl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: $espace-l;
+
+    // pas de bout coupé ni de pointillés ici
+    .badge-bout,
+    .badge-decoupe {
+        display: none;
+    }
+}
+
+.favori-fermer {
+    align-self: flex-start;
+    display: block;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+
+    svg {
+        width: 100%;
+        height: 100%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+.favori-retirer {
+    padding: $espace-s $espace-xl;
+    border: $bordure-fine solid $couleur-rose;
+    border-radius: $rayon-pilule;
+    background: $teinte-selection;
+    color: $couleur-rose;
+    font: inherit;
+    font-weight: $poids-moyen;
+    cursor: pointer;
+}

@@ -25,5 +25,6 @@
     <script src="js/theme.js?v=<?= filemtime(__DIR__ . '/../../public/js/theme.js') ?>" defer></script>
     <script src="js/badge.js?v=<?= filemtime(__DIR__ . '/../../public/js/badge.js') ?>" defer></script>
     <script src="js/swipe.js?v=<?= filemtime(__DIR__ . '/../../public/js/swipe.js') ?>" defer></script>
+    <script src="js/decoupe.js?v=<?= filemtime(__DIR__ . '/../../public/js/decoupe.js') ?>" defer></script>
 </body>
 </html>

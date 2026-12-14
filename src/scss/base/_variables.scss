@@ -119,6 +119,15 @@ $fil-decoupe-largeur: 100px;
 $fil-inclinaison-cote: 5deg;     // les badges sur les côtés penchent vers l'extérieur
 $sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $fente-dans-carte + $fente-hauteur * .5;
 
+// Découpe : pointillés sur la lanière, la souris ou le doigt qui passe dessus coupe le badge
+$decoupe-haut: 45px;                           // mobile : distance depuis le haut de la lanière
+$decoupe-haut-pc: $fil-centre + $fil-decoupe;  // PC : juste sous le fil
+$decoupe-largeur: $fil-decoupe-largeur;        // longueur des pointillés
+$decoupe-zone-largeur: 260px;                  // zone où le doigt peut glisser sans faire défiler
+$decoupe-zone-hauteur: 44px;
+$duree-chute: .9s;                             // à garder égal à DUREE_CHUTE (js/decoupe.js)
+$duree-retour-badge: .5s;
+
 // Vue tableau : les badges sont réduits (zoom) et rangés en grille
 $tableau-zoom: .45;              // mobile : 340px -> 153px (2 colonnes)
 $tableau-zoom-pc: .85;           // PC : 340px -> 289px (4 colonnes sur 1440px)
@@ -196,3 +205,9 @@ $duree-transition: .2s;
 $decalage-survol: -4px;
 $duree-slide: .4s;       // défilement d'une étape du wizard
 $decalage-slide: 60px;
+
+// Page favoris
+$favoris-largeur-max: 1100px;
+$favori-largeur: 300px;          // carte compacte (Figma : 295px)
+$favori-detail-largeur-pc: 460px; // fenêtre du badge complet sur PC
+$favori-supprimer-taille: 30px;   // bouton × sur une carte favori

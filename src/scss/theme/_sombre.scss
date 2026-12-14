@@ -44,6 +44,15 @@
         background: $sombre-fente;
     }
 
+    .badge-decoupe {
+        color: $sombre-texte;
+    }
+
+    .swipe-message {
+        background: $sombre-texte;
+        color: $couleur-noir;
+    }
+
     // Logiciels : carrés blancs, lettres noires
     .badge-logiciel-texte {
         color: $couleur-noir;
@@ -112,5 +121,41 @@
 
     .wizard__radio:checked + .wizard__option .wizard__icone {
         color: $couleur-rose;
+    }
+
+    // ----- Favoris -----
+    .favori-carte {
+        background: $sombre-carte;
+        box-shadow: $sombre-lueur;
+    }
+
+    .favori-fente {
+        background: $sombre-fente;
+    }
+
+    .favori-tag {
+        border-color: $sombre-texte;
+    }
+
+    .favori-logiciel {
+        background: $sombre-texte;
+        color: $couleur-noir;
+    }
+
+    .favoris-message {
+        background: $sombre-texte;
+        color: $couleur-noir;
+    }
+
+    .favori-supprimer {
+        border-color: $sombre-bordure;
+        background: $sombre-carte;
+        color: $sombre-texte;
+
+        &:hover,
+        &:focus-visible {
+            border-color: $couleur-rose;
+            background: $couleur-rose;
+        }
     }
 }

@@ -124,20 +124,8 @@
             --balancement: #{-$fil-inclinaison-cote};
         }
 
-        // pointillés "coupez ici" sur la lanière du badge du centre
-        &.est-actif .badge-sangle {
-            position: relative;
-
-            &::after {
-                content: '';
-                position: absolute;
-                top: $fil-centre + $fil-decoupe;
-                left: 50%;
-                width: $fil-decoupe-largeur;
-                border-top: 2px dashed $couleur-noir;
-                transform: translateX(-50%);
-            }
-        }
+        // pointillés "coupez ici" : juste sous le fil (voir _badge.scss)
+        --decoupe-haut: #{$decoupe-haut-pc};
     }
 }
 
@@ -291,5 +279,29 @@
         padding-top: $espace-xl;
         transform: none !important;
         transition: none;
+    }
+}
+
+// Message après une découpe : "Léa est dans vos favoris !" (js/decoupe.js)
+.swipe-message {
+    position: fixed;
+    left: 50%;
+    bottom: $espace-xxl;
+    z-index: 10;
+    margin: 0;
+    padding: $espace-s $espace-l;
+    border-radius: $rayon-pilule;
+    background: $couleur-texte;
+    color: $couleur-blanc;
+    font-weight: $poids-moyen;
+    white-space: nowrap;
+    translate: -50% 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity $duree-transition, translate $duree-transition;
+
+    &.est-visible {
+        translate: -50% 0;
+        opacity: 1;
     }
 }

@@ -1,6 +1,8 @@
 @use '../base' as *;
 
 .badge {
+    position: relative;                    // repère du bout de lanière (.badge-bout)
+    --decoupe-haut: #{$decoupe-haut};      // hauteur des pointillés sur la lanière
     width: 100%;
     max-width: $largeur-badge;
     display: flex;
@@ -315,4 +317,96 @@
 @media (hover: hover) and (min-width: $breakpoint-pc) {
     .badge-astuce-mobile { display: none; }
     .badge-astuce-pc { display: inline; }
+}
+
+// ============================================================
+// Découpe (js/decoupe.js) : la souris ou le doigt passe sur les
+// pointillés -> la lanière est coupée, la carte tombe, puis revient.
+// ============================================================
+.badge-sangle {
+    position: relative;
+}
+
+// Zone de découpe : plus large et plus haute que les pointillés,
+// pour que le doigt puisse glisser dessus sans faire défiler les badges
+.badge-decoupe {
+    display: none;
+    position: absolute;
+    top: var(--decoupe-haut);
+    left: 50%;
+    width: $decoupe-zone-largeur;
+    height: $decoupe-zone-hauteur;
+    translate: -50% -50%;
+    color: $couleur-noir;
+    touch-action: none;   // téléphone : le geste coupe au lieu de faire défiler
+    cursor: crosshair;
+
+    // les pointillés visibles
+    &::before {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: $decoupe-largeur;
+        border-top: 2px dashed currentColor;
+        translate: -50% 0;
+    }
+}
+
+// seul le badge du centre peut être coupé
+.badge.est-actif .badge-decoupe {
+    display: block;
+}
+
+// Bout de lanière qui reste accroché en haut après la coupe
+.badge-bout {
+    display: none;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: $sangle-largeur;
+    height: var(--decoupe-haut);
+    translate: -50% 0;
+    background: var(--couleur);
+}
+
+.badge.est-coupe {
+    .badge-bout {
+        display: block;
+    }
+
+    // la lanière qui tombe perd sa partie du haut (restée accrochée)
+    .badge-sangle {
+        clip-path: inset(var(--decoupe-haut) 0 0 0);
+    }
+
+    // la carte tombe en accélérant et en tournant un peu
+    .badge-pendule {
+        animation: badge-chute $duree-chute cubic-bezier(.55, 0, 1, .45) forwards;
+    }
+}
+
+// La carte revient (nouvelle lanière) après la chute
+.badge.est-revenu .badge-pendule {
+    animation: badge-retour $duree-retour-badge ease-out;
+}
+
+@keyframes badge-chute {
+    to {
+        transform: translateY(110vh) rotate(18deg);
+    }
+}
+
+@keyframes badge-retour {
+    from {
+        transform: translateY(-40px);
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .badge.est-coupe .badge-pendule,
+    .badge.est-revenu .badge-pendule {
+        animation-duration: .01s;
+    }
 }
