@@ -10,6 +10,7 @@ class AccueilControllers
 {
     public function index(): void
     {
-        render('Accueil/home', ['titre' => 'Accueil']);
+        render('Accueil/home',
+         ['titre' => 'Accueil']);
     }
 }
