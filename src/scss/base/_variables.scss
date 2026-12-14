@@ -12,6 +12,8 @@ $couleur-rose: #e02a88;
 $couleur-bleu: #1c4e6d;
 $couleur-turquoise: #50b9a8;
 $couleur-gris-clair: #d7d7d7;
+$couleur-gris-bordure: #b2b2b2;
+$teinte-selection: rgba(#eaa5c9, .14); // fond d'un choix sélectionné
 
 // Couleur du badge selon l'id de la spécialité en base
 $couleurs-specialite: (
@@ -70,6 +72,54 @@ $carte-decalage: -7px;
 $niveau-taille: 56px;
 $ratio-photo: 1;
 $z-fente: 1;
+
+// Typographie du wizard (polices de la maquette, pas encore chargées)
+$police-choix: 'Lexend Deca', 'Manrope', sans-serif;
+$police-logo: 'Agenda', 'Manrope', sans-serif;
+$taille-question: 1.5rem;       // 24px
+$taille-question-pc: 2rem;      // 32px
+$taille-titre-wizard: 1.5rem;   // 24px
+$taille-titre-wizard-pc: 2.5rem; // 40px
+$taille-choix: 1rem;            // 16px
+$taille-choix-pc: 1.25rem;      // 20px
+$taille-bouton-wizard: .75rem;  // 12px
+$taille-nav: 2rem;              // 32px
+$poids-moyen: 500;
+$poids-tres-gras-logo: 900;
+
+// Dimensions du wizard (mobile puis PC)
+$entete-hauteur: 69px;
+$etape-cercle: 36px;
+$etape-cercle-pc: 76px;
+$etape-ligne: 28px;
+$etape-ligne-pc: 68px;
+$etape-marge: 8px;
+$etape-marge-pc: 14px;
+$etape-trait: 2px;
+$etape-nom: .9375rem;           // 15px
+$etape-nom-pc: 1.25rem;         // 20px
+$etape-chiffre: 1rem;
+$etape-chiffre-pc: 2rem;
+$choix-liste-hauteur: 60px;
+$choix-liste-hauteur-pc: 76px;
+$choix-grille-hauteur: 82px;
+$choix-niveau-largeur: 82px;
+$choix-niveau-hauteur: 72px;
+$choix-largeur-max-pc: 478px;
+$choix-rayon: 23px;
+$choix-icone-decalage: 23px;
+$choix-texte-decalage: 71px;    // texte décalé quand il y a une icône
+$coche-taille: 24px;
+$bouton-wizard-largeur: 90px;
+$bouton-wizard-hauteur: 35px;
+$gap-liste: 18px;
+$gap-grille-x: 13px;
+$gap-grille-y: 19px;
+$gap-niveaux: 14px;
+$marge-pc: 69px;
+$echelle-icone-pc: 1.28;        // icônes 25px -> 32px sur PC
+$gap-nav-pc: 32px;
+$chemin-images: '../images/wizard/';
 
 // Dimensions de l'accueil
 $largeur-texte-accueil: 309px;  // largeur du bloc de texte sur mobile

@@ -1,0 +1,415 @@
+@use '../base' as *;
+
+// Wizard en 4 étapes (BEM) : .wizard > entete, titre, form (etapes, question, choix, actions)
+// Les variables --xxx changent entre mobile et PC : les règles restent les mêmes
+.wizard {
+    --cercle: #{$etape-cercle};
+    --ligne: #{$etape-ligne};
+    --marge-etape: #{$etape-marge};
+    --nom-etape: #{$etape-nom};
+    --chiffre-etape: #{$etape-chiffre};
+    --echelle: 1;
+
+    min-height: $hauteur-ecran;
+    display: flex;
+    flex-direction: column;
+    background: $couleur-blanc;
+    color: $couleur-noir;
+
+    @include pc {
+        --cercle: #{$etape-cercle-pc};
+        --ligne: #{$etape-ligne-pc};
+        --marge-etape: #{$etape-marge-pc};
+        --nom-etape: #{$etape-nom-pc};
+        --chiffre-etape: #{$etape-chiffre-pc};
+        --echelle: #{$echelle-icone-pc};
+    }
+
+    // ----- En-tête -----
+    &__entete {
+        height: $entete-hauteur;
+        padding: $espace-s $espace-xl;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include pc {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+        }
+    }
+
+    &__logo,
+    &__lien {
+        font-family: $police-logo;
+        font-size: $taille-nav;
+        font-style: italic;
+        font-weight: $poids-tres-gras-logo;
+        color: $couleur-noir;
+        text-decoration: none;
+    }
+
+    // Menu : uniquement sur PC
+    &__nav {
+        display: none;
+
+        @include pc {
+            display: flex;
+            gap: $gap-nav-pc;
+        }
+    }
+
+    &__reglages {
+        width: 41px;
+        height: 41px;
+
+        @include pc {
+            justify-self: end;
+        }
+    }
+
+    // ----- Titre (une version mobile, une version PC) -----
+    &__titre {
+        margin: $espace-xl 0 0;
+        font-size: $taille-titre-wizard;
+        font-weight: $poids-leger;
+        text-align: center;
+
+        @include pc {
+            margin: $espace-xxxl 0 0 $marge-pc;
+            font-size: $taille-titre-wizard-pc;
+            text-align: left;
+        }
+
+        strong {
+            font-weight: $poids-gras;
+        }
+    }
+
+    &__bleu { color: $couleur-bleu; }
+    &__rose { color: $couleur-rose; }
+
+    &__mobile {
+        @include pc { display: none; }
+    }
+
+    &__pc {
+        display: none;
+
+        @include pc { display: inline; }
+    }
+
+    // ----- Formulaire : en colonne sur mobile, en grille sur PC -----
+    &__form {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+
+        @include pc {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            grid-template-areas:
+                "question etapes"
+                "choix choix"
+                "actions actions";
+            align-content: start;
+            padding: $espace-xxxl $marge-pc 0;
+        }
+    }
+
+    // ----- Indicateur d'étapes -----
+    &__etapes {
+        grid-area: etapes;
+        display: flex;
+        justify-content: center;
+        margin: $espace-xxxl 0 0;
+        padding: 0;
+        list-style: none;
+
+        @include pc {
+            justify-self: end;
+            margin: 0;
+        }
+    }
+
+    &__etape {
+        // largeur = rond + marge + trait + marge (le dernier n'a pas de trait)
+        width: calc(var(--cercle) + var(--ligne) + 2 * var(--marge-etape));
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: var(--nom-etape);
+
+        &:last-child {
+            width: var(--cercle);
+        }
+    }
+
+    &__rond {
+        position: relative;
+        width: var(--cercle);
+        height: var(--cercle);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: $espace-xs;
+        border: $etape-trait solid $couleur-gris-bordure;
+        border-radius: 50%;
+        font-size: var(--chiffre-etape);
+        font-weight: $poids-moyen;
+
+        // trait vers l'étape suivante
+        &::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: calc(100% + var(--marge-etape));
+            width: var(--ligne);
+            border-top: $etape-trait solid $couleur-gris-bordure;
+        }
+    }
+
+    &__etape:last-child &__rond::after {
+        display: none;
+    }
+
+    // étape passée : contour turquoise
+    &__etape--faite &__rond,
+    &__etape--courante &__rond {
+        border-color: $couleur-turquoise;
+
+        &::after {
+            border-top-color: $couleur-turquoise;
+        }
+    }
+
+    // étape en cours : rond plein bleu
+    &__etape--courante &__rond {
+        background: $couleur-bleu;
+        color: $couleur-blanc;
+    }
+
+    &__etape--courante {
+        font-weight: $poids-moyen;
+    }
+
+    // ----- Question -----
+    &__question {
+        grid-area: question;
+        margin: $espace-xxxl 0 $espace-xxxl;
+        padding: 0 $espace-xxl;
+        font-size: $taille-question;
+        font-weight: $poids-gras;
+
+        @include pc {
+            margin: 0;
+            padding: 0 0 0 5px;
+            font-size: $taille-question-pc;
+            text-decoration: underline;
+            text-decoration-color: $couleur-turquoise;
+        }
+    }
+
+    // ----- Choix -----
+    &__choix {
+        grid-area: choix;
+        display: grid;
+        padding: 0 9px;
+
+        @include pc {
+            max-width: $choix-largeur-max-pc + 19px;
+            margin-top: $espace-xxxl;
+            padding: 0 0 0 19px;
+        }
+
+        &--liste {
+            gap: $gap-liste;
+            @include pc { gap: $espace-xxxl; }
+        }
+
+        &--grille {
+            grid-template-columns: 1fr 1fr;
+            gap: $gap-grille-y $gap-grille-x;
+        }
+
+        &--niveaux {
+            grid-template-columns: repeat(3, $choix-niveau-largeur);
+            justify-content: center;
+            gap: $gap-niveaux;
+
+            @include pc { justify-content: start; }
+        }
+    }
+
+    // La vraie case radio est cachée : on clique sur le label
+    &__radio {
+        position: absolute;
+        opacity: 0;
+    }
+
+    &__item {
+        position: relative;
+    }
+
+    &__option {
+        position: relative;
+        min-height: $choix-grille-hauteur;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: $espace-s $espace-m;
+        border: $bordure-fine solid $couleur-gris-bordure;
+        border-radius: $choix-rayon;
+        background: $couleur-blanc;
+        font-family: $police-choix;
+        font-size: $taille-choix;
+        text-align: center;
+        cursor: pointer;
+
+        @include pc { font-size: $taille-choix-pc; }
+
+        // texte décalé à droite quand une icône est présente
+        &--icone {
+            justify-content: flex-start;
+            padding-left: $choix-texte-decalage;
+            text-align: left;
+        }
+    }
+
+    &__choix--liste &__option {
+        min-height: $choix-liste-hauteur;
+
+        @include pc { min-height: $choix-liste-hauteur-pc; }
+    }
+
+    &__choix--niveaux &__option {
+        width: $choix-niveau-largeur;
+        min-height: $choix-niveau-hauteur;
+        font-family: $police;
+        font-weight: $poids-moyen;
+    }
+
+    // État sélectionné (sélecteur frère : la case est juste avant le label)
+    &__radio:checked + &__option {
+        border-color: $couleur-rose;
+        background: $teinte-selection;
+        font-weight: $poids-moyen;
+    }
+
+    &__radio:focus-visible + &__option {
+        outline: $etape-trait solid $couleur-bleu;
+        outline-offset: 2px;
+    }
+
+    &__coche {
+        display: none;
+        position: absolute;
+        top: 9px;
+        right: 11px;
+        width: $coche-taille;
+        height: $coche-taille;
+    }
+
+    &__radio:checked + &__option &__coche {
+        display: block;
+    }
+
+    &__choix--liste &__coche {
+        top: 50%;
+        right: 14px;
+        transform: translateY(-50%);
+    }
+
+    // ----- Icônes (SVG de la maquette colorés avec le masque) -----
+    &__icone {
+        position: absolute;
+        top: 50%;
+        left: $choix-icone-decalage;
+        transform: translateY(-50%);
+        color: $couleur-noir;
+
+        &--laptop    { width: calc(25px * var(--echelle)); height: calc(20px * var(--echelle)); @include icone-masque('#{$chemin-images}laptop.svg'); }
+        &--palette   { width: calc(22px * var(--echelle)); height: calc(22px * var(--echelle)); @include icone-masque('#{$chemin-images}palette.svg'); }
+        &--briefcase { width: calc(31px * var(--echelle)); height: calc(24px * var(--echelle)); @include icone-masque('#{$chemin-images}briefcase.svg'); }
+        &--clipboard { width: calc(27px * var(--echelle)); height: calc(28px * var(--echelle)); @include icone-masque('#{$chemin-images}clipboard.svg'); }
+        &--personne  { width: calc(23px * var(--echelle)); height: calc(28px * var(--echelle)); @include icone-masque('#{$chemin-images}personne.svg'); }
+
+        // icône "audio" = 3 morceaux SVG superposés dans une boîte de 24px
+        &--audio {
+            width: calc(24px * var(--echelle));
+            height: calc(24px * var(--echelle));
+        }
+    }
+
+    &__partie {
+        position: absolute;
+
+        &--1 { inset: 4.17% 4.29% 58.59% 58.47%; @include icone-masque('#{$chemin-images}audio-1.svg'); }
+        &--2 { inset: 20.83% 41.67% 45.83% 25%;  @include icone-masque('#{$chemin-images}audio-2.svg'); }
+        &--3 { inset: 58.33% 25% 12.5% 8.33%;    @include icone-masque('#{$chemin-images}audio-3.svg'); }
+    }
+
+    &__radio:checked + &__option &__icone {
+        color: $couleur-rose;
+    }
+
+    // ----- Boutons Retour / Valider -----
+    &__actions {
+        grid-area: actions;
+        display: flex;
+        justify-content: space-between;
+        margin-top: auto;
+        padding: $espace-xxxl $espace-xxl 37px;
+
+        @include pc {
+            justify-content: flex-start;
+            gap: $espace-xl;
+            padding: $espace-xxxl 0 $espace-xxxl 19px;
+        }
+    }
+
+    &__bouton {
+        width: $bouton-wizard-largeur;
+        height: $bouton-wizard-hauteur;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: $bordure-fine solid $couleur-rose;
+        border-radius: $rayon-pilule;
+        font-family: $police-choix;
+        font-size: $taille-bouton-wizard;
+        font-weight: $poids-moyen;
+        text-decoration: none;
+        cursor: pointer;
+
+        &--retour {
+            background: $teinte-selection;
+            color: $couleur-rose;
+        }
+
+        &--valider {
+            background: $couleur-rose;
+            color: $couleur-blanc;
+        }
+    }
+}
+
+// Page des résultats (après le wizard)
+.resultats {
+    padding: $espace-xl $espace-l $espace-xxxl;
+    text-align: center;
+
+    &__titre {
+        margin: 0 0 $espace-xxxl;
+        font-weight: $poids-leger;
+    }
+
+    &__vide {
+        margin: 0 0 $espace-xxxl;
+    }
+
+    &__retour {
+        display: inline-flex;
+        margin-top: $espace-xxxl;
+    }
+}

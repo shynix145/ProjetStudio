@@ -5,6 +5,63 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 14/12/2026 — Le wizard (4 étapes, mobile + PC)
+
+**Source** : maquette Figma (frames `Wizard`, `Wizard(dev)`, `Wizard(market)`, `Wizard (designer)` et la version PC `Wizard` 1440px), lue avec le connecteur Figma. Branche : `adem-wizard`.
+
+### Le principe : pas de JavaScript, pas de session
+Chaque étape est **une page PHP** avec un formulaire en **GET**. Les réponses voyagent dans l'URL :
+
+```
+?url=wizard&etape=1                                      -> domaine
+?url=wizard&etape=2&domaine=dev                          -> projet
+?url=wizard&etape=3&domaine=dev&projet=back              -> contrat
+?url=wizard&etape=4&domaine=dev&projet=back&contrat=stage -> niveau
+?url=resultats&domaine=...&projet=...&contrat=...&niveau=...
+```
+- **valider** = le bouton `submit` du formulaire. Il envoie la réponse choisie + les réponses précédentes (des `<input type="hidden">`) + le numéro de l'étape suivante.
+- **Retour** = un simple lien vers l'étape d'avant, avec les mêmes paramètres, donc le choix déjà fait reste coché.
+
+### Les fichiers
+1. `public/index.php` : 2 nouvelles routes dans le `match` : `wizard` et `resultats`.
+2. `src/Controllers/WizardControllers.php` :
+   - les listes de choix sont des tableaux (`valeur dans l'URL => texte affiché`) ; les projets dépendent du domaine ;
+   - `lire()` ne garde une valeur de l'URL que si elle est dans la liste, sinon le 1er choix (l'URL peut être modifiée par n'importe qui) ;
+   - `index()` prépare ce qui change selon l'étape (champ, choix, question, bouton retour, champs cachés) puis appelle **une seule vue** ;
+   - `resultats()` filtre les étudiants (voir plus bas).
+3. `src/Views/Wizard/etape.php` : **une vue pour les 4 étapes**, avec des `foreach` (étapes, choix) et `<?= e(...) ?>` pour échapper.
+4. `src/Views/Wizard/resultats.php` : réutilise la vue des badges (`Etudiant/liste.php`) ou affiche « Aucun profil ».
+5. `public/images/wizard/` : les icônes SVG téléchargées depuis Figma (réglages, coche, ordinateur, palette, haut-parleur en 3 morceaux, mallette, presse-papiers, personne).
+
+### Les choix sélectionnés sans JavaScript
+Chaque choix est un `<input type="radio">` caché suivi d'un `<label>`. Le CSS utilise le sélecteur frère `+` :
+```scss
+.wizard__radio:checked + .wizard__option { border-color: rose; background: ... }
+```
+Quand la case est cochée, le label juste après change d'apparence (et la coche apparaît). Cliquer sur le label coche la case grâce à `for="..."`.
+
+### Le SCSS
+- `src/scss/module/_wizard.scss` (BEM : `.wizard__etape`, `.wizard__option`...), toutes les valeurs viennent de `base/_variables.scss`.
+- **Mobile first** : le mobile est écrit d'abord, le mixin `pc` surcharge à partir de 768px.
+- **Variables CSS** `--cercle`, `--ligne`, `--echelle`... : elles changent entre mobile et PC, donc les mêmes règles servent aux 2 tailles (ronds de 36px puis 76px).
+- **Icônes colorées** : le mixin `icone-masque` (dans `base/_mixins.scss`) utilise `mask` + `background: currentColor`. L'icône est noire, et devient rose quand le choix est sélectionné.
+- **Grille PC** : le formulaire passe en `grid-template-areas` (question à gauche, étapes à droite, puis choix, puis boutons).
+
+### Les résultats
+`resultats()` parcourt `findAll()` avec un `foreach` et garde les **3 premiers** profils qui correspondent :
+- domaine -> spécialité en base (dev = 2, création = 1 et 3, marketing = 1) ;
+- contrat : « alternance » accepte aussi « stage et alternance » ; « je ne sais pas » = pas de filtre ;
+- niveau : B1, B2 ou B3 exact.
+
+### Limites actuelles
+- L'étape **projet** n'est pas utilisée pour filtrer : il faudrait relier les projets aux compétences (un `JOIN`, hors du cours).
+- Polices **Manrope, Lexend Deca et Agenda** non chargées : police de secours.
+- Seul l'écran PC de l'étape 1 existe dans la maquette : les étapes 2 à 4 PC reprennent la même mise en page.
+- Les liens **SWIPE** et **FAVORIS** du menu PC : SWIPE va vers la liste des badges, FAVORIS mène à la 404 (page pas encore faite).
+- La page de résultats n'a pas de maquette : mise en page minimale.
+
+---
+
 ## 14/12/2026 — Correction des couleurs de l'accueil mobile
 
 **Problème** : sur mobile, la 1re page (« Bienvenue sur Uply ! ») ne finissait pas en bleu. J'avais mis **un seul dégradé sur toute la page** (2 écrans), donc le 1er écran s'arrêtait au violet.
