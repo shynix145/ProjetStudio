@@ -117,13 +117,13 @@
         }
     }
 
-    // Glissement à chaque étape : "suivant" arrive de la droite, "retour" de la gauche
+    // Glissement à chaque étape : "suivant" défile vers le bas (le contenu monte depuis le bas), "retour" vers le haut
     &__form--suivant {
-        animation: wizard-glisse-droite $duree-slide ease-out;
+        animation: wizard-defile-bas $duree-slide ease-out;
     }
 
     &__form--retour {
-        animation: wizard-glisse-gauche $duree-slide ease-out;
+        animation: wizard-defile-haut $duree-slide ease-out;
     }
 
     // ----- Indicateur d'étapes -----
@@ -403,18 +403,18 @@
     }
 }
 
-// Animations du wizard (opacité + décalage horizontal)
-@keyframes wizard-glisse-droite {
+// Animations du wizard (opacité + décalage vertical)
+@keyframes wizard-defile-bas {
     from {
         opacity: 0;
-        transform: translateX($decalage-slide);
+        transform: translateY($decalage-slide);
     }
 }
 
-@keyframes wizard-glisse-gauche {
+@keyframes wizard-defile-haut {
     from {
         opacity: 0;
-        transform: translateX(-$decalage-slide);
+        transform: translateY(-$decalage-slide);
     }
 }
 

@@ -5,6 +5,20 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 14/12/2026 — Défilement vers le bas entre les étapes (remplace le glissement horizontal)
+
+**Demande** : pas un glissement de côté, mais un effet de **défilement vers le bas** à chaque clic sur *valider*.
+
+**Ce qui change** (juste la direction de l'animation, le reste du principe est expliqué dans la section « Effet de glissement » plus bas) :
+- Les `@keyframes` s'appellent maintenant `wizard-defile-bas` et `wizard-defile-haut` et utilisent **`translateY`** (vertical) au lieu de `translateX`.
+- **valider** : l'étape arrive depuis le **bas** en remontant (`translateY(60px)` -> `0`) avec un fondu. L'œil a l'impression que la page défile vers le bas jusqu'à la nouvelle étape.
+- **Retour** : l'inverse, l'étape arrive depuis le **haut** (`translateY(-60px)` -> `0`), comme un défilement vers le haut.
+- Le sens vient toujours du paramètre `sens` de l'URL (`&sens=retour`), rien n'a changé dans le PHP.
+
+**Pour régler** : `$decalage-slide` (distance) et `$duree-slide` (durée) dans `base/_variables.scss`.
+
+---
+
 ## 14/12/2026 — Effet de glissement à chaque étape du wizard
 
 **Demande** : un effet « scroll » à chaque clic sur suivant. Chaque étape est une nouvelle page PHP, donc j'ai fait un **glissement en CSS** : le contenu de l'étape arrive de la droite quand on clique sur *valider*, et de la gauche quand on clique sur *Retour*. Pas de JavaScript.

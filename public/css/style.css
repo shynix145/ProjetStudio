@@ -340,10 +340,10 @@ main {
   }
 }
 .wizard__form--suivant {
-  animation: wizard-glisse-droite 0.4s ease-out;
+  animation: wizard-defile-bas 0.4s ease-out;
 }
 .wizard__form--retour {
-  animation: wizard-glisse-gauche 0.4s ease-out;
+  animation: wizard-defile-haut 0.4s ease-out;
 }
 .wizard__etapes {
   grid-area: etapes;
@@ -634,16 +634,16 @@ main {
   color: #fff;
 }
 
-@keyframes wizard-glisse-droite {
+@keyframes wizard-defile-bas {
   from {
     opacity: 0;
-    transform: translateX(60px);
+    transform: translateY(60px);
   }
 }
-@keyframes wizard-glisse-gauche {
+@keyframes wizard-defile-haut {
   from {
     opacity: 0;
-    transform: translateX(-60px);
+    transform: translateY(-60px);
   }
 }
 @media (prefers-reduced-motion: reduce) {
