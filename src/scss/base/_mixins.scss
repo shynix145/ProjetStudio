@@ -6,3 +6,10 @@
         @content;
     }
 }
+
+// Colore une icône SVG avec currentColor (on change la couleur via "color")
+@mixin icone-masque($fichier) {
+    background: currentColor;
+    -webkit-mask: url($fichier) center / contain no-repeat;
+    mask: url($fichier) center / contain no-repeat;
+}
