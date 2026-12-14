@@ -1,0 +1,86 @@
+@use '../base' as *;
+
+// Page d'accueil (BEM) : .home > .home__ecran > titre, texte, boutons
+// Chaque écran a son propre dégradé rose -> bleu (comme dans la maquette)
+.home {
+    color: $couleur-blanc;
+    text-align: center;
+
+    &__ecran {
+        background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
+        min-height: $hauteur-ecran;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: $espace-xl;
+
+        // L'écran de bienvenue n'existe que sur mobile
+        &--bienvenue {
+            @include pc {
+                display: none;
+            }
+        }
+    }
+
+    // Logo + trait : uniquement sur PC
+    &__logo {
+        display: none;
+        margin: 0 0 $espace-s;
+        padding: 0 0 $espace-xs $interlettrage-logo; // équilibre l'espace de fin de lettre
+        border-bottom: $bordure-fine solid $couleur-blanc;
+        font-size: $taille-logo;
+        font-weight: $poids-gras;
+        letter-spacing: $interlettrage-logo;
+        line-height: $interligne-titre;
+
+        @include pc {
+            display: inline-block;
+        }
+    }
+
+    &__titre {
+        max-width: $largeur-texte-accueil;
+        margin: 0 0 $espace-m;
+        font-size: $taille-titre-accueil;
+        font-weight: $poids-tres-gras;
+        letter-spacing: $interlettrage-titre;
+        line-height: $interligne-titre;
+
+        @include pc {
+            max-width: $largeur-texte-accueil-pc;
+        }
+    }
+
+    &__texte {
+        max-width: $largeur-texte-accueil;
+        margin: 0 0 $espace-xxxl;
+        font-family: $police-texte;
+        font-size: $taille-bouton;
+        font-weight: $poids-fin;
+        color: $couleur-gris-clair;
+
+        @include pc {
+            max-width: none;
+        }
+    }
+
+    &__boutons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: $espace-xl;
+    }
+
+    &__bouton {
+        padding: $bouton-padding;
+        border: $bordure-fine solid $couleur-blanc;
+        border-radius: $rayon-pilule;
+        font-family: $police-texte;
+        font-size: $taille-bouton;
+        font-weight: $poids-leger;
+        color: $couleur-blanc;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+}

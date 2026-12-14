@@ -1,3 +1,4 @@
+<div class="liste-badges">
 <?php foreach ($etudiants as $etudiant): ?>
     <!-- la classe badge-X donne la couleur selon la spécialité -->
     <article class="badge badge-<?= e($etudiant->getSpecialiteId()) ?>">
@@ -20,3 +21,4 @@
         </div>
     </article>
 <?php endforeach; ?>
+</div>

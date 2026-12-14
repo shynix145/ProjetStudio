@@ -7,11 +7,17 @@ $couleur-blanc: #fff;
 $couleur-noir: #000;
 $couleur-ombre: rgba(0, 0, 0, .15);
 
+// Couleurs de la charte (maquette Figma)
+$couleur-rose: #e02a88;
+$couleur-bleu: #1c4e6d;
+$couleur-turquoise: #50b9a8;
+$couleur-gris-clair: #d7d7d7;
+
 // Couleur du badge selon l'id de la spécialité en base
 $couleurs-specialite: (
-    1: #e02a88, // Création / Design / Marketing
-    2: #1c4e6d, // Développement web
-    3: #50b9a8  // Général (provisoire)
+    1: $couleur-rose, // Création / Design / Marketing
+    2: $couleur-bleu, // Développement web
+    3: $couleur-turquoise // Général (provisoire)
 );
 $opacite-teinte: .25; // fond derrière la photo
 
@@ -22,6 +28,17 @@ $taille-texte: .9rem;
 $taille-petit: .8rem;
 $poids-leger: 300;
 $poids-gras: 700;
+$poids-tres-gras: 800;
+$poids-fin: 100;
+
+// Typographie de l'accueil (polices de la maquette, pas encore chargées)
+$police-texte: 'Agenda', 'Manrope', sans-serif;
+$taille-titre-accueil: 2.5rem;  // 40px
+$taille-logo: 6rem;             // 96px
+$taille-bouton: 1.25rem;        // 20px
+$interlettrage-titre: .1em;     // 4px sur 40px
+$interlettrage-logo: .2em;      // 19.2px sur 96px
+$interligne-titre: 1.1;
 
 // Espacements
 $espace-xs: 6px;
@@ -37,6 +54,8 @@ $rayon-s: 7px;
 $rayon-m: 16px;
 $rayon-l: 28px;
 $bordure-photo: 3px;
+$bordure-fine: 1px;
+$rayon-pilule: 999px;
 $ombre-carte: 0 10px 30px $couleur-ombre;
 
 // Dimensions du badge
@@ -51,6 +70,15 @@ $carte-decalage: -7px;
 $niveau-taille: 56px;
 $ratio-photo: 1;
 $z-fente: 1;
+
+// Dimensions de l'accueil
+$largeur-texte-accueil: 309px;  // largeur du bloc de texte sur mobile
+$largeur-texte-accueil-pc: 700px;
+$bouton-padding: $espace-s + 2px $espace-xl - 2px; // 10px 18px
+$hauteur-ecran: 100svh;
+
+// Breakpoint : au-dessus, on passe en version desktop
+$breakpoint-pc: 768px;
 
 // Animation
 $duree-transition: .2s;

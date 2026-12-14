@@ -1,0 +1,137 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: #f4f4f4;
+  color: #111;
+}
+
+.badge-1 {
+  --couleur: #e02a88;
+  --teinte: rgba(224, 42, 136, 0.25);
+}
+
+.badge-2 {
+  --couleur: #1c4e6d;
+  --teinte: rgba(28, 78, 109, 0.25);
+}
+
+.badge-3 {
+  --couleur: #50b9a8;
+  --teinte: rgba(80, 185, 168, 0.25);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 0 16px 40px;
+}
+
+.badge {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.badge-sangle {
+  width: 70px;
+  height: 90px;
+  background: var(--couleur);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.badge-fente {
+  width: 80px;
+  height: 14px;
+  background: #000;
+  border-radius: 7px;
+  margin-top: -8px;
+  z-index: 1;
+}
+
+.badge-carte {
+  width: 100%;
+  margin-top: -7px;
+  padding: 28px 20px 20px;
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.badge-entete {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.badge-titre {
+  margin: 16px 0;
+  font-size: 2rem;
+  font-weight: 300;
+  text-transform: uppercase;
+  color: var(--couleur);
+}
+
+.badge-milieu {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+.badge-photo {
+  flex: 1;
+  border: 3px solid var(--couleur);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--teinte);
+}
+.badge-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.badge-recherche {
+  margin: 0;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--couleur);
+}
+
+.badge-niveau {
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #fff;
+  background: var(--couleur);
+}
+
+.badge-description {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.badge {
+  transition: transform 0.2s;
+}
+.badge:hover {
+  transform: translateY(-4px);
+}
+
+/*# sourceMappingURL=style.css.map */
