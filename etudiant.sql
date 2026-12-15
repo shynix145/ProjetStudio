@@ -2,7 +2,9 @@
 CREATE DATABASE IF NOT EXISTS adopte_un_etudiant;
 USE adopte_un_etudiant;
 
+DROP TABLE IF EXISTS compte;
 DROP TABLE IF EXISTS reseau;
+DROP TABLE IF EXISTS specialite_competence;
 DROP TABLE IF EXISTS etudiant_competence;
 DROP TABLE IF EXISTS etudiant;
 DROP TABLE IF EXISTS competence;
@@ -48,6 +50,14 @@ CREATE TABLE etudiant_competence (
     FOREIGN KEY (competence_id) REFERENCES competence(id)
 );
 
+-- Quelles compétences / logiciels sont proposés dans le formulaire selon la spécialité
+CREATE TABLE specialite_competence (
+    specialite_id INT NOT NULL,
+    competence_id INT NOT NULL,
+    FOREIGN KEY (specialite_id) REFERENCES specialite(id),
+    FOREIGN KEY (competence_id) REFERENCES competence(id)
+);
+
 -- "Mes réseaux" : un étudiant peut avoir plusieurs réseaux (Instagram, TikTok, X, LinkedIn...)
 CREATE TABLE reseau (
     id          INT AUTO_INCREMENT PRIMARY KEY,
@@ -56,6 +66,16 @@ CREATE TABLE reseau (
     url         VARCHAR(255) NOT NULL,
     etudiant_id INT NOT NULL,
     FOREIGN KEY (etudiant_id) REFERENCES etudiant(id) ON DELETE CASCADE
+);
+
+-- Connexion des élèves : mail scolaire + mot de passe (stocké haché, jamais en clair)
+-- etudiant_id reste NULL tant que l'élève n'a pas rempli son profil
+CREATE TABLE compte (
+    id           INT AUTO_INCREMENT PRIMARY KEY,
+    email        VARCHAR(255) NOT NULL UNIQUE,
+    mot_de_passe VARCHAR(255) NOT NULL,
+    etudiant_id  INT NULL,
+    FOREIGN KEY (etudiant_id) REFERENCES etudiant(id) ON DELETE SET NULL
 );
 
 INSERT INTO specialite (nom, titre) VALUES
@@ -100,6 +120,13 @@ INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES
 (4, 1), (4, 2), (4, 3), (4, 5), (4, 11), (4, 12), (4, 14);
 
 
+-- choix proposés dans le formulaire de profil (specialite_id, competence_id)
+-- 1 = Création/Design/Marketing, 3 = Création/Design, 2 = Développement
+INSERT INTO specialite_competence (specialite_id, competence_id) VALUES
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 9), (1, 10), (1, 11),
+(3, 1), (3, 2), (3, 3), (3, 4), (3, 11),
+(2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);
+
 -- réseaux de chaque étudiant (etudiant_id = id de l'étudiant)
 -- pour l'instant : les LinkedIn déjà connus, ajouter Instagram / TikTok / X sur le même modèle
 INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
@@ -132,3 +159,24 @@ INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
 -- ALTER TABLE competence ADD icone VARCHAR(255) NULL AFTER type;
 -- UPDATE specialite SET titre = 'DESIGNER'  WHERE id IN (1, 3);
 -- UPDATE specialite SET titre = 'DEVELOPER' WHERE id = 2;
+
+-- Base DÉJÀ créée ? Pour la connexion, lancer seulement ceci :
+-- CREATE TABLE compte (
+--     id           INT AUTO_INCREMENT PRIMARY KEY,
+--     email        VARCHAR(255) NOT NULL UNIQUE,
+--     mot_de_passe VARCHAR(255) NOT NULL,
+--     etudiant_id  INT NULL,
+--     FOREIGN KEY (etudiant_id) REFERENCES etudiant(id) ON DELETE SET NULL
+-- );
+
+-- Base DÉJÀ créée ? Pour les compétences du formulaire, lancer seulement ceci :
+-- CREATE TABLE specialite_competence (
+--     specialite_id INT NOT NULL,
+--     competence_id INT NOT NULL,
+--     FOREIGN KEY (specialite_id) REFERENCES specialite(id),
+--     FOREIGN KEY (competence_id) REFERENCES competence(id)
+-- );
+-- INSERT INTO specialite_competence (specialite_id, competence_id) VALUES
+-- (1, 1), (1, 2), (1, 3), (1, 4), (1, 9), (1, 10), (1, 11),
+-- (3, 1), (3, 2), (3, 3), (3, 4), (3, 11),
+-- (2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);

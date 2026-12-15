@@ -20,6 +20,7 @@
 
     .entete__logo,
     .entete__lien,
+    .entete__compte,
     .entete__reglages {
         color: $sombre-texte;
     }
@@ -74,6 +75,13 @@
         &[aria-current='page'] {
             color: $couleur-rose;
         }
+    }
+
+    // ----- Connexion / formulaire de profil -----
+    .formulaire__saisie {
+        background: $sombre-carte;
+        border-color: $sombre-bordure;
+        color: $sombre-texte;
     }
 
     // ----- Swipe -----

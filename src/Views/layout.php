@@ -20,6 +20,7 @@
     } ?>
     <script src="js/badge.js?v=<?= filemtime(__DIR__ . '/../../public/js/badge.js') ?>" defer></script>
     <script src="js/swipe.js?v=<?= filemtime(__DIR__ . '/../../public/js/swipe.js') ?>" defer></script>
+    <script src="js/profil.js?v=<?= filemtime(__DIR__ . '/../../public/js/profil.js') ?>" defer></script>
     <script src="js/decoupe.js?v=<?= filemtime(__DIR__ . '/../../public/js/decoupe.js') ?>" defer></script>
 </body>
 </html>

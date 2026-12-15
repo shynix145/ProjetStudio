@@ -5,6 +5,61 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Compétences et logiciels dans le formulaire de profil
+
+**Demande** : dans le formulaire, des cases à cocher pour les compétences / logiciels maîtrisés, différentes selon la spécialité (dev, créa, marketing).
+
+**Comment j'ai fait**
+1. **Nouvelle table `specialite_competence`** (`etudiant.sql`) : une ligne = « cette compétence est proposée pour cette spécialité ». C'est le même principe que `etudiant_competence` (table de liaison). Une compétence comme Canva ou Figma peut être proposée à plusieurs spécialités. Les choix par défaut sont dans les `INSERT`, à ajuster si besoin.
+2. **`CompetenceRepository`** : `findParSpecialite()` (ce qu'on peut cocher), `findIdsParEtudiant()` (pour pré-cocher), `remplacerPourEtudiant()` (on supprime les anciens choix puis on réinsère les nouveaux dans `etudiant_competence`).
+3. **Vue `profil.php`** : un `fieldset` par spécialité avec ses cases `name="competences[]"` (le `[]` donne un tableau en PHP). Les cases déjà enregistrées sont pré-cochées.
+4. **`public/js/profil.js`** (petit JS natif) : quand on change la spécialité, on affiche seulement le bon groupe (`hidden`) et on désactive les autres (`disabled`, donc leurs cases ne sont pas envoyées). Sans JS, tous les groupes s'affichent.
+5. **Sécurité côté PHP** (on ne fait jamais confiance au JS) : les valeurs sont converties en entiers (`intval`), puis `array_diff` contrôle que chaque case appartient bien à la spécialité choisie. Au moins une case est obligatoire.
+6. **Enregistrement** : après l'`INSERT` ou l'`UPDATE` de l'étudiant, on appelle `remplacerPourEtudiant()`. Les compétences apparaissent donc directement sur son badge.
+7. **SCSS** : `&__groupe`, `&__legende`, `&__case` dans `module/_connexion.scss`, variable `$case-taille`.
+
+**Pour tester** : relancer `etudiant.sql` (ou le bloc `specialite_competence` commenté en bas du fichier), recompiler le SCSS, puis `?url=profil`.
+
+---
+
+## 15/12/2026 — Bouton connexion dans le header
+
+**Demande** : une icône « connexion » à côté de l'engrenage, qui mène à la page de connexion.
+
+**Comment j'ai fait**
+1. `Views/header.php` : j'ai mis le lien et le formulaire du thème dans un `div.entete__outils` pour les aligner à droite. Le lien est un SVG inline (cercle + épaules, tracé en `stroke="currentColor"`).
+2. **Lien intelligent** : `empty($_SESSION['compte_id'])` → connexion, sinon → `?url=profil`. L'icône devient rose quand on est sur une des pages connexion / inscription / profil.
+3. `module/_header.scss` : `&__outils` (flex, `gap`), `&__compte` (41px comme l'engrenage, même épaisseur de trait que le footer). `theme/_sombre.scss` : couleur blanche en mode sombre.
+
+---
+
+## 15/12/2026 — Connexion élèves + formulaire de profil (branche adem-connexion)
+
+**Demande** : une connexion réservée aux élèves (mail scolaire obligatoire), puis un formulaire où tous les champs sont obligatoires (description de 30 caractères minimum), comme les colonnes de la table `etudiant`.
+
+**Le parcours** : `?url=inscription` (créer le compte) → `?url=connexion` → `?url=profil` (formulaire) → `?url=deconnexion`.
+
+**Comment j'ai fait**
+1. **Table `compte`** (`etudiant.sql`) : `email` (UNIQUE), `mot_de_passe` (haché) et `etudiant_id` (NULL tant que le profil n'est pas rempli). Je ne mélange pas ça avec `etudiant` : un badge n'a pas à contenir un mot de passe.
+2. **Modèles** (comme dans le cours) : `Compte.php` (getters/setters qui renvoient `$this`) et `CompteRepository.php` (requêtes préparées : `findByEmail`, `findById`, `creer`, `lierEtudiant`). J'ai ajouté `findByEmail`, `creer` et `modifier` dans `EtudiantRepository.php`.
+3. **Contrôleur `ConnexionControllers.php`** avec 4 méthodes : `connexion`, `inscription`, `deconnexion`, `profil`. Les routes sont dans le `match` de `public/index.php`.
+4. **Mail scolaire obligatoire** : `filter_var(..., FILTER_VALIDATE_EMAIL)` vérifie que c'est un mail, puis `str_ends_with` vérifie la fin `@lamanu.fr` (constante `DOMAINE_ECOLE` en haut du contrôleur, à changer si besoin). C'est vérifié côté PHP : le HTML seul se contourne.
+5. **Mot de passe** : `password_hash` à l'inscription, `password_verify` à la connexion. On ne stocke jamais le mot de passe en clair. Le message d'erreur est le même si le mail n'existe pas ou si le mot de passe est faux.
+6. **Session** : `$_SESSION['compte_id']` (la session est déjà démarrée dans `index.php`). `session_regenerate_id(true)` à la connexion pour changer l'identifiant de session. Sans session, `?url=profil` redirige vers la connexion.
+7. **Formulaire de profil** : on lit seulement les champs attendus (liste blanche) avec `trim`, puis `verifier()` contrôle :
+   - tous les champs remplis (sinon « Ce champ est obligatoire »),
+   - description : `mb_strlen >= 30`,
+   - âge 15-99, contrat et niveau dans une liste, spécialité qui existe en base,
+   - liens avec `FILTER_VALIDATE_URL`, mail, téléphone (regex), date `Y-m-d`.
+8. **Photo** : envoi du fichier (`$_FILES`), 2 Mo max, type deviné avec `getimagesize` (le vrai contenu, pas le nom du fichier), rangée dans `public/images/etudiant-<id>.jpg|png|webp`. Seul le chemin va en base, comme les autres photos.
+9. **Création ou modification** : si le compte n'a pas encore de profil → `INSERT` dans `etudiant` puis `lierEtudiant`. S'il en a déjà un → `UPDATE`, formulaire pré-rempli. À l'inscription, si un profil existe déjà avec le même mail, il est rattaché au compte.
+10. **Sécurité** : requêtes préparées partout, sorties échappées avec `e()`.
+11. **Vues** : `Views/Connexion/{connexion,inscription,profil}.php`. **SCSS** : `module/_connexion.scss` (BEM `.connexion` et `.formulaire`), variables dans `base/_variables.scss`, couleurs du mode sombre dans `theme/_sombre.scss`.
+
+**Pour tester** : relancer `etudiant.sql` (ou juste le `CREATE TABLE compte` en bas du fichier), compiler le SCSS, aller sur `?url=inscription`.
+
+---
+
 ## 15/12/2026 — Icônes du footer mobile plus grandes
 
 **Demande** : les SVG de la barre du bas (mobile) étaient trop petits par rapport à la maquette Figma.
