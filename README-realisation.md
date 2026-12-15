@@ -5,6 +5,16 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Plus de blanc pendant la transition de l'accueil mobile (branche adem-anim_fond)
+
+**Problème** : quand l'écran de bienvenue s'efface en fondu (`opacity` vers 0), on voyait le fond blanc de la page derrière, parce que chaque écran a son propre dégradé et que rien ne se trouve sous lui.
+
+**Comment j'ai fait** : dans `_home.scss`, j'ai mis le **même dégradé rose -> bleu** sur le conteneur `.home`. Quand l'écran devient transparent, on voit le dégradé du conteneur (identique) au lieu du blanc, et l'écran de choix apparaît dessus. Un seul ajout de CSS, rien à changer dans le JS.
+
+**Vérifié** : à la fin du fondu, l'écran est à `opacity: 0` et la zone reste en dégradé (capture en 393px).
+
+---
+
 ## 15/12/2026 — Animations de fondu sur l'accueil (branche adem-anim_acceuil)
 
 **Demande** : des animations légères en JS sur l'accueil PC et sur les 2 écrans mobile, comme un fondu dans un diaporama.
