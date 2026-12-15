@@ -65,13 +65,7 @@ body {
   color: #000;
 }
 [data-theme=sombre] .badge-icone {
-  background: #fff;
-}
-[data-theme=sombre] .badge-icone img {
-  filter: invert(1);
-}
-[data-theme=sombre] .badge-icone-texte {
-  color: #000;
+  border: 1px solid #3d3d3d;
 }
 [data-theme=sombre] .badge-competences li {
   border-color: #fff;

@@ -5,6 +5,19 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Vrais logos des compétences et logiciels (branche adem-icone)
+
+**Demande** : remplacer mes pictogrammes par les vrais logos (JS jaune, PHP, HTML5...), avec Photoshop, Illustrator et InDesign pour la suite Adobe.
+
+**Comment j'ai fait**
+1. **Source** : la bibliothèque **Devicon** (licence MIT), via `cdn.jsdelivr.net`. Je ne l'installe pas : je télécharge une seule fois les fichiers `.svg` (22,5 Ko en tout) dans `public/images/icones/`, donc le site ne dépend d'aucun service externe.
+2. **Correspondances** (le nom du fichier reste celui de la base, donc `competence.icone` n'a pas changé) : JavaScript, PHP, HTML5, MySQL (pour SQL), VS Code, GitHub, Figma, Canva, Photoshop, Illustrator. Les 6 sans logo (Identité visuelle, Maquettage UX/UI, Community management, Stratégie de contenu, Front-end, Back-end) et Gestion Database gardent mes pictogrammes, pour ne pas avoir 2 fois le logo MySQL.
+3. **Suite Adobe éclatée en 3 logiciels**, comme sur le Figma (Ps, Ai, Id) : la ligne id 4 devient `Photoshop`, j'ajoute `Illustrator` (id 17) et `InDesign` (id 18) à la fin de `competence`, et je les lie à Léa, Rina et aux spécialités créa (`etudiant_competence`, `specialite_competence`). Ajouter à la fin évite de décaler les id existants. Base déjà créée : les requêtes sont en commentaire en bas de `etudiant.sql`.
+4. **Retouches pour le fond noir** : GitHub est noir, donc recoloré en blanc (`fill`). Les logos Photoshop/Illustrator « plain » sont des silhouettes avec des trous : j'ai ajouté un rectangle de la couleur des lettres derrière. Le dauphin MySQL est éclairci. **InDesign n'existe pas dans Devicon** : je l'ai dessiné à la main dans le même style.
+5. **Mode sombre** : j'ai supprimé l'inversion des couleurs (elle aurait abîmé les logos). Les carrés restent noirs avec un liseré fin.
+
+---
+
 ## 15/12/2026 — Carrés du badge +15 %
 
 **Demande** : agrandir d'environ 15 % le niveau et les carrés noirs.
