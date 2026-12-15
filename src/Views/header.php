@@ -1,10 +1,7 @@
 <?php
 // En-tête commun : inclus par layout.php sur toutes les pages
 // (sauf si le contrôleur passe 'sansEntete' => true, comme l'accueil)
-$pageActuelle = $_GET['url'] ?? 'accueil';
-// pages qui dépendent d'une rubrique du menu : on souligne cette rubrique
-$rubriques = ['favori' => 'favoris', 'resultats' => 'wizard'];
-$pageActuelle = $rubriques[$pageActuelle] ?? $pageActuelle;
+$pageActuelle = rubriqueActuelle();
 $liens = [
     'badges' => 'SWIPE',
     'wizard' => 'WIZARD',

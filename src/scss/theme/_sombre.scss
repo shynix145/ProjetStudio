@@ -62,6 +62,20 @@
         border-color: $sombre-texte;
     }
 
+    // ----- Barre du bas (mobile) -----
+    .pied {
+        background: $sombre-carte;
+        box-shadow: $sombre-lueur;
+    }
+
+    .pied__lien {
+        color: $sombre-texte;
+
+        &[aria-current='page'] {
+            color: $couleur-rose;
+        }
+    }
+
     // ----- Swipe -----
     .swipe-fil-cache {
         fill: $sombre-fond;   // cache le haut des lanières avec la couleur du fond

@@ -70,6 +70,16 @@ body {
 [data-theme=sombre] .badge-competences li {
   border-color: #fff;
 }
+[data-theme=sombre] .pied {
+  background: #1c1c1c;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.16);
+}
+[data-theme=sombre] .pied__lien {
+  color: #fff;
+}
+[data-theme=sombre] .pied__lien[aria-current=page] {
+  color: #e02a88;
+}
 [data-theme=sombre] .swipe-fil-cache {
   fill: #121212;
 }
@@ -207,6 +217,58 @@ main {
 }
 .entete__reglages[aria-pressed=true] {
   rotate: 90deg;
+}
+
+.pied {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  height: 72px;
+  padding-bottom: env(safe-area-inset-bottom);
+  box-sizing: content-box;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: center;
+  background: #fff;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+}
+@media (min-width: 768px) {
+  .pied {
+    display: none;
+  }
+}
+.pied__lien {
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  color: #111;
+  transition: color 0.2s;
+}
+.pied__lien[aria-current=page] {
+  color: #e02a88;
+}
+.pied svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.avec-pied main {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .avec-pied main {
+    padding-bottom: 0;
+  }
 }
 
 .badge {
@@ -887,8 +949,15 @@ main {
 .swipe-message {
   position: fixed;
   left: 50%;
-  bottom: 28px;
-  z-index: 10;
+  bottom: 88px;
+  z-index: 21;
+}
+@media (min-width: 768px) {
+  .swipe-message {
+    bottom: 28px;
+  }
+}
+.swipe-message {
   margin: 0;
   padding: 8px 16px;
   border-radius: 999px;
@@ -913,7 +982,14 @@ main {
   --nom-etape: 0.9375rem;
   --chiffre-etape: 1rem;
   --echelle: 1;
-  min-height: calc(100svh - 69px);
+  min-height: calc(100svh - 69px - 72px);
+}
+@media (min-width: 768px) {
+  .wizard {
+    min-height: calc(100svh - 69px);
+  }
+}
+.wizard {
   display: flex;
   flex-direction: column;
   background: #fff;

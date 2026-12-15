@@ -11,6 +11,13 @@ use App\Models\SpecialiteRepository;
 
 require_once __DIR__ . '/../Helper/function.php';
 
+// Wizard : 4 questions (domaine, projet, contrat, niveau) pour trouver les bons profils.
+// Tout passe par l'URL en GET : chaque étape renvoie les réponses déjà données,
+// il n'y a ni session ni base de données avant la page des résultats.
+//   ?url=wizard&etape=1                  -> question 1
+//   ?url=wizard&etape=2&domaine=dev      -> question 2 (avec la réponse 1)
+//   ...
+//   ?url=resultats&domaine=dev&...       -> les profils trouvés
 class WizardControllers
 {
     // Les choix de chaque étape : valeur envoyée dans l'URL => texte affiché
@@ -20,6 +27,7 @@ class WizardControllers
         'marketing' => 'Marketing digital, communication et stratégie commerciales'
     ];
 
+    // Étape 2 : la liste dépend du domaine choisi à l'étape 1
     private array $projets = [
         'dev' => [
             'refonte' => 'Refonte de site web',
@@ -67,8 +75,10 @@ class WizardControllers
         return (string) array_keys($autorises)[0];
     }
 
+    // ?url=wizard&etape=N : affiche une question du wizard
     public function index(): void
     {
+        // Numéro d'étape : hors de 1 à 4 (URL modifiée), on repart au début
         $etape = (int) ($_GET['etape'] ?? 1);
         if ($etape < 1 || $etape > 4) {
             $etape = 1;
@@ -80,10 +90,17 @@ class WizardControllers
         $contrat = $this->lire('contrat', $this->contrats);
         $niveau = $this->lire('niveau', $this->niveaux);
 
+        // Valeurs par défaut, remplacées selon l'étape ci-dessous
         $cache = []; // réponses des étapes précédentes, renvoyées en champs cachés
         $icones = [];
         $questionPc = '';
 
+        // Ce qui change d'une étape à l'autre :
+        //   $champ    : nom du champ radio (= nom du paramètre dans l'URL)
+        //   $choix    : les réponses possibles
+        //   $valeur   : la réponse cochée par défaut
+        //   $variante : la mise en page des choix (liste, grille, niveaux)
+        //   $icones   : l'icône de chaque choix (nom d'un SVG de images/wizard/)
         if ($etape === 1) {
             $champ = 'domaine';
             $choix = $this->domaines;
@@ -122,6 +139,8 @@ class WizardControllers
             $sens = 'retour';
         }
 
+        // Bouton Retour : l'étape précédente, avec les réponses déjà données
+        // (à l'étape 1, on revient à l'accueil)
         $retour = '?url=accueil';
         if ($etape > 1) {
             $retour = '?url=wizard&sens=retour&etape=' . ($etape - 1);
@@ -130,6 +149,8 @@ class WizardControllers
             }
         }
 
+        // Bouton Valider : le formulaire est en GET, ses champs cachés construisent
+        // l'URL suivante (étape + 1, ou la page des résultats après l'étape 4)
         $suivant = ['url' => 'resultats'];
         if ($etape < 4) {
             $suivant = ['url' => 'wizard', 'etape' => $etape + 1];
@@ -151,12 +172,16 @@ class WizardControllers
         ]);
     }
 
+    // ?url=resultats&domaine=...&contrat=...&niveau=... : les profils trouvés.
+    // Le projet (étape 2) n'est pas utilisé pour filtrer : la base n'a pas cette information.
     public function resultats(): void
     {
         $domaine = $this->lire('domaine', $this->domaines);
         $contrat = $this->lire('contrat', $this->contrats);
         $niveau = $this->lire('niveau', $this->niveaux);
 
+        // Domaine choisi -> id des spécialités en base (table specialite) :
+        // 1 = Création/Design/Marketing, 2 = Développement, 3 = Création/Design
         $specialites = [1];
         if ($domaine === 'dev') {
             $specialites = [2];
@@ -174,6 +199,8 @@ class WizardControllers
             $contratsOk = ['stage et alternance'];
         }
 
+        // On parcourt les étudiants et on saute ceux qui ne correspondent pas
+        // (continue = étudiant suivant). On s'arrête aux 3 premiers trouvés.
         $trouves = [];
         foreach ((new EtudiantRepository())->findAll() as $etudiant) {
             if (!in_array($etudiant->getSpecialiteId(), $specialites)) {
@@ -192,6 +219,7 @@ class WizardControllers
             }
         }
 
+        // Mêmes données que la page des badges : la vue réutilise Etudiant/badge.php
         $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {
             $specialites[$specialite->getId()] = $specialite;

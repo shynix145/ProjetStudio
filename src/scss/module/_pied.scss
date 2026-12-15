@@ -1,0 +1,58 @@
+@use '../base' as *;
+
+// Barre de navigation du bas (mobile) : Wizard, Swipe, Favoris.
+// Fixée en bas de l'écran ; sur PC, c'est le menu du header qui sert.
+.pied {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: $z-pied;
+    height: $pied-hauteur;
+    // iPhone sans bouton : la barre passe au-dessus de la ligne d'accueil
+    padding-bottom: env(safe-area-inset-bottom);
+    box-sizing: content-box;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    background: $couleur-blanc;
+    border-radius: $rayon-l $rayon-l 0 0;
+    box-shadow: $pied-ombre;
+
+    @include pc {
+        display: none;
+    }
+
+    &__lien {
+        justify-self: center;
+        display: grid;
+        place-items: center;
+        width: $pied-hauteur;
+        height: $pied-hauteur;
+        color: $couleur-texte;
+        transition: color $duree-transition;
+
+        &[aria-current='page'] {
+            color: $couleur-rose;
+        }
+    }
+
+    svg {
+        width: $pied-icone;
+        height: $pied-icone;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+    }
+}
+
+// Le contenu ne passe pas sous la barre
+.avec-pied main {
+    padding-bottom: calc(#{$pied-hauteur} + env(safe-area-inset-bottom));
+
+    @include pc {
+        padding-bottom: 0;
+    }
+}

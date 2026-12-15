@@ -10,11 +10,14 @@
     <!-- ?v=... change à chaque recompilation : le navigateur recharge la CSS au lieu de garder l'ancienne -->
     <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../../public/css/style.css') ?>">
 </head>
-<body>
+<body<?= empty($sansEntete) ? ' class="avec-pied"' : '' ?>>
     <?php if (empty($sansEntete)) {
         require __DIR__ . '/header.php';
     } ?>
     <main><?= $content ?></main>
+    <?php if (empty($sansEntete)) {
+        require __DIR__ . '/footer.php';
+    } ?>
     <script src="js/badge.js?v=<?= filemtime(__DIR__ . '/../../public/js/badge.js') ?>" defer></script>
     <script src="js/swipe.js?v=<?= filemtime(__DIR__ . '/../../public/js/swipe.js') ?>" defer></script>
     <script src="js/decoupe.js?v=<?= filemtime(__DIR__ . '/../../public/js/decoupe.js') ?>" defer></script>

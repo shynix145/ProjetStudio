@@ -10,7 +10,12 @@
     --chiffre-etape: #{$etape-chiffre};
     --echelle: 1;
 
-    min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur}); // l'en-tête commun est au-dessus
+    // l'en-tête est au-dessus, la barre du bas en dessous (mobile)
+    min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur} - #{$pied-hauteur});
+
+    @include pc {
+        min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur});
+    }
     display: flex;
     flex-direction: column;
     background: $couleur-blanc;

@@ -69,3 +69,12 @@ function repartirCompetences(array $competences, bool $estDev): array
     $verso = array_values(array_filter($competences, fn($c) => !in_array($c, $recto, true)));
     return [$recto, $verso];
 }
+
+// Rubrique du menu à mettre en avant (header PC et barre du bas sur mobile).
+// Les pages qui dépendent d'une rubrique gardent cette rubrique active.
+function rubriqueActuelle(): string
+{
+    $page = $_GET['url'] ?? 'accueil';
+    $rubriques = ['favori' => 'favoris', 'resultats' => 'wizard'];
+    return $rubriques[$page] ?? $page;
+}

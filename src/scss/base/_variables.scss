@@ -157,6 +157,10 @@ $poids-tres-gras-logo: 900;
 
 // Dimensions du wizard (mobile puis PC)
 $entete-hauteur: 69px;
+$pied-hauteur: 72px; // barre de navigation du bas (mobile)
+$pied-icone: 30px;
+$pied-ombre: 0 -4px 20px rgba(0, 0, 0, 0.08);
+$z-pied: 20;
 $etape-cercle: 36px;
 $etape-cercle-pc: 76px;
 $etape-ligne: 28px;

@@ -284,8 +284,13 @@
 .swipe-message {
     position: fixed;
     left: 50%;
-    bottom: $espace-xxl;
-    z-index: 10;
+    bottom: $pied-hauteur + $espace-l;
+    z-index: $z-pied + 1;
+
+    @include pc {
+        bottom: $espace-xxl;
+    }
+
     margin: 0;
     padding: $espace-s $espace-l;
     border-radius: $rayon-pilule;
