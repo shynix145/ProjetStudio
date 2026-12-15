@@ -38,13 +38,33 @@
     }
 
     svg {
-        width: $pied-icone;
-        height: $pied-icone;
         fill: none;
         stroke: currentColor;
-        stroke-width: 1.8;
+        stroke-width: $pied-trait;
         stroke-linejoin: round;
         stroke-linecap: round;
+    }
+
+    // non-scaling-stroke : le trait garde la même épaisseur malgré l'agrandissement du SVG
+    svg path,
+    svg rect {
+        vector-effect: non-scaling-stroke;
+    }
+
+    // Une taille par icône (1er lien = wizard, 2e = swipe, 3e = favoris)
+    &__lien:nth-child(1) svg {
+        width: $pied-icone-wizard;
+        height: $pied-icone-wizard;
+    }
+
+    &__lien:nth-child(2) svg {
+        width: $pied-icone-swipe;
+        height: $pied-icone-swipe;
+    }
+
+    &__lien:nth-child(3) svg {
+        width: $pied-icone-favoris;
+        height: $pied-icone-favoris;
     }
 }
 

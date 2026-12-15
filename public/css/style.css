@@ -253,13 +253,27 @@ main {
   color: #e02a88;
 }
 .pied svg {
-  width: 30px;
-  height: 30px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.8;
+  stroke-width: 2px;
   stroke-linejoin: round;
   stroke-linecap: round;
+}
+.pied svg path,
+.pied svg rect {
+  vector-effect: non-scaling-stroke;
+}
+.pied__lien:nth-child(1) svg {
+  width: 38px;
+  height: 38px;
+}
+.pied__lien:nth-child(2) svg {
+  width: 49px;
+  height: 49px;
+}
+.pied__lien:nth-child(3) svg {
+  width: 40px;
+  height: 40px;
 }
 
 .avec-pied main {

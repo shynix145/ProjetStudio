@@ -5,6 +5,23 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Icônes du footer mobile plus grandes
+
+**Demande** : les SVG de la barre du bas (mobile) étaient trop petits par rapport à la maquette Figma.
+
+**Ce que dit la maquette** (frame `SWIPE tableau`) : étoile (wizard) 30px, souris (swipe) 25x40px, marque-page (favoris) 26x30px. Ces tailles sont celles du **dessin** lui-même.
+
+**Le problème** : nos SVG ont un `viewBox="0 0 24 24"` et le dessin n'en occupe qu'environ 80 %. Avec `width: 30px` sur le SVG, le dessin ne faisait que ~24px.
+
+**Ce que j'ai fait**
+1. `base/_variables.scss` : 3 variables, une par icône (`$pied-icone-wizard: 38px`, `$pied-icone-swipe: 49px`, `$pied-icone-favoris: 40px`), calculées pour que le dessin ait la taille de la maquette. Une variable `$pied-trait: 2px` pour l'épaisseur du trait.
+2. `module/_pied.scss` : une taille par lien avec `&__lien:nth-child(1) svg`, `(2)` et `(3)`.
+3. **`vector-effect: non-scaling-stroke`** sur les `path` et `rect` : quand on agrandit un SVG, son trait grossit aussi. Cette propriété garde un trait de 2px quelle que soit la taille, donc les icônes restent fines comme sur Figma.
+
+**Pour régler** : change les 3 variables `$pied-icone-*` si tu veux encore plus gros ou plus petit.
+
+---
+
 ## 14/12/2026 — Défilement vers le bas entre les étapes (remplace le glissement horizontal)
 
 **Demande** : pas un glissement de côté, mais un effet de **défilement vers le bas** à chaque clic sur *valider*.

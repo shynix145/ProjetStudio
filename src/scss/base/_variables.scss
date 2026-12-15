@@ -158,7 +158,12 @@ $poids-tres-gras-logo: 900;
 // Dimensions du wizard (mobile puis PC)
 $entete-hauteur: 69px;
 $pied-hauteur: 72px; // barre de navigation du bas (mobile)
-$pied-icone: 30px;
+// Taille des icônes de la barre du bas (le dessin occupe ~80% du carré SVG de 24px)
+// -> étoile 30px, souris de swipe 40px de haut, marque-page 30px, comme dans la maquette
+$pied-icone-wizard: 38px;
+$pied-icone-swipe: 49px;
+$pied-icone-favoris: 40px;
+$pied-trait: 2px; // épaisseur du trait, identique quelle que soit la taille
 $pied-ombre: 0 -4px 20px rgba(0, 0, 0, 0.08);
 $z-pied: 20;
 $etape-cercle: 36px;
