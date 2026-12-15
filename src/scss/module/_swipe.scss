@@ -147,11 +147,9 @@
         position: absolute;
         top: 50%;
         z-index: 2;
+        @include centre;
         width: $swipe-fleche-taille;
         height: $swipe-fleche-taille;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         border: none;
         border-radius: 50%;
         font-size: $taille-titre;
@@ -286,17 +284,8 @@
     left: 50%;
     bottom: $pied-hauteur + $espace-l;
     z-index: $z-pied + 1;
-
-    @include pc {
-        bottom: $espace-xxl;
-    }
-
+    @include bulle;
     margin: 0;
-    padding: $espace-s $espace-l;
-    border-radius: $rayon-pilule;
-    background: $couleur-texte;
-    color: $couleur-blanc;
-    font-weight: $poids-moyen;
     white-space: nowrap;
     translate: -50% 20px;
     opacity: 0;
@@ -306,5 +295,9 @@
     &.est-visible {
         translate: -50% 0;
         opacity: 1;
+    }
+
+    @include pc {
+        bottom: $espace-xxl;
     }
 }

@@ -12,16 +12,13 @@
 
     // l'en-tête est au-dessus, la barre du bas en dessous (mobile)
     min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur} - #{$pied-hauteur});
-
-    @include pc {
-        min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur});
-    }
     display: flex;
     flex-direction: column;
     background: $couleur-blanc;
     color: $couleur-noir;
 
     @include pc {
+        min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur}); // pas de barre du bas sur PC
         --cercle: #{$etape-cercle-pc};
         --ligne: #{$etape-ligne-pc};
         --marge-etape: #{$etape-marge-pc};
@@ -87,14 +84,13 @@
     // ----- Indicateur d'étapes -----
     &__etapes {
         grid-area: etapes;
+        @include liste-vide;
         display: flex;
         justify-content: center;
-        margin: $espace-xxxl 0 0;
-        padding: 0;
-        list-style: none;
+        margin-top: $espace-xxxl;
 
         @include pc {
-            margin: 0;
+            margin-top: 0;
         }
     }
 
@@ -111,11 +107,9 @@
 
     &__rond {
         position: relative;
+        @include centre;
         width: var(--cercle);
         height: var(--cercle);
-        display: flex;
-        align-items: center;
-        justify-content: center;
         margin-bottom: $espace-xs;
         border: $etape-trait solid $couleur-gris-bordure;
         border-radius: 50%;
@@ -205,24 +199,25 @@
 
         &--liste {
             gap: $gap-liste;
-            @include pc { gap: $gap-choix-pc-y $gap-choix-pc-x; }
         }
 
         &--grille {
             grid-template-columns: 1fr 1fr;
             gap: $gap-grille-y $gap-grille-x;
+        }
+
+        // PC : liste et grille prennent l'écart des 2 colonnes
+        &--liste,
+        &--grille {
             @include pc { gap: $gap-choix-pc-y $gap-choix-pc-x; }
         }
 
+        // niveaux : 3 petits carrés, sur mobile comme sur PC
+        // (écrit après la règle PC du dessus, donc il l'emporte)
         &--niveaux {
             grid-template-columns: repeat(3, $choix-niveau-largeur);
             justify-content: center;
             gap: $gap-niveaux;
-
-            @include pc {
-                grid-template-columns: repeat(3, $choix-niveau-largeur);
-                gap: $gap-niveaux;
-            }
         }
     }
 
@@ -238,10 +233,8 @@
 
     &__option {
         position: relative;
+        @include centre;
         min-height: $choix-grille-hauteur;
-        display: flex;
-        align-items: center;
-        justify-content: center;
         padding: $espace-s $espace-m;
         border: $bordure-fine solid $couleur-gris-bordure;
         border-radius: $choix-rayon;
@@ -323,25 +316,31 @@
         transform: translateY(-50%);
         color: $couleur-noir;
 
-        &--laptop    { width: calc(25px * var(--echelle)); height: calc(20px * var(--echelle)); @include icone-masque('#{$chemin-images}laptop.svg'); }
-        &--palette   { width: calc(22px * var(--echelle)); height: calc(22px * var(--echelle)); @include icone-masque('#{$chemin-images}palette.svg'); }
-        &--briefcase { width: calc(31px * var(--echelle)); height: calc(24px * var(--echelle)); @include icone-masque('#{$chemin-images}briefcase.svg'); }
-        &--clipboard { width: calc(27px * var(--echelle)); height: calc(28px * var(--echelle)); @include icone-masque('#{$chemin-images}clipboard.svg'); }
-        &--personne  { width: calc(23px * var(--echelle)); height: calc(28px * var(--echelle)); @include icone-masque('#{$chemin-images}personne.svg'); }
+        // une classe par icône : .wizard__icone--laptop, --palette... (liste dans _variables.scss)
+        @each $nom, $largeur, $hauteur in $icones-wizard {
+            &--#{$nom} {
+                width: echelle($largeur);
+                height: echelle($hauteur);
+                @include icone-masque('#{$chemin-images}#{$nom}.svg');
+            }
+        }
 
         // icône "audio" = 3 morceaux SVG superposés dans une boîte de 24px
         &--audio {
-            width: calc(24px * var(--echelle));
-            height: calc(24px * var(--echelle));
+            width: echelle(24px);
+            height: echelle(24px);
         }
     }
 
     &__partie {
         position: absolute;
 
-        &--1 { inset: 4.17% 4.29% 58.59% 58.47%; @include icone-masque('#{$chemin-images}audio-1.svg'); }
-        &--2 { inset: 20.83% 41.67% 45.83% 25%;  @include icone-masque('#{$chemin-images}audio-2.svg'); }
-        &--3 { inset: 58.33% 25% 12.5% 8.33%;    @include icone-masque('#{$chemin-images}audio-3.svg'); }
+        @each $numero, $position in $audio-parties {
+            &--#{$numero} {
+                inset: $position;
+                @include icone-masque('#{$chemin-images}audio-#{$numero}.svg');
+            }
+        }
     }
 
     &__radio:checked + &__option &__icone {
@@ -367,9 +366,7 @@
     &__bouton {
         width: $bouton-wizard-largeur;
         height: $bouton-wizard-hauteur;
-        display: flex;
-        align-items: center;
-        justify-content: center;
+        @include centre;
         border: $bordure-fine solid $couleur-rose;
         border-radius: $rayon-pilule;
         font-family: $police-choix;

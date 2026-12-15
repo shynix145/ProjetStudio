@@ -24,12 +24,11 @@ $sombre-bleu: #4a8fc0; // bleu éclairci : le bleu foncé ne se lit pas sur du n
 $sombre-lueur: 0 0 40px rgba(255, 255, 255, 0.16);
 
 // Couleur du badge selon l'id de la spécialité en base
+// 1 = Création / Design / Marketing, 2 = Développement web, 3 = Général (provisoire)
 $couleurs-specialite: (
-  1: $couleur-rose,
-  // Création / Design / Marketing
-  2: $couleur-bleu,
-  // Développement web
-  3: $couleur-turquoise, // Général (provisoire)
+    1: $couleur-rose,
+    2: $couleur-bleu,
+    3: $couleur-turquoise,
 );
 $opacite-teinte: 0.25;
 
@@ -100,11 +99,8 @@ $delai-survol: 0.4s; // PC : temps de survol avant que la carte se retourne
 $swipe-echelle-cote: 0.82;
 $swipe-flou-cote: 3px;
 $swipe-opacite-cote: 0.6;
-$swipe-ecart-pc: clamp(
-  #{$espace-xxxl},
-  12vw,
-  260px
-); // écart entre les badges : plus l'écran est large, plus ils s'écartent (3 badges visibles)
+// écart entre les badges : plus l'écran est large, plus ils s'écartent (3 badges visibles)
+$swipe-ecart-pc: clamp(#{$espace-xxxl}, 12vw, 260px);
 $swipe-fleche-taille: 48px;
 $duree-swipe: 0.3s;
 
@@ -121,8 +117,7 @@ $fil-sous-le-fil: 150px; // lanière visible entre le fil et la carte (badge du 
 $fil-decoupe: 69px; // pointillés "coupez ici" sous le fil
 $fil-decoupe-largeur: 100px;
 $fil-inclinaison-cote: 5deg; // les badges sur les côtés penchent vers l'extérieur
-$sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $fente-dans-carte +
-  $fente-hauteur * 0.5;
+$sangle-hauteur-pc: $fil-centre + $fil-sous-le-fil + $pivot-bascule;
 
 // Découpe : pointillés sur la lanière, la souris ou le doigt qui passe dessus coupe le badge
 $decoupe-haut: 45px; // mobile : distance depuis le haut de la lanière
@@ -182,7 +177,6 @@ $choix-liste-hauteur-pc: 76px;
 $choix-grille-hauteur: 82px;
 $choix-niveau-largeur: 82px;
 $choix-niveau-hauteur: 72px;
-$choix-largeur-max-pc: 478px;
 $choix-rayon: 23px;
 $choix-icone-decalage: 23px;
 $choix-texte-decalage: 71px; // texte décalé quand il y a une icône
@@ -207,7 +201,24 @@ $bouton-wizard-hauteur-pc: 48px;
 $taille-bouton-wizard-pc: 1rem;
 $echelle-icone-pc: 1.28; // icônes 25px -> 32px sur PC
 $gap-nav-pc: 32px;
+$bouton-entete: 41px; // connexion et engrenage du header
 $chemin-images: "../images/wizard/";
+
+// Icônes des choix du wizard : nom du fichier SVG, largeur, hauteur (taille mobile)
+$icones-wizard: (
+    laptop 25px 20px,
+    palette 22px 22px,
+    briefcase 31px 24px,
+    clipboard 27px 28px,
+    personne 23px 28px,
+);
+
+// Icône "audio" : 3 morceaux SVG placés dans une boîte de 24px (inset de chaque morceau)
+$audio-parties: (
+    1: 4.17% 4.29% 58.59% 58.47%,
+    2: 20.83% 41.67% 45.83% 25%,
+    3: 58.33% 25% 12.5% 8.33%,
+);
 
 // Dimensions de l'accueil
 $largeur-texte-accueil: 309px;
