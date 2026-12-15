@@ -13,45 +13,58 @@
         color: $sombre-texte;
     }
 
+    // ----- Éléments communs à plusieurs pages -----
+    // cartes et barre du bas : gris foncé avec un halo blanc
+    .badge-face,
+    .favori-carte,
+    .pied {
+        background: $sombre-carte;
+        box-shadow: $sombre-lueur;
+    }
+
+    // inversés : fond blanc, texte noir
+    .swipe-message,
+    .favoris-message,
+    .favori-logiciel {
+        background: $sombre-texte;
+        color: $couleur-noir;
+    }
+
+    .badge-fente,
+    .favori-fente {
+        background: $sombre-fente;
+    }
+
+    .badge-competences li,
+    .favori-tag {
+        border-color: $sombre-texte;
+    }
+
+    // textes et icônes noirs qui passent en blanc
+    .entete__logo,
+    .entete__lien,
+    .entete__compte,
+    .entete__reglages,
+    .badge-decoupe,
+    .swipe-vue,
+    .pied__lien,
+    .wizard__icone {
+        color: $sombre-texte;
+    }
+
     // ----- Header -----
     .entete {
         background: $sombre-fond;
     }
 
-    .entete__logo,
-    .entete__lien,
-    .entete__compte,
-    .entete__reglages {
-        color: $sombre-texte;
-    }
-
     // ----- Badges -----
     // Développement : bleu éclairci pour la lanière, le titre, le cadre photo...
     .badge-2 {
-        --couleur: #{$sombre-bleu};
-        --teinte: #{rgba($sombre-bleu, $opacite-teinte)};
-    }
-
-    .badge-face {
-        background: $sombre-carte;
-        box-shadow: $sombre-lueur;
+        @include couleurs-badge($sombre-bleu);
     }
 
     .badge-carte:focus-visible .badge-face {
         box-shadow: 0 0 0 $bordure-verso var(--couleur), $sombre-lueur;
-    }
-
-    .badge-fente {
-        background: $sombre-fente;
-    }
-
-    .badge-decoupe {
-        color: $sombre-texte;
-    }
-
-    .swipe-message {
-        background: $sombre-texte;
-        color: $couleur-noir;
     }
 
     // icônes : tuile blanche, sinon les pictogrammes foncés (GitHub, Front-end...) disparaissent sur la carte sombre
@@ -60,22 +73,9 @@
         overflow: hidden;
     }
 
-    .badge-competences li {
-        border-color: $sombre-texte;
-    }
-
     // ----- Barre du bas (mobile) -----
-    .pied {
-        background: $sombre-carte;
-        box-shadow: $sombre-lueur;
-    }
-
-    .pied__lien {
-        color: $sombre-texte;
-
-        &[aria-current='page'] {
-            color: $couleur-rose;
-        }
+    .pied__lien[aria-current='page'] {
+        color: $couleur-rose;
     }
 
     // ----- Connexion / formulaire de profil -----
@@ -96,10 +96,6 @@
 
     .swipe-fleche {
         background: $sombre-bleu;
-    }
-
-    .swipe-vue {
-        color: $sombre-texte;
     }
 
     // ----- Wizard -----
@@ -141,38 +137,11 @@
         background: rgba($couleur-rose, .18);
     }
 
-    .wizard__icone {
-        color: $sombre-texte;
-    }
-
     .wizard__radio:checked + .wizard__option .wizard__icone {
         color: $couleur-rose;
     }
 
     // ----- Favoris -----
-    .favori-carte {
-        background: $sombre-carte;
-        box-shadow: $sombre-lueur;
-    }
-
-    .favori-fente {
-        background: $sombre-fente;
-    }
-
-    .favori-tag {
-        border-color: $sombre-texte;
-    }
-
-    .favori-logiciel {
-        background: $sombre-texte;
-        color: $couleur-noir;
-    }
-
-    .favoris-message {
-        background: $sombre-texte;
-        color: $couleur-noir;
-    }
-
     .favori-supprimer {
         border-color: $sombre-bordure;
         background: $sombre-carte;

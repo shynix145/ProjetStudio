@@ -13,3 +13,60 @@
     -webkit-mask: url($fichier) center / contain no-repeat;
     mask: url($fichier) center / contain no-repeat;
 }
+
+// Contenu centré dans les deux sens (comme le mixin "center" du cours)
+@mixin centre {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+// Liste sans puces ni marges
+@mixin liste-vide {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+// Icône SVG dessinée en trait, épaisseur par défaut celle des icônes du footer
+@mixin icone-trait($epaisseur: $pied-trait) {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: $epaisseur;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+// Couleurs d'une spécialité (lanière, titre, cadre photo...) : --couleur et sa teinte claire
+@mixin couleurs-badge($couleur) {
+    --couleur: #{$couleur};
+    --teinte: #{rgba($couleur, $opacite-teinte)};
+}
+
+// Nom surligné à mi-hauteur avec la teinte de la spécialité
+@mixin surligne {
+    background: linear-gradient(transparent 55%, var(--teinte) 55%);
+}
+
+// Fente noire du badge (badge complet et carte des favoris)
+@mixin fente {
+    width: $fente-largeur;
+    height: $fente-hauteur;
+    background: $couleur-noir;
+    border-radius: $rayon-s;
+}
+
+// Message en pilule : "Léa est dans vos favoris !"
+@mixin bulle {
+    padding: $espace-s $espace-l;
+    border-radius: $rayon-pilule;
+    background: $couleur-texte;
+    color: $couleur-blanc;
+    font-weight: $poids-moyen;
+}
+
+// Carte retournée : le recto passe derrière, le verso devant
+@mixin carte-retournee {
+    .badge-recto { transform: rotateY(-180deg); }
+    .badge-verso { transform: rotateY(0); }
+}

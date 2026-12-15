@@ -3,7 +3,6 @@
 // Génère .badge-1, .badge-2... avec --couleur et --teinte
 @each $id, $couleur in $couleurs-specialite {
     .badge-#{$id} {
-        --couleur: #{$couleur};
-        --teinte: #{rgba($couleur, $opacite-teinte)};
+        @include couleurs-badge($couleur);
     }
 }

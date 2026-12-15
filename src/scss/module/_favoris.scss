@@ -18,13 +18,9 @@
 }
 
 .favoris-message {
+    @include bulle;
     width: fit-content;
     margin: 0 auto $espace-xl;
-    padding: $espace-s $espace-l;
-    border-radius: $rayon-pilule;
-    background: $couleur-texte;
-    color: $couleur-blanc;
-    font-weight: $poids-moyen;
     text-align: center;
 }
 
@@ -39,9 +35,7 @@
 }
 
 .favoris-liste {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+    @include liste-vide;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax($favori-largeur, 1fr));
     justify-items: center;
@@ -54,10 +48,12 @@
     max-width: $favori-largeur;
 }
 
+// en bas à droite : aligné sur le bord droit du contenu (B2, étiquettes)
+// et centré sur la ligne "Disponible…"
 .favori-supprimer {
     position: absolute;
-    top: $espace-s;
-    right: $espace-s;
+    right: $espace-l;
+    bottom: $espace-m;
     width: $favori-supprimer-taille;
     height: $favori-supprimer-taille;
     display: grid;
@@ -71,12 +67,9 @@
     transition: background $duree-transition, color $duree-transition, border-color $duree-transition;
 
     svg {
+        @include icone-trait(2.5);
         width: 55%;
         height: 55%;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2.5;
-        stroke-linecap: round;
     }
 
     &:hover,
@@ -100,17 +93,14 @@
 
     &:hover,
     &:focus-visible {
-        translate: 0 -4px;
+        translate: 0 $decalage-survol;
     }
 }
 
 .favori-fente {
+    @include fente;
     align-self: center;
-    width: $fente-largeur;
-    height: $fente-hauteur;
     margin-bottom: $espace-xs;
-    background: $couleur-noir;
-    border-radius: $rayon-s;
 }
 
 .favori-entete {
@@ -122,7 +112,7 @@
 }
 
 .favori-nom {
-    background: linear-gradient(transparent 55%, var(--teinte) 55%);
+    @include surligne;
 }
 
 .favori-corps {
@@ -229,6 +219,7 @@
 
 .favori-dispo {
     margin-top: $espace-m;
+    padding-right: $favori-supprimer-taille + $espace-s; // le texte ne passe pas sous la croix
     font-weight: $poids-gras;
 }
 
@@ -261,13 +252,9 @@
     cursor: pointer;
 
     svg {
+        @include icone-trait(2);
         width: 100%;
         height: 100%;
-        fill: none;
-        stroke: currentColor;
-        stroke-width: 2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
     }
 }
 

@@ -1,0 +1,4 @@
+// Taille d'une icône du wizard : multipliée par --echelle (1 sur mobile, plus grand sur PC)
+@function echelle($taille) {
+    @return calc(#{$taille} * var(--echelle));
+}
