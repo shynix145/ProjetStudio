@@ -5,6 +5,17 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Vrai logo InDesign
+
+**Problème** : `indesign.svg` était une image **PNG renommée en .svg** : le navigateur la lit comme un SVG et affiche une image cassée. Un fichier se reconnaît à son contenu, pas à son extension.
+
+**Comment j'ai fait**
+1. **Source** : Simple Icons (licence CC0), icône `adobeindesign` (954 octets, via `cdn.jsdelivr.net/npm/simple-icons`).
+2. **Même astuce que Photoshop/Illustrator** : cette icône est une silhouette dont les lettres « I » et « d » sont des trous. J'ai mis un rectangle arrondi rose (`#ff3366`) derrière, et le dessin en bordeaux (`#49021f`) par-dessus : les trous laissent apparaître les lettres roses, comme sur le vrai logo.
+3. **Rien à changer en base** : le fichier garde le même nom (`images/icones/indesign.svg`).
+
+---
+
 ## 15/12/2026 — Icônes sans fond noir (branche adem-icone-fond)
 
 **Demande** : enlever le fond noir derrière les icônes des compétences/logiciels.
