@@ -5,6 +5,99 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Carrés du badge +15 %
+
+**Demande** : agrandir d'environ 15 % le niveau et les carrés noirs.
+
+**Comment j'ai fait** : tout passe par une seule variable, donc un seul changement : `$cote-taille` dans `base/_variables.scss`, de 32px à **37px** (32 x 1,15 = 36,8 arrondi à 37). Le niveau, les carrés et l'alignement suivent automatiquement. Les icônes dedans ont une taille en % (70 %), elles grandissent aussi. Puis recompilation du SCSS.
+
+---
+
+## 15/12/2026 — Badge : niveau réduit + carrés noirs avec icônes (branche adem-design)
+
+**Demande** : réduire le bloc niveau (B1/B2), mettre les carrés noirs à la même taille et alignés avec lui, y afficher des icônes de compétences/logiciels (3 au recto, tous au verso), icônes en base dans `competence.icone`.
+
+**Comment j'ai fait**
+1. **Même taille, alignés** : une seule variable `$cote-taille: 32px` dans `_variables.scss` pour le niveau ET les carrés (avant : 56px et 30px). Une seule colonne `.badge-cote` avec le même `gap` partout, donc tout est aligné.
+2. **Icônes** : 16 SVG dessinés dans `public/images/icones/` (un par compétence/logiciel, ex. `figma.svg`), en blanc pour ressortir sur le carré noir. Ce sont des pictogrammes simples faits à la main : ta créa peut les remplacer en gardant le même nom de fichier, sans toucher au code.
+3. **Base de données** : l'`INSERT INTO competence` de `etudiant.sql` remplit maintenant la colonne `icone` (`images/icones/figma.svg`...). Base déjà créée : les `UPDATE` sont en commentaire en bas du fichier.
+4. **Vue `badge.php`** :
+   - `array_merge(logiciels, compétences)` donne la liste des carrés ; `array_slice($mesIcones, 0, 3)` limite à **3 au recto**.
+   - Une petite fonction (`$carreIcone`) fabrique un carré. Si une compétence n'a pas d'icône, elle affiche 2 lettres (comme avant : Ca, Fi...).
+   - Au **verso**, nouveau bloc « Mes outils » avec **tous** les carrés sur une ligne (`.badge-icones--ligne`).
+5. **SCSS** : `.badge-icones` / `.badge-icone` / `.badge-icone-texte` dans `_badge.scss` (remplacent `.badge-logiciels`). Mode sombre : carré blanc et icône inversée avec `filter: invert(1)`.
+
+**Pour tester** : relancer `etudiant.sql` (ou les `UPDATE`), recompiler le SCSS, aller sur `?url=badges`.
+
+---
+
+## 15/12/2026 — Nouvelle icône swipe (footer mobile)
+
+**Demande** : remplacer l'icône swipe par celle envoyée par la créa (`icone-swipe-badge.svg`), uniquement sur mobile.
+
+**Comment j'ai fait**
+1. **Où elle est utilisée** : j'ai cherché dans tout le projet, elle n'existe qu'à un endroit : la barre du bas mobile (`Views/footer.php`). Sur PC c'est le menu texte du header, donc rien à changer.
+2. **Le SVG** : je l'ai collé en inline dans `footer.php` (viewBox `0 0 25 40`, les 2 `path` de la créa). Inline, pour pouvoir le colorer en rose quand la page est active, comme les autres icônes.
+3. **Piège** : l'ancienne icône était *tracée* (`stroke`), celle de la créa est *remplie* (`fill`). J'ai donc créé une classe `pied__icone-pleine` : `fill: currentColor; stroke: none`. Le sélecteur est `.pied__lien .pied__icone-pleine` pour être plus fort que `.pied svg`.
+4. **Taille** : 25x40px comme dans le Figma, via `$pied-swipe-largeur` et `$pied-swipe-hauteur` dans `_variables.scss`.
+
+---
+
+## 15/12/2026 — Compétences et logiciels dans le formulaire de profil
+
+**Demande** : dans le formulaire, des cases à cocher pour les compétences / logiciels maîtrisés, différentes selon la spécialité (dev, créa, marketing).
+
+**Comment j'ai fait**
+1. **Nouvelle table `specialite_competence`** (`etudiant.sql`) : une ligne = « cette compétence est proposée pour cette spécialité ». C'est le même principe que `etudiant_competence` (table de liaison). Une compétence comme Canva ou Figma peut être proposée à plusieurs spécialités. Les choix par défaut sont dans les `INSERT`, à ajuster si besoin.
+2. **`CompetenceRepository`** : `findParSpecialite()` (ce qu'on peut cocher), `findIdsParEtudiant()` (pour pré-cocher), `remplacerPourEtudiant()` (on supprime les anciens choix puis on réinsère les nouveaux dans `etudiant_competence`).
+3. **Vue `profil.php`** : un `fieldset` par spécialité avec ses cases `name="competences[]"` (le `[]` donne un tableau en PHP). Les cases déjà enregistrées sont pré-cochées.
+4. **`public/js/profil.js`** (petit JS natif) : quand on change la spécialité, on affiche seulement le bon groupe (`hidden`) et on désactive les autres (`disabled`, donc leurs cases ne sont pas envoyées). Sans JS, tous les groupes s'affichent.
+5. **Sécurité côté PHP** (on ne fait jamais confiance au JS) : les valeurs sont converties en entiers (`intval`), puis `array_diff` contrôle que chaque case appartient bien à la spécialité choisie. Au moins une case est obligatoire.
+6. **Enregistrement** : après l'`INSERT` ou l'`UPDATE` de l'étudiant, on appelle `remplacerPourEtudiant()`. Les compétences apparaissent donc directement sur son badge.
+7. **SCSS** : `&__groupe`, `&__legende`, `&__case` dans `module/_connexion.scss`, variable `$case-taille`.
+
+**Pour tester** : relancer `etudiant.sql` (ou le bloc `specialite_competence` commenté en bas du fichier), recompiler le SCSS, puis `?url=profil`.
+
+---
+
+## 15/12/2026 — Bouton connexion dans le header
+
+**Demande** : une icône « connexion » à côté de l'engrenage, qui mène à la page de connexion.
+
+**Comment j'ai fait**
+1. `Views/header.php` : j'ai mis le lien et le formulaire du thème dans un `div.entete__outils` pour les aligner à droite. Le lien est un SVG inline (cercle + épaules, tracé en `stroke="currentColor"`).
+2. **Lien intelligent** : `empty($_SESSION['compte_id'])` → connexion, sinon → `?url=profil`. L'icône devient rose quand on est sur une des pages connexion / inscription / profil.
+3. `module/_header.scss` : `&__outils` (flex, `gap`), `&__compte` (41px comme l'engrenage, même épaisseur de trait que le footer). `theme/_sombre.scss` : couleur blanche en mode sombre.
+
+---
+
+## 15/12/2026 — Connexion élèves + formulaire de profil (branche adem-connexion)
+
+**Demande** : une connexion réservée aux élèves (mail scolaire obligatoire), puis un formulaire où tous les champs sont obligatoires (description de 30 caractères minimum), comme les colonnes de la table `etudiant`.
+
+**Le parcours** : `?url=inscription` (créer le compte) → `?url=connexion` → `?url=profil` (formulaire) → `?url=deconnexion`.
+
+**Comment j'ai fait**
+1. **Table `compte`** (`etudiant.sql`) : `email` (UNIQUE), `mot_de_passe` (haché) et `etudiant_id` (NULL tant que le profil n'est pas rempli). Je ne mélange pas ça avec `etudiant` : un badge n'a pas à contenir un mot de passe.
+2. **Modèles** (comme dans le cours) : `Compte.php` (getters/setters qui renvoient `$this`) et `CompteRepository.php` (requêtes préparées : `findByEmail`, `findById`, `creer`, `lierEtudiant`). J'ai ajouté `findByEmail`, `creer` et `modifier` dans `EtudiantRepository.php`.
+3. **Contrôleur `ConnexionControllers.php`** avec 4 méthodes : `connexion`, `inscription`, `deconnexion`, `profil`. Les routes sont dans le `match` de `public/index.php`.
+4. **Mail scolaire obligatoire** : `filter_var(..., FILTER_VALIDATE_EMAIL)` vérifie que c'est un mail, puis `str_ends_with` vérifie la fin `@lamanu.fr` (constante `DOMAINE_ECOLE` en haut du contrôleur, à changer si besoin). C'est vérifié côté PHP : le HTML seul se contourne.
+5. **Mot de passe** : `password_hash` à l'inscription, `password_verify` à la connexion. On ne stocke jamais le mot de passe en clair. Le message d'erreur est le même si le mail n'existe pas ou si le mot de passe est faux.
+6. **Session** : `$_SESSION['compte_id']` (la session est déjà démarrée dans `index.php`). `session_regenerate_id(true)` à la connexion pour changer l'identifiant de session. Sans session, `?url=profil` redirige vers la connexion.
+7. **Formulaire de profil** : on lit seulement les champs attendus (liste blanche) avec `trim`, puis `verifier()` contrôle :
+   - tous les champs remplis (sinon « Ce champ est obligatoire »),
+   - description : `mb_strlen >= 30`,
+   - âge 15-99, contrat et niveau dans une liste, spécialité qui existe en base,
+   - liens avec `FILTER_VALIDATE_URL`, mail, téléphone (regex), date `Y-m-d`.
+8. **Photo** : envoi du fichier (`$_FILES`), 2 Mo max, type deviné avec `getimagesize` (le vrai contenu, pas le nom du fichier), rangée dans `public/images/etudiant-<id>.jpg|png|webp`. Seul le chemin va en base, comme les autres photos.
+9. **Création ou modification** : si le compte n'a pas encore de profil → `INSERT` dans `etudiant` puis `lierEtudiant`. S'il en a déjà un → `UPDATE`, formulaire pré-rempli. À l'inscription, si un profil existe déjà avec le même mail, il est rattaché au compte.
+10. **Sécurité** : requêtes préparées partout, sorties échappées avec `e()`.
+11. **Vues** : `Views/Connexion/{connexion,inscription,profil}.php`. **SCSS** : `module/_connexion.scss` (BEM `.connexion` et `.formulaire`), variables dans `base/_variables.scss`, couleurs du mode sombre dans `theme/_sombre.scss`.
+
+**Pour tester** : relancer `etudiant.sql` (ou juste le `CREATE TABLE compte` en bas du fichier), compiler le SCSS, aller sur `?url=inscription`.
+
+---
+
 ## 15/12/2026 — Icônes du footer mobile plus grandes
 
 **Demande** : les SVG de la barre du bas (mobile) étaient trop petits par rapport à la maquette Figma.

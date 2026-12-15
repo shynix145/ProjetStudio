@@ -57,9 +57,12 @@
         height: $pied-icone-wizard;
     }
 
-    &__lien:nth-child(2) svg {
-        width: $pied-icone-swipe;
-        height: $pied-icone-swipe;
+    // Icône swipe de la créa : dessin plein (fill) et non tracé (stroke)
+    &__lien &__icone-pleine {
+        width: $pied-swipe-largeur;
+        height: $pied-swipe-hauteur;
+        fill: currentColor;
+        stroke: none;
     }
 
     &__lien:nth-child(3) svg {

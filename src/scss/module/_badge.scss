@@ -197,21 +197,24 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: $espace-s;
+    gap: $espace-xs;
 }
 
+// Niveau (B1 / B2) : même taille que les carrés noirs
 .badge-niveau {
-    width: $niveau-taille;
-    height: $niveau-taille;
+    width: $cote-taille;
+    height: $cote-taille;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: $taille-petit;
     font-weight: $poids-gras;
     color: $couleur-blanc;
     background: var(--couleur);
 }
 
-.badge-logiciels {
+// Carrés noirs : une icône par compétence / logiciel (3 au recto, tous au verso)
+.badge-icones {
     list-style: none;
     margin: 0;
     padding: 0;
@@ -219,28 +222,35 @@
     flex-direction: column;
     gap: $espace-xs;
 
-    img,
-    .badge-logiciel-texte {
-        width: $logiciel-taille;
-        height: $logiciel-taille;
-        border-radius: $rayon-s;
+    // verso : tous les carrés sur une ligne
+    &--ligne {
+        flex-direction: row;
+        flex-wrap: wrap;
     }
+}
+
+.badge-icone {
+    width: $cote-taille;
+    height: $cote-taille;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: $rayon-s;
+    background: $couleur-noir;
 
     img {
         display: block;
+        width: 70%;
+        height: 70%;
         object-fit: contain;
     }
 }
 
-// Logiciel sans icône : carré noir avec 2 lettres (comme Ps / Ai)
-.badge-logiciel-texte {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+// Pas d'icône en base : 2 lettres blanches (Ca, Fi...)
+.badge-icone-texte {
     font-size: $taille-petit;
     font-weight: $poids-gras;
     color: $couleur-blanc;
-    background: $couleur-noir;
 }
 
 .badge-competences {

@@ -20,6 +20,7 @@
 
     .entete__logo,
     .entete__lien,
+    .entete__compte,
     .entete__reglages {
         color: $sombre-texte;
     }
@@ -53,9 +54,17 @@
         color: $couleur-noir;
     }
 
-    .badge-logiciel-texte {
-        color: $couleur-noir;
+    // carrés des icônes : inversés (fond blanc, icône noire)
+    .badge-icone {
         background: $sombre-texte;
+
+        img {
+            filter: invert(1);
+        }
+    }
+
+    .badge-icone-texte {
+        color: $couleur-noir;
     }
 
     .badge-competences li {
@@ -74,6 +83,13 @@
         &[aria-current='page'] {
             color: $couleur-rose;
         }
+    }
+
+    // ----- Connexion / formulaire de profil -----
+    .formulaire__saisie {
+        background: $sombre-carte;
+        border-color: $sombre-bordure;
+        color: $sombre-texte;
     }
 
     // ----- Swipe -----

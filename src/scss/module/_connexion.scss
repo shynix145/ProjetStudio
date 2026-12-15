@@ -1,0 +1,180 @@
+@use '../base' as *;
+
+// Pages de connexion, d'inscription et formulaire de profil (élèves).
+// Mobile first : une colonne, puis deux colonnes pour les champs "ligne" sur PC.
+.connexion {
+    max-width: $formulaire-largeur;
+    margin: 0 auto;
+    padding: $espace-xxl $espace-l $espace-xxxl;
+
+    &--large {
+        max-width: $formulaire-largeur-large;
+    }
+
+    &__titre {
+        margin: 0 0 $espace-s;
+        font-size: $taille-titre-wizard;
+        font-weight: $poids-tres-gras;
+        text-align: center;
+
+        @include pc {
+            font-size: $taille-titre-wizard-pc;
+        }
+    }
+
+    &__rose {
+        color: $couleur-rose;
+    }
+
+    &__intro {
+        margin: 0 0 $espace-xl;
+        font-size: $taille-texte;
+        text-align: center;
+    }
+
+    &__alerte,
+    &__succes {
+        margin: 0 0 $espace-l;
+        padding: $espace-m $espace-l;
+        border: $bordure-fine solid currentColor;
+        border-radius: $rayon-s;
+        font-size: $taille-texte;
+    }
+
+    &__alerte {
+        color: $couleur-erreur;
+    }
+
+    &__succes {
+        color: $couleur-succes;
+    }
+
+    &__lien {
+        margin: $espace-xl 0 0;
+        font-size: $taille-texte;
+        text-align: center;
+
+        a {
+            color: $couleur-rose;
+        }
+    }
+}
+
+.formulaire {
+    display: grid;
+    gap: $espace-l;
+
+    // deux champs côte à côte (sur PC seulement)
+    &__ligne {
+        display: grid;
+        gap: $espace-l;
+
+        @include pc {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__champ {
+        display: grid;
+        gap: $espace-xs;
+        align-content: start;
+    }
+
+    &__label {
+        font-size: $taille-petit;
+        font-weight: $poids-gras;
+    }
+
+    &__saisie {
+        width: 100%;
+        min-height: $champ-hauteur;
+        padding: $espace-s $espace-l;
+        border: $bordure-fine solid $couleur-gris-bordure;
+        border-radius: $rayon-s;
+        background: $couleur-blanc;
+        color: $couleur-texte;
+        font-family: $police;
+        font-size: $taille-texte;
+
+        &:focus {
+            outline: 2px solid $couleur-rose;
+            border-color: $couleur-rose;
+        }
+
+        &--texte {
+            resize: vertical;
+        }
+    }
+
+    // Cases à cocher des compétences : un groupe par spécialité (caché par js/profil.js si pas la bonne)
+    &__groupe {
+        display: grid;
+        gap: $espace-s;
+        margin: 0;
+        padding: $espace-m $espace-l;
+        border: $bordure-fine solid $couleur-gris-bordure;
+        border-radius: $rayon-s;
+
+        &[hidden] {
+            display: none;
+        }
+
+        @include pc {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    &__legende {
+        padding: 0 $espace-xs;
+        font-size: $taille-petit;
+        font-weight: $poids-gras;
+        color: $couleur-rose;
+    }
+
+    &__case {
+        display: flex;
+        align-items: center;
+        gap: $espace-s;
+        font-size: $taille-texte;
+        cursor: pointer;
+
+        input {
+            width: $case-taille;
+            height: $case-taille;
+            accent-color: $couleur-rose;
+        }
+    }
+
+    &__erreur {
+        margin: 0;
+        color: $couleur-erreur;
+        font-size: $taille-petit;
+    }
+
+    &__photo {
+        width: $photo-formulaire;
+        height: $photo-formulaire;
+        object-fit: cover;
+        border: $bordure-photo solid $couleur-rose;
+        border-radius: $rayon-s;
+    }
+
+    &__bouton {
+        justify-self: center;
+        min-height: $champ-hauteur;
+        padding: $espace-s $espace-xxxl;
+        border: $bordure-fine solid $couleur-rose;
+        border-radius: $rayon-pilule;
+        background: $couleur-rose;
+        color: $couleur-blanc;
+        font-family: $police;
+        font-size: $taille-texte;
+        font-weight: $poids-gras;
+        cursor: pointer;
+        transition: transform $duree-transition;
+
+        &:hover {
+            transform: translateY($decalage-survol);
+        }
+    }
+}

@@ -39,11 +39,41 @@
         text-underline-offset: 6px;
     }
 
-    &__theme {
+    // à droite : connexion + réglages côte à côte
+    &__outils {
         display: flex;
+        align-items: center;
+        gap: $espace-m;
 
         @include pc {
             justify-self: end;
+        }
+    }
+
+    &__theme {
+        display: flex;
+    }
+
+    // Bouton connexion : même taille que l'engrenage, trait fin comme les icônes du footer
+    &__compte {
+        display: grid;
+        place-items: center;
+        width: 41px;
+        height: 41px;
+        color: $couleur-noir;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: $pied-trait;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        &[aria-current='page'] {
+            color: $couleur-rose;
         }
     }
 

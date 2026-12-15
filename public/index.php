@@ -3,6 +3,7 @@
 require_once '../vendor/autoload.php';
 
 use App\Controllers\AccueilControllers;
+use App\Controllers\ConnexionControllers;
 use App\Controllers\EtudiantControllers;
 use App\Controllers\FavorisControllers;
 use App\Controllers\ThemeControllers;
@@ -17,6 +18,7 @@ $EtudiantController = new EtudiantControllers;
 $WizardController = new WizardControllers;
 $FavorisController = new FavorisControllers;
 $ThemeController = new ThemeControllers;
+$ConnexionController = new ConnexionControllers;
 
 match ($url) {
     'accueil' => $AccueilController->index(),
@@ -27,6 +29,10 @@ match ($url) {
     'favori' => $FavorisController->show(),
     'favori-ajouter' => $FavorisController->ajouter(),
     'favori-retirer' => $FavorisController->retirer(),
+    'connexion' => $ConnexionController->connexion(),
+    'inscription' => $ConnexionController->inscription(),
+    'deconnexion' => $ConnexionController->deconnexion(),
+    'profil' => $ConnexionController->profil(),
     'theme' => $ThemeController->basculer(),
     default => $EtudiantController->PageErreur()
 };

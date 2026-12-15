@@ -12,9 +12,10 @@ $pageActuelle = rubriqueActuelle();
     </a>
     <a class="pied__lien" href="?url=badges" aria-label="Swipe"
        <?= $pageActuelle === 'badges' ? 'aria-current="page"' : '' ?>>
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="6" y="8" width="12" height="14" rx="4"/>
-            <path d="M10.5 11V2.5h3V11"/>
+        <!-- Icône swipe fournie par la créa (remplie, pas tracée : classe pied__icone-pleine) -->
+        <svg class="pied__icone-pleine" viewBox="0 0 25 40" aria-hidden="true">
+            <path d="M17 40H8L7.58789 39.9893C3.49764 39.7817 0.218304 36.5024 0.0107422 32.4121L0 32V18C0 13.7199 3.36114 10.2252 7.58789 10.0107L8 10L11 10.0107V12H8C4.68629 12 2 14.6863 2 18V32C2 35.3137 4.68629 38 8 38H17C20.3137 38 23 35.3137 23 32V18C23 14.6863 20.3137 12 17 12H15V10.0107L17 10C21.4183 10 25 13.5817 25 18V32C25 36.4183 21.4183 40 17 40Z"/>
+            <path d="M14.9362 0.0117188C15.99 0.123638 16.79 1.05142 16.7175 2.13379L15.8434 15.1338C15.7773 16.1181 15.0067 16.8966 14.0436 16.9902L13.8483 17V15L14.7223 2H10.9997L11.8737 15V17C10.8871 16.9999 10.0589 16.283 9.90106 15.3281L9.8786 15.1338L9.00457 2.13379C8.92716 0.979279 9.84258 0.000167207 10.9997 0H14.7223L14.9362 0.0117188ZM13.8483 15V17H11.8737V15H13.8483Z"/>
         </svg>
     </a>
     <a class="pied__lien" href="?url=favoris" aria-label="Favoris"

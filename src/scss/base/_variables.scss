@@ -83,14 +83,13 @@ $sangle-hauteur: $sangle-visible + $fente-dans-carte + $fente-hauteur * 0.5;
 $fente-decalage: -$fente-hauteur * 0.5; // la fente remonte sur le bout de la lanière
 $carte-decalage: -($fente-dans-carte + $fente-hauteur); // la carte remonte sous la lanière
 $carte-haut: $fente-dans-carte + $fente-hauteur + $espace-l;
-$niveau-taille: 56px;
+$cote-taille: 37px; // niveau (B1/B2) et carrés noirs des icônes : même taille, alignés
 $ratio-photo: 1;
 $z-sangle: 2;
 $z-fente: 3;
 $taille-age: 1.4rem;
 $taille-titre-badge: 2.6rem;
 $taille-tag: 0.7rem;
-$logiciel-taille: 30px;
 $icone-ville: 14px;
 $bordure-verso: 3px;
 $perspective-carte: 1200px;
@@ -159,9 +158,10 @@ $poids-tres-gras-logo: 900;
 $entete-hauteur: 69px;
 $pied-hauteur: 72px; // barre de navigation du bas (mobile)
 // Taille des icônes de la barre du bas (le dessin occupe ~80% du carré SVG de 24px)
-// -> étoile 30px, souris de swipe 40px de haut, marque-page 30px, comme dans la maquette
+// -> étoile 30px, marque-page 30px comme dans la maquette
 $pied-icone-wizard: 38px;
-$pied-icone-swipe: 49px;
+$pied-swipe-largeur: 25px; // icône de la créa (25x40, dessin plein)
+$pied-swipe-hauteur: 40px;
 $pied-icone-favoris: 40px;
 $pied-trait: 2px; // épaisseur du trait, identique quelle que soit la taille
 $pied-ombre: 0 -4px 20px rgba(0, 0, 0, 0.08);
@@ -229,3 +229,12 @@ $favoris-largeur-max: 1100px;
 $favori-largeur: 300px; // carte compacte (Figma : 295px)
 $favori-detail-largeur-pc: 460px; // fenêtre du badge complet sur PC
 $favori-supprimer-taille: 30px;
+
+// Connexion et formulaire de profil
+$couleur-erreur: #c62828;
+$couleur-succes: #2e7d32;
+$formulaire-largeur: 420px;
+$formulaire-largeur-large: 640px;
+$champ-hauteur: 44px;
+$photo-formulaire: 96px;
+$case-taille: 20px;
