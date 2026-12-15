@@ -738,6 +738,28 @@ main {
   white-space: nowrap;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .home__ecran {
+    transition: opacity 0.3s ease;
+  }
+  .home__ecran > * {
+    animation: home-fondu 0.6s ease-out both;
+    animation-delay: calc(var(--i, 0) * 120ms);
+  }
+  .home__ecran--sortie,
+  .home--sortie {
+    opacity: 0;
+  }
+  .home {
+    transition: opacity 0.3s ease;
+  }
+}
+@keyframes home-fondu {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 .swipe {
   position: relative;
 }
