@@ -64,9 +64,14 @@ body {
   background: #fff;
   color: #000;
 }
-[data-theme=sombre] .badge-logiciel-texte {
-  color: #000;
+[data-theme=sombre] .badge-icone {
   background: #fff;
+}
+[data-theme=sombre] .badge-icone img {
+  filter: invert(1);
+}
+[data-theme=sombre] .badge-icone-texte {
+  color: #000;
 }
 [data-theme=sombre] .badge-competences li {
   border-color: #fff;
@@ -494,21 +499,22 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .badge-niveau {
-  width: 56px;
-  height: 56px;
+  width: 37px;
+  height: 37px;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.8rem;
   font-weight: 700;
   color: #fff;
   background: var(--couleur);
 }
 
-.badge-logiciels {
+.badge-icones {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -516,25 +522,31 @@ main {
   flex-direction: column;
   gap: 6px;
 }
-.badge-logiciels img,
-.badge-logiciels .badge-logiciel-texte {
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-}
-.badge-logiciels img {
-  display: block;
-  object-fit: contain;
+.badge-icones--ligne {
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
-.badge-logiciel-texte {
+.badge-icone {
+  width: 37px;
+  height: 37px;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: 7px;
+  background: #000;
+}
+.badge-icone img {
+  display: block;
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+}
+
+.badge-icone-texte {
   font-size: 0.8rem;
   font-weight: 700;
   color: #fff;
-  background: #000;
 }
 
 .badge-competences {

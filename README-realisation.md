@@ -5,6 +5,32 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Carrés du badge +15 %
+
+**Demande** : agrandir d'environ 15 % le niveau et les carrés noirs.
+
+**Comment j'ai fait** : tout passe par une seule variable, donc un seul changement : `$cote-taille` dans `base/_variables.scss`, de 32px à **37px** (32 x 1,15 = 36,8 arrondi à 37). Le niveau, les carrés et l'alignement suivent automatiquement. Les icônes dedans ont une taille en % (70 %), elles grandissent aussi. Puis recompilation du SCSS.
+
+---
+
+## 15/12/2026 — Badge : niveau réduit + carrés noirs avec icônes (branche adem-design)
+
+**Demande** : réduire le bloc niveau (B1/B2), mettre les carrés noirs à la même taille et alignés avec lui, y afficher des icônes de compétences/logiciels (3 au recto, tous au verso), icônes en base dans `competence.icone`.
+
+**Comment j'ai fait**
+1. **Même taille, alignés** : une seule variable `$cote-taille: 32px` dans `_variables.scss` pour le niveau ET les carrés (avant : 56px et 30px). Une seule colonne `.badge-cote` avec le même `gap` partout, donc tout est aligné.
+2. **Icônes** : 16 SVG dessinés dans `public/images/icones/` (un par compétence/logiciel, ex. `figma.svg`), en blanc pour ressortir sur le carré noir. Ce sont des pictogrammes simples faits à la main : ta créa peut les remplacer en gardant le même nom de fichier, sans toucher au code.
+3. **Base de données** : l'`INSERT INTO competence` de `etudiant.sql` remplit maintenant la colonne `icone` (`images/icones/figma.svg`...). Base déjà créée : les `UPDATE` sont en commentaire en bas du fichier.
+4. **Vue `badge.php`** :
+   - `array_merge(logiciels, compétences)` donne la liste des carrés ; `array_slice($mesIcones, 0, 3)` limite à **3 au recto**.
+   - Une petite fonction (`$carreIcone`) fabrique un carré. Si une compétence n'a pas d'icône, elle affiche 2 lettres (comme avant : Ca, Fi...).
+   - Au **verso**, nouveau bloc « Mes outils » avec **tous** les carrés sur une ligne (`.badge-icones--ligne`).
+5. **SCSS** : `.badge-icones` / `.badge-icone` / `.badge-icone-texte` dans `_badge.scss` (remplacent `.badge-logiciels`). Mode sombre : carré blanc et icône inversée avec `filter: invert(1)`.
+
+**Pour tester** : relancer `etudiant.sql` (ou les `UPDATE`), recompiler le SCSS, aller sur `?url=badges`.
+
+---
+
 ## 15/12/2026 — Nouvelle icône swipe (footer mobile)
 
 **Demande** : remplacer l'icône swipe par celle envoyée par la créa (`icone-swipe-badge.svg`), uniquement sur mobile.

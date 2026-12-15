@@ -83,14 +83,13 @@ $sangle-hauteur: $sangle-visible + $fente-dans-carte + $fente-hauteur * 0.5;
 $fente-decalage: -$fente-hauteur * 0.5; // la fente remonte sur le bout de la lanière
 $carte-decalage: -($fente-dans-carte + $fente-hauteur); // la carte remonte sous la lanière
 $carte-haut: $fente-dans-carte + $fente-hauteur + $espace-l;
-$niveau-taille: 56px;
+$cote-taille: 37px; // niveau (B1/B2) et carrés noirs des icônes : même taille, alignés
 $ratio-photo: 1;
 $z-sangle: 2;
 $z-fente: 3;
 $taille-age: 1.4rem;
 $taille-titre-badge: 2.6rem;
 $taille-tag: 0.7rem;
-$logiciel-taille: 30px;
 $icone-ville: 14px;
 $bordure-verso: 3px;
 $perspective-carte: 1200px;

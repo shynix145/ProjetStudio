@@ -9,7 +9,15 @@ $titreBadge = $specialite ? ($specialite->getTitre() ?: $specialite->getNom()) :
     $competences[$id]['competences'] ?? [],
     $specialite?->getTitre() === 'DEVELOPER'
 );
-$mesLogiciels = $competences[$id]['logiciels'] ?? [];
+// Carrés noirs : logiciels puis compétences (3 au recto, tous au verso)
+$mesIcones = array_merge($competences[$id]['logiciels'] ?? [], $competences[$id]['competences'] ?? []);
+// Un carré : l'icône de la base, ou 2 lettres si pas d'icône
+$carreIcone = function ($c): string {
+    $contenu = $c->getIcone()
+        ? '<img src="' . e($c->getIcone()) . '" alt="">'
+        : '<span class="badge-icone-texte">' . e($c->getAbreviation()) . '</span>';
+    return '<li class="badge-icone" title="' . e($c->getNom()) . '">' . $contenu . '</li>';
+};
 $mesReseaux = $reseaux[$id] ?? [];
 ?>
     <article class="badge badge-<?= e($etudiant->getSpecialiteId()) ?>" data-id="<?= e($id) ?>" data-prenom="<?= e($etudiant->getPrenom()) ?>">
@@ -55,17 +63,9 @@ $mesReseaux = $reseaux[$id] ?? [];
 
                     <div class="badge-cote">
                         <div class="badge-niveau"><?= e($etudiant->getNiveau()) ?></div>
-                        <?php if ($mesLogiciels): ?>
-                            <ul class="badge-logiciels">
-                                <?php foreach ($mesLogiciels as $logiciel): ?>
-                                    <li title="<?= e($logiciel->getNom()) ?>">
-                                        <?php if ($logiciel->getIcone()): ?>
-                                            <img src="<?= e($logiciel->getIcone()) ?>" alt="<?= e($logiciel->getNom()) ?>">
-                                        <?php else: ?>
-                                            <span class="badge-logiciel-texte"><?= e($logiciel->getAbreviation()) ?></span>
-                                        <?php endif; ?>
-                                    </li>
-                                <?php endforeach; ?>
+                        <?php if ($mesIcones): ?>
+                            <ul class="badge-icones">
+                                <?php foreach (array_slice($mesIcones, 0, 3) as $c) { echo $carreIcone($c); } ?>
                             </ul>
                         <?php endif; ?>
                     </div>
@@ -91,6 +91,15 @@ $mesReseaux = $reseaux[$id] ?? [];
             <!-- ===== VERSO ===== -->
             <div class="badge-face badge-verso">
                 <p class="badge-description"><?= e($etudiant->getDescription()) ?></p>
+
+                <?php if ($mesIcones): ?>
+                    <div class="badge-bloc">
+                        <h3 class="badge-bloc-titre">Mes outils</h3>
+                        <ul class="badge-icones badge-icones--ligne">
+                            <?php foreach ($mesIcones as $c) { echo $carreIcone($c); } ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
 
                 <?php if ($competencesVerso): ?>
                     <div class="badge-bloc">

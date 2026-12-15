@@ -54,9 +54,17 @@
         color: $couleur-noir;
     }
 
-    .badge-logiciel-texte {
-        color: $couleur-noir;
+    // carrés des icônes : inversés (fond blanc, icône noire)
+    .badge-icone {
         background: $sombre-texte;
+
+        img {
+            filter: invert(1);
+        }
+    }
+
+    .badge-icone-texte {
+        color: $couleur-noir;
     }
 
     .badge-competences li {
