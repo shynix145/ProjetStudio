@@ -54,17 +54,9 @@
         color: $couleur-noir;
     }
 
-    // carrés des icônes : inversés (fond blanc, icône noire)
+    // carrés des icônes : restent noirs (les logos sont en couleur), un liseré les détache de la carte
     .badge-icone {
-        background: $sombre-texte;
-
-        img {
-            filter: invert(1);
-        }
-    }
-
-    .badge-icone-texte {
-        color: $couleur-noir;
+        border: $bordure-fine solid $sombre-bordure;
     }
 
     .badge-competences li {

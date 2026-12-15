@@ -99,7 +99,7 @@ INSERT INTO competence (nom, type, icone) VALUES
 ('Identité visuelle','competence', 'images/icones/identite-visuelle.svg'),
 ('Maquettage UX/UI','competence', 'images/icones/maquettage-ux-ui.svg'),
 ('Figma','logiciel', 'images/icones/figma.svg'),
-('Suite Adobe','logiciel', 'images/icones/suite-adobe.svg'),
+('Photoshop','logiciel', 'images/icones/photoshop.svg'),
 ('Intégration HTML/CSS','competence', 'images/icones/integration-html-css.svg'),
 ('Développement PHP','competence', 'images/icones/developpement-php.svg'),
 ('Visual Studio Code','logiciel', 'images/icones/visual-studio-code.svg'),
@@ -111,21 +111,23 @@ INSERT INTO competence (nom, type, icone) VALUES
 ('Gestion Database','competence', 'images/icones/gestion-database.svg'),
 ('SQL','competence', 'images/icones/sql.svg'),
 ('Front-end','competence', 'images/icones/front-end.svg'),
-('Back-end','competence', 'images/icones/back-end.svg');
+('Back-end','competence', 'images/icones/back-end.svg'),
+('Illustrator','logiciel', 'images/icones/illustrator.svg'),
+('InDesign','logiciel', 'images/icones/indesign.svg');
 
 -- l'id de l'étudiant lié a l'id de la compétence 
 INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 9), (1, 10), (1, 11),
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 17), (1, 18), (1, 9), (1, 10), (1, 11),
 (2, 5), (2, 6), (2, 8), (2, 10), (2, 11), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16),
 (3, 5), (3, 6), (3, 8), (3, 10), (3, 11), (3, 12), (3, 13), (3, 14), (3, 15), (3, 16),
-(4, 1), (4, 2), (4, 3), (4, 5), (4, 11), (4, 12), (4, 14);
+(4, 1), (4, 2), (4, 3), (4, 17), (4, 18), (4, 5), (4, 11), (4, 12), (4, 14);
 
 
 -- choix proposés dans le formulaire de profil (specialite_id, competence_id)
 -- 1 = Création/Design/Marketing, 3 = Création/Design, 2 = Développement
 INSERT INTO specialite_competence (specialite_id, competence_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 9), (1, 10), (1, 11),
-(3, 1), (3, 2), (3, 3), (3, 4), (3, 11),
+(1, 1), (1, 2), (1, 3), (1, 4), (1, 17), (1, 18), (1, 9), (1, 10), (1, 11),
+(3, 1), (3, 2), (3, 3), (3, 4), (3, 17), (3, 18), (3, 11),
 (2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);
 
 -- réseaux de chaque étudiant (etudiant_id = id de l'étudiant)
@@ -182,7 +184,11 @@ INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
 -- UPDATE competence SET icone = 'images/icones/identite-visuelle.svg' WHERE nom = 'Identité visuelle';
 -- UPDATE competence SET icone = 'images/icones/maquettage-ux-ui.svg' WHERE nom = 'Maquettage UX/UI';
 -- UPDATE competence SET icone = 'images/icones/figma.svg' WHERE nom = 'Figma';
--- UPDATE competence SET icone = 'images/icones/suite-adobe.svg' WHERE nom = 'Suite Adobe';
+-- Suite Adobe devient Photoshop + Illustrator + InDesign (3 logiciels, comme sur le Figma) :
+-- UPDATE competence SET nom = 'Photoshop', icone = 'images/icones/photoshop.svg' WHERE id = 4;
+-- INSERT INTO competence (nom, type, icone) VALUES ('Illustrator','logiciel','images/icones/illustrator.svg'), ('InDesign','logiciel','images/icones/indesign.svg');
+-- INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES (1,17),(1,18),(4,17),(4,18);
+-- INSERT INTO specialite_competence (specialite_id, competence_id) VALUES (1,17),(1,18),(3,17),(3,18);
 -- UPDATE competence SET icone = 'images/icones/integration-html-css.svg' WHERE nom = 'Intégration HTML/CSS';
 -- UPDATE competence SET icone = 'images/icones/developpement-php.svg' WHERE nom = 'Développement PHP';
 -- UPDATE competence SET icone = 'images/icones/visual-studio-code.svg' WHERE nom = 'Visual Studio Code';
