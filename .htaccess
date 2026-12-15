@@ -1,0 +1,23 @@
+# Seul le dossier public/ est visible depuis le navigateur.
+# Tout le reste (.git, src/, config/, etudiant.sql, les .txt...) est inaccessible.
+
+# pas de liste des fichiers d'un dossier ("Index of ...")
+Options -Indexes
+
+# Avec mod_rewrite (InfinityFree) : toute adresse hors de public/ est cherchée DANS public/
+#   /                 -> public/              (le site s'affiche à la racine)
+#   /css/style.css    -> public/css/style.css
+#   /etudiant.sql     -> public/etudiant.sql  (n'existe pas : 404)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Sans mod_rewrite (MAMP par défaut) : tout ce qui est hors de public/ est interdit (403).
+# Le site reste accessible par l'adresse .../public/
+<IfModule !mod_rewrite.c>
+    <If "%{REQUEST_URI} !~ m#/public/#">
+        Require all denied
+    </If>
+</IfModule>
