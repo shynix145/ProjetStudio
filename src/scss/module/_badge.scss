@@ -236,21 +236,20 @@
     align-items: center;
     justify-content: center;
     border-radius: $rayon-s;
-    background: $couleur-noir;
 
     img {
         display: block;
-        width: 70%;
-        height: 70%;
+        width: 100%;
+        height: 100%;
         object-fit: contain;
     }
 }
 
-// Pas d'icône en base : 2 lettres blanches (Ca, Fi...)
+// Pas d'icône en base : 2 lettres (Ca, Fi...)
 .badge-icone-texte {
     font-size: $taille-petit;
     font-weight: $poids-gras;
-    color: $couleur-blanc;
+    color: $couleur-texte;
 }
 
 .badge-competences {
