@@ -94,23 +94,24 @@ INSERT INTO etudiant (prenom, nom, age, contrat, niveau, description, portfolio_
 ('Rina', 'Andre',19, 'stage', 'B1', 'En B1, je cherche un stage.',
     'https://exemple.fr/rina','https://exemple.fr/linkedin-rina', 'images/rina.jpg', 3);
 
-INSERT INTO competence (nom, type) VALUES
-('Identité visuelle','competence'),  
-('Maquettage UX/UI','competence'),
-('Figma','logiciel'),
-('Suite Adobe','logiciel'),
-('Intégration HTML/CSS','competence'),
-('Développement PHP','competence'),
-('Visual Studio Code','logiciel'), 
-('GitHub','logiciel'),   
-('Community management','competence'), 
-('Stratégie de contenu','competence'), 
-('Canva','logiciel'),
-('Javascript','competence'),
-('Gestion Database','competence'),
-('SQL','competence'),
-('Front-end','competence'),
-('Back-end','competence');
+-- icone : chemin vu depuis public/ (images/icones/...). Carré noir du badge : icônes dessinées en blanc
+INSERT INTO competence (nom, type, icone) VALUES
+('Identité visuelle','competence', 'images/icones/identite-visuelle.svg'),
+('Maquettage UX/UI','competence', 'images/icones/maquettage-ux-ui.svg'),
+('Figma','logiciel', 'images/icones/figma.svg'),
+('Suite Adobe','logiciel', 'images/icones/suite-adobe.svg'),
+('Intégration HTML/CSS','competence', 'images/icones/integration-html-css.svg'),
+('Développement PHP','competence', 'images/icones/developpement-php.svg'),
+('Visual Studio Code','logiciel', 'images/icones/visual-studio-code.svg'),
+('GitHub','logiciel', 'images/icones/github.svg'),
+('Community management','competence', 'images/icones/community-management.svg'),
+('Stratégie de contenu','competence', 'images/icones/strategie-de-contenu.svg'),
+('Canva','logiciel', 'images/icones/canva.svg'),
+('Javascript','competence', 'images/icones/javascript.svg'),
+('Gestion Database','competence', 'images/icones/gestion-database.svg'),
+('SQL','competence', 'images/icones/sql.svg'),
+('Front-end','competence', 'images/icones/front-end.svg'),
+('Back-end','competence', 'images/icones/back-end.svg');
 
 -- l'id de l'étudiant lié a l'id de la compétence 
 INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES
@@ -140,10 +141,6 @@ INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
 -- exemple :
 -- UPDATE etudiant SET ville = 'Chartres', duree_stage = '4 mois', date_disponibilite = '2026-04-27',
 --        email = 'prenom.nom@exemple.fr', telephone = '01.02.03.04.05' WHERE id = 1;
-
--- icônes des logiciels (images à mettre dans public/images/logiciels/)
--- exemple :
--- UPDATE competence SET icone = 'images/logiciels/figma.svg' WHERE nom = 'Figma';
 
 
 -- ============================================================
@@ -180,3 +177,21 @@ INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
 -- (1, 1), (1, 2), (1, 3), (1, 4), (1, 9), (1, 10), (1, 11),
 -- (3, 1), (3, 2), (3, 3), (3, 4), (3, 11),
 -- (2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);
+
+-- Base DÉJÀ créée ? Pour les icônes des compétences, lancer seulement ceci :
+-- UPDATE competence SET icone = 'images/icones/identite-visuelle.svg' WHERE nom = 'Identité visuelle';
+-- UPDATE competence SET icone = 'images/icones/maquettage-ux-ui.svg' WHERE nom = 'Maquettage UX/UI';
+-- UPDATE competence SET icone = 'images/icones/figma.svg' WHERE nom = 'Figma';
+-- UPDATE competence SET icone = 'images/icones/suite-adobe.svg' WHERE nom = 'Suite Adobe';
+-- UPDATE competence SET icone = 'images/icones/integration-html-css.svg' WHERE nom = 'Intégration HTML/CSS';
+-- UPDATE competence SET icone = 'images/icones/developpement-php.svg' WHERE nom = 'Développement PHP';
+-- UPDATE competence SET icone = 'images/icones/visual-studio-code.svg' WHERE nom = 'Visual Studio Code';
+-- UPDATE competence SET icone = 'images/icones/github.svg' WHERE nom = 'GitHub';
+-- UPDATE competence SET icone = 'images/icones/community-management.svg' WHERE nom = 'Community management';
+-- UPDATE competence SET icone = 'images/icones/strategie-de-contenu.svg' WHERE nom = 'Stratégie de contenu';
+-- UPDATE competence SET icone = 'images/icones/canva.svg' WHERE nom = 'Canva';
+-- UPDATE competence SET icone = 'images/icones/javascript.svg' WHERE nom = 'Javascript';
+-- UPDATE competence SET icone = 'images/icones/gestion-database.svg' WHERE nom = 'Gestion Database';
+-- UPDATE competence SET icone = 'images/icones/sql.svg' WHERE nom = 'SQL';
+-- UPDATE competence SET icone = 'images/icones/front-end.svg' WHERE nom = 'Front-end';
+-- UPDATE competence SET icone = 'images/icones/back-end.svg' WHERE nom = 'Back-end';
