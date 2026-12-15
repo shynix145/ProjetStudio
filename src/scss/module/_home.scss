@@ -5,6 +5,8 @@
 .home {
     color: $couleur-blanc;
     text-align: center;
+    // même dégradé que les écrans : quand un écran s'efface en fondu, on voit le dégradé derrière et plus le blanc de la page
+    background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
 
     &__ecran {
         background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);

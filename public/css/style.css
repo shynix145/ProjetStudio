@@ -650,6 +650,7 @@ main {
 .home {
   color: #fff;
   text-align: center;
+  background: linear-gradient(to bottom, #e02a88, #1c4e6d);
 }
 .home__ecran {
   background: linear-gradient(to bottom, #e02a88, #1c4e6d);
