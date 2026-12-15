@@ -54,9 +54,10 @@
         color: $couleur-noir;
     }
 
-    // carrés des icônes : restent noirs (les logos sont en couleur), un liseré les détache de la carte
+    // icônes : tuile blanche, sinon les pictogrammes foncés (GitHub, Front-end...) disparaissent sur la carte sombre
     .badge-icone {
-        border: $bordure-fine solid $sombre-bordure;
+        background: $sombre-texte;
+        overflow: hidden;
     }
 
     .badge-competences li {
