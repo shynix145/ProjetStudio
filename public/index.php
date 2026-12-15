@@ -3,6 +3,7 @@
 require_once '../vendor/autoload.php';
 
 use App\Controllers\AccueilControllers;
+use App\Controllers\AdminControllers;
 use App\Controllers\ConnexionControllers;
 use App\Controllers\EtudiantControllers;
 use App\Controllers\FavorisControllers;
@@ -19,6 +20,7 @@ $WizardController = new WizardControllers;
 $FavorisController = new FavorisControllers;
 $ThemeController = new ThemeControllers;
 $ConnexionController = new ConnexionControllers;
+$AdminController = new AdminControllers;
 
 match ($url) {
     'accueil' => $AccueilController->index(),
@@ -34,5 +36,8 @@ match ($url) {
     'deconnexion' => $ConnexionController->deconnexion(),
     'profil' => $ConnexionController->profil(),
     'theme' => $ThemeController->basculer(),
+    'admin' => $AdminController->index(),
+    'admin-valider' => $AdminController->valider(),
+    'admin-masquer' => $AdminController->masquer(),
     default => $EtudiantController->PageErreur()
 };

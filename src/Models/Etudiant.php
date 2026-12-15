@@ -22,6 +22,7 @@ class Etudiant
     private ?string $date_disponibilite = null; // NULL = disponible maintenant
     private string $email = '';
     private string $telephone = '';
+    private int $valide = 0;
 
     public function getId(): int
     {
@@ -180,6 +181,17 @@ class Etudiant
     public function setTelephone(string $telephone): self
     {
         $this->telephone = $telephone;
+        return $this;
+    }
+
+    // 0 = en attente d'un admin, 1 = visible sur le site
+    public function estValide(): bool
+    {
+        return $this->valide === 1;
+    }
+    public function setValide(int $valide): self
+    {
+        $this->valide = $valide;
         return $this;
     }
 }

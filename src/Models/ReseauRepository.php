@@ -45,4 +45,21 @@ class ReseauRepository
 
         return $reseaux;
     }
+
+    // Formulaire de profil : remplace le LinkedIn de l'étudiant (un seul par étudiant).
+    // Les autres réseaux (Instagram, TikTok...) ne sont pas touchés.
+    public function remplacerLinkedin(int $etudiantId, string $url, string $pseudo): void
+    {
+        $sql = "DELETE FROM reseau WHERE etudiant_id = :etudiant_id AND nom = 'LinkedIn'";
+        $query = $this->pdo->prepare($sql);
+        $query->bindValue(':etudiant_id', $etudiantId, PDO::PARAM_INT);
+        $query->execute();
+
+        $sql = "INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES ('LinkedIn', :pseudo, :url, :etudiant_id)";
+        $query = $this->pdo->prepare($sql);
+        $query->bindValue(':pseudo', $pseudo);
+        $query->bindValue(':url', $url);
+        $query->bindValue(':etudiant_id', $etudiantId, PDO::PARAM_INT);
+        $query->execute();
+    }
 }

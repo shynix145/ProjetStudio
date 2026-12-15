@@ -15,7 +15,7 @@ class EtudiantControllers
 {
     public function index(): void
     {
-        $etudiants = (new EtudiantRepository())->findAll();
+        $etudiants = (new EtudiantRepository())->findAllValides();
 
         $specialites = [];
         foreach ((new SpecialiteRepository())->findAll() as $specialite) {

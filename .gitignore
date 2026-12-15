@@ -1,3 +1,8 @@
 node_modules/
 package.json
 package-lock.json
+
+# Photos envoyées par les élèves (formulaire de profil) : ce sont des données du serveur,
+# comme la base. Chaque serveur (MAMP, InfinityFree...) garde les siennes.
+public/images/profils/*
+!public/images/profils/.gitkeep

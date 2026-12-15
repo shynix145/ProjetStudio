@@ -7,6 +7,10 @@ $liens = [
     'wizard' => 'WIZARD',
     'favoris' => 'FAVORIS',
 ];
+// lien admin : affichage seulement, la page admin revérifie le droit en base
+if (!empty($_SESSION['est_admin'])) {
+    $liens['admin'] = 'ADMIN';
+}
 ?>
 <header class="entete">
     <a class="entete__logo" href="?url=accueil">UPLY</a>

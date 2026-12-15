@@ -202,7 +202,7 @@ class WizardControllers
         // On parcourt les étudiants et on saute ceux qui ne correspondent pas
         // (continue = étudiant suivant). On s'arrête aux 3 premiers trouvés.
         $trouves = [];
-        foreach ((new EtudiantRepository())->findAll() as $etudiant) {
+        foreach ((new EtudiantRepository())->findAllValides() as $etudiant) {
             if (!in_array($etudiant->getSpecialiteId(), $specialites)) {
                 continue;
             }

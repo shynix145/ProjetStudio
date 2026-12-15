@@ -78,3 +78,18 @@ function rubriqueActuelle(): string
     $rubriques = ['favori' => 'favoris', 'resultats' => 'wizard'];
     return $rubriques[$page] ?? $page;
 }
+
+// Jeton anti-CSRF : un code secret par session, mis en champ caché dans les formulaires sensibles (admin).
+// Un autre site ne connaît pas ce code : il ne peut pas envoyer le formulaire à la place de l'admin.
+function jetonCsrf(): string
+{
+    if (empty($_SESSION['jeton'])) {
+        $_SESSION['jeton'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['jeton'];
+}
+
+function jetonValide(): bool
+{
+    return isset($_SESSION['jeton'], $_POST['jeton']) && hash_equals($_SESSION['jeton'], (string) $_POST['jeton']);
+}

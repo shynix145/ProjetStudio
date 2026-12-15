@@ -15,9 +15,20 @@ class EtudiantRepository
         $this->pdo = Database::getInstance()->getConnexion();
     }
 
+    // Tous les profils, validés ou non (page admin)
     public function findAll(): array
     {
-        $sql = 'SELECT * FROM etudiant ORDER BY id';
+        return $this->lister('SELECT * FROM etudiant ORDER BY id');
+    }
+
+    // Seulement les profils validés par un admin : ce que voit le public (swipe, wizard)
+    public function findAllValides(): array
+    {
+        return $this->lister('SELECT * FROM etudiant WHERE valide = 1 ORDER BY id');
+    }
+
+    private function lister(string $sql): array
+    {
         $query = $this->pdo->prepare($sql);
         $query->execute();
 
@@ -43,6 +54,13 @@ class EtudiantRepository
         return hydrate(Etudiant::class, $ligne);
     }
 
+    // Un profil visible par le public (page d'un favori) : null s'il n'est pas validé
+    public function findValideById(int $id): ?Etudiant
+    {
+        $etudiant = $this->findById($id);
+        return $etudiant !== null && $etudiant->estValide() ? $etudiant : null;
+    }
+
     // Plusieurs étudiants d'un coup (les favoris), dans l'ordre des id donnés
     public function findByIds(array $ids): array
     {
@@ -52,7 +70,7 @@ class EtudiantRepository
 
         // un ? par id : WHERE id IN (?, ?, ?)
         $marqueurs = implode(', ', array_fill(0, count($ids), '?'));
-        $sql = "SELECT * FROM etudiant WHERE id IN ($marqueurs)";
+        $sql = "SELECT * FROM etudiant WHERE valide = 1 AND id IN ($marqueurs)";
         $query = $this->pdo->prepare($sql);
         foreach (array_values($ids) as $position => $id) {
             $query->bindValue($position + 1, $id, PDO::PARAM_INT);
@@ -101,15 +119,26 @@ class EtudiantRepository
         return (int) $this->pdo->lastInsertId();
     }
 
+    // Un profil modifié repasse en attente : un admin doit revoir les changements
     public function modifier(int $id, array $d): void
     {
         $sql = 'UPDATE etudiant SET prenom = :prenom, nom = :nom, age = :age, ville = :ville, contrat = :contrat,
                     duree_stage = :duree_stage, date_disponibilite = :date_disponibilite, niveau = :niveau,
                     description = :description, portfolio_url = :portfolio_url, email = :email,
                     telephone = :telephone, linkedin_url = :linkedin_url, photo = :photo,
-                    specialite_id = :specialite_id
+                    specialite_id = :specialite_id, valide = 0
                 WHERE id = :id';
         $query = $this->pdo->prepare($sql);
         $query->execute($d + ['id' => $id]);
+    }
+
+    // Page admin : 1 = valider (visible sur le site), 0 = masquer (repasse en attente)
+    public function changerValidation(int $id, int $valide): void
+    {
+        $sql = 'UPDATE etudiant SET valide = :valide WHERE id = :id';
+        $query = $this->pdo->prepare($sql);
+        $query->bindValue(':valide', $valide, PDO::PARAM_INT);
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
     }
 }

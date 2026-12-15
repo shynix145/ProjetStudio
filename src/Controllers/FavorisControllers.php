@@ -32,7 +32,7 @@ class FavorisControllers
     public function show(): void
     {
         $id = (int) ($_GET['id'] ?? 0);
-        $etudiant = (new EtudiantRepository())->findById($id);
+        $etudiant = (new EtudiantRepository())->findValideById($id);
 
         if ($etudiant === null) {
             (new EtudiantControllers())->PageErreur();
@@ -95,7 +95,7 @@ class FavorisControllers
             return null;
         }
         $id = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-        if (!is_int($id) || (new EtudiantRepository())->findById($id) === null) {
+        if (!is_int($id) || (new EtudiantRepository())->findValideById($id) === null) {
             return null;
         }
         return $id;

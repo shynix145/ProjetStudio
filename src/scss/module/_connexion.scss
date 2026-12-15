@@ -33,7 +33,8 @@
     }
 
     &__alerte,
-    &__succes {
+    &__succes,
+    &__attente {
         margin: 0 0 $espace-l;
         padding: $espace-m $espace-l;
         border: $bordure-fine solid currentColor;
@@ -47,6 +48,10 @@
 
     &__succes {
         color: $couleur-succes;
+    }
+
+    &__attente {
+        color: $couleur-bleu;
     }
 
     &__lien {

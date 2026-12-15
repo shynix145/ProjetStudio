@@ -7,6 +7,7 @@ namespace App\Controllers;
 use App\Models\CompetenceRepository;
 use App\Models\CompteRepository;
 use App\Models\EtudiantRepository;
+use App\Models\ReseauRepository;
 use App\Models\SpecialiteRepository;
 
 require_once __DIR__ . '/../Helper/function.php';
@@ -20,6 +21,7 @@ class ConnexionControllers
     private const CONTRATS = ['stage', 'alternance', 'stage et alternance'];
     private const NIVEAUX = ['B1', 'B2'];
     private const DESCRIPTION_MIN = 30;
+    private const DESCRIPTION_MAX = 150; // = VARCHAR(150) de etudiant.description
 
     public function connexion(): void
     {
@@ -35,7 +37,7 @@ class ConnexionControllers
             if ($compte === null || !password_verify($motDePasse, $compte->getMotDePasse())) {
                 $erreur = 'Mail ou mot de passe incorrect.';
             } else {
-                $this->ouvrirSession($compte->getId());
+                $this->ouvrirSession($compte->getId(), $compte->estAdmin());
                 $this->rediriger('profil');
             }
         }
@@ -90,7 +92,7 @@ class ConnexionControllers
 
     public function deconnexion(): void
     {
-        unset($_SESSION['compte_id']);
+        unset($_SESSION['compte_id'], $_SESSION['est_admin']);
         session_regenerate_id(true);
         $this->rediriger('connexion');
     }
@@ -115,6 +117,8 @@ class ConnexionControllers
         $erreurs = [];
         $enregistre = false;
         $photo = $existant?->getPhoto() ?? '';
+        // null = pas encore de profil ; sinon le badge est-il visible sur le site ?
+        $valide = $existant?->estValide();
 
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $valeurs = $this->lireFormulaire();
@@ -141,10 +145,17 @@ class ConnexionControllers
                 $erreurs['photo'] = 'La photo est obligatoire.';
             }
 
-            if ($erreurs === []) {
-                if ($envoyee) {
-                    $photo = $this->enregistrerPhoto($_FILES['photo'], $compte->getId());
+            // la photo n'est rangée qu'une fois le formulaire valide
+            if ($erreurs === [] && $envoyee) {
+                $nouvellePhoto = $this->enregistrerPhoto($_FILES['photo'], $compte->getId(), $photo);
+                if ($nouvellePhoto === '') {
+                    $erreurs['photo'] = 'La photo n\'a pas pu être enregistrée, réessaie.';
+                } else {
+                    $photo = $nouvellePhoto;
                 }
+            }
+
+            if ($erreurs === []) {
                 $donnees = $valeurs + ['photo' => $photo];
 
                 if ($existant === null) {
@@ -155,6 +166,10 @@ class ConnexionControllers
                     $etudiants->modifier($idEtudiant, $donnees);
                 }
                 $competencesRepo->remplacerPourEtudiant($idEtudiant, $coches);
+                $valide = false; // nouveau ou modifié : en attente d'un admin
+                // le verso du badge ("Mes réseaux") lit la table reseau : on y range aussi le LinkedIn
+                $pseudo = mb_substr($valeurs['prenom'] . ' ' . $valeurs['nom'], 0, 100);
+                (new ReseauRepository())->remplacerLinkedin($idEtudiant, $valeurs['linkedin_url'], $pseudo);
                 $enregistre = true;
             }
         }
@@ -163,6 +178,8 @@ class ConnexionControllers
             'valeurs' => $valeurs,
             'erreurs' => $erreurs,
             'enregistre' => $enregistre,
+            'valide' => $valide,
+            'estAdmin' => $compte->estAdmin(),
             'photoActuelle' => $photo,
             'specialites' => (new SpecialiteRepository())->findAll(),
             'choix' => $choix,
@@ -170,6 +187,7 @@ class ConnexionControllers
             'contrats' => self::CONTRATS,
             'niveaux' => self::NIVEAUX,
             'descriptionMin' => self::DESCRIPTION_MIN,
+            'descriptionMax' => self::DESCRIPTION_MAX,
             'titre' => 'Mon profil'
         ]);
     }
@@ -182,10 +200,13 @@ class ConnexionControllers
             && str_ends_with($email, self::DOMAINE_ECOLE);
     }
 
-    private function ouvrirSession(int $compteId): void
+    // est_admin en session sert seulement à afficher le lien admin ;
+    // la page admin, elle, revérifie le droit en base (AdminControllers)
+    private function ouvrirSession(int $compteId, bool $estAdmin = false): void
     {
         session_regenerate_id(true); // nouvel identifiant de session à la connexion
         $_SESSION['compte_id'] = $compteId;
+        $_SESSION['est_admin'] = $estAdmin;
     }
 
     private function rediriger(string $page): never
@@ -269,8 +290,8 @@ class ConnexionControllers
         }
 
         // longueurs max des colonnes SQL
-        foreach (['prenom' => 100, 'nom' => 100, 'ville' => 100, 'duree_stage' => 50, 'portfolio_url' => 255,
-            'linkedin_url' => 255, 'email' => 255] as $nom => $max) {
+        foreach (['prenom' => 100, 'nom' => 100, 'ville' => 100, 'duree_stage' => 50, 'description' => self::DESCRIPTION_MAX,
+            'portfolio_url' => 255, 'linkedin_url' => 255, 'email' => 255] as $nom => $max) {
             if (!isset($erreurs[$nom]) && mb_strlen($v[$nom]) > $max) {
                 $erreurs[$nom] = "$max caractères maximum.";
             }
@@ -307,11 +328,22 @@ class ConnexionControllers
         return $infos === false ? '' : ($types[$infos['mime']] ?? '');
     }
 
-    // Range la photo dans public/images/ ; renvoie le chemin vu depuis public/ (comme en base)
-    private function enregistrerPhoto(array $fichier, int $compteId): string
+    // Range la photo dans public/images/profils/ (dossier ignoré par git : ce sont des données du serveur).
+    // Renvoie le chemin vu depuis public/ (comme en base), ou '' si l'enregistrement a échoué
+    // (ex. dossier sans droit d'écriture sur l'hébergeur).
+    private function enregistrerPhoto(array $fichier, int $compteId, string $anciennePhoto): string
     {
-        $nom = 'etudiant-' . $compteId . '.' . $this->extensionPhoto($fichier['tmp_name']);
-        move_uploaded_file($fichier['tmp_name'], __DIR__ . '/../../public/images/' . $nom);
-        return 'images/' . $nom;
+        $chemin = 'images/profils/etudiant-' . $compteId . '.' . $this->extensionPhoto($fichier['tmp_name']);
+        $public = __DIR__ . '/../../public/';
+
+        if (!move_uploaded_file($fichier['tmp_name'], $public . $chemin)) {
+            return '';
+        }
+
+        // JPG remplacé par un PNG (par ex.) : on supprime l'ancien fichier, seulement s'il vient de ce dossier
+        if ($anciennePhoto !== $chemin && str_starts_with($anciennePhoto, 'images/profils/') && is_file($public . $anciennePhoto)) {
+            unlink($public . $anciennePhoto);
+        }
+        return $chemin;
     }
 }

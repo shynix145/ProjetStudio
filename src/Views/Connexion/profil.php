@@ -8,9 +8,17 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
     <p class="connexion__intro">Tous les champs sont obligatoires. Ce profil apparaîtra sur ton badge.</p>
 
     <?php if ($enregistre): ?>
-        <p class="connexion__succes" role="status">Profil enregistré, ton badge est à jour !</p>
+        <p class="connexion__succes" role="status">Profil enregistré ! Ton badge sera visible sur le site dès qu'un admin l'aura validé.</p>
     <?php elseif ($erreurs !== []): ?>
         <p class="connexion__alerte" role="alert">Il y a des erreurs dans le formulaire, vérifie les messages en rouge.</p>
+    <?php elseif ($valide === true): ?>
+        <p class="connexion__succes" role="status">Ton badge est validé et visible sur le site. Une modification le remettra en attente de validation.</p>
+    <?php elseif ($valide === false): ?>
+        <p class="connexion__attente" role="status">Ton badge est en attente de validation par un admin.</p>
+    <?php endif; ?>
+
+    <?php if ($estAdmin): ?>
+        <p class="connexion__lien"><a href="?url=admin">Ouvrir l'espace admin</a></p>
     <?php endif; ?>
 
     <form class="formulaire" method="post" action="?url=profil" enctype="multipart/form-data" novalidate>
@@ -88,8 +96,8 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
         </div>
 
         <div class="formulaire__champ">
-            <label class="formulaire__label" for="description">Description (<?= (int) $descriptionMin ?> caractères minimum)</label>
-            <textarea class="formulaire__saisie formulaire__saisie--texte" id="description" name="description" rows="5"><?= e($valeurs['description']) ?></textarea>
+            <label class="formulaire__label" for="description">Description (<?= (int) $descriptionMin ?> à <?= (int) $descriptionMax ?> caractères)</label>
+            <textarea class="formulaire__saisie formulaire__saisie--texte" id="description" name="description" rows="5" maxlength="<?= (int) $descriptionMax ?>"><?= e($valeurs['description']) ?></textarea>
             <?= $erreur('description') ?>
         </div>
 

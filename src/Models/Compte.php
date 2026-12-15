@@ -10,6 +10,7 @@ class Compte
     private string $email;
     private string $mot_de_passe;
     private ?int $etudiant_id = null; // NULL tant que le profil n'est pas rempli
+    private int $est_admin = 0;       // 1 = peut valider les profils
 
     public function getId(): int
     {
@@ -48,6 +49,16 @@ class Compte
     public function setEtudiantId(?int $etudiant_id): self
     {
         $this->etudiant_id = $etudiant_id;
+        return $this;
+    }
+
+    public function estAdmin(): bool
+    {
+        return $this->est_admin === 1;
+    }
+    public function setEstAdmin(int $est_admin): self
+    {
+        $this->est_admin = $est_admin;
         return $this;
     }
 }
