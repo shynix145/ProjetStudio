@@ -297,9 +297,11 @@ main {
   width: 38px;
   height: 38px;
 }
-.pied__lien:nth-child(2) svg {
-  width: 49px;
-  height: 49px;
+.pied__lien .pied__icone-pleine {
+  width: 25px;
+  height: 40px;
+  fill: currentColor;
+  stroke: none;
 }
 .pied__lien:nth-child(3) svg {
   width: 40px;

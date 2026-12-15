@@ -5,6 +5,18 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Nouvelle icône swipe (footer mobile)
+
+**Demande** : remplacer l'icône swipe par celle envoyée par la créa (`icone-swipe-badge.svg`), uniquement sur mobile.
+
+**Comment j'ai fait**
+1. **Où elle est utilisée** : j'ai cherché dans tout le projet, elle n'existe qu'à un endroit : la barre du bas mobile (`Views/footer.php`). Sur PC c'est le menu texte du header, donc rien à changer.
+2. **Le SVG** : je l'ai collé en inline dans `footer.php` (viewBox `0 0 25 40`, les 2 `path` de la créa). Inline, pour pouvoir le colorer en rose quand la page est active, comme les autres icônes.
+3. **Piège** : l'ancienne icône était *tracée* (`stroke`), celle de la créa est *remplie* (`fill`). J'ai donc créé une classe `pied__icone-pleine` : `fill: currentColor; stroke: none`. Le sélecteur est `.pied__lien .pied__icone-pleine` pour être plus fort que `.pied svg`.
+4. **Taille** : 25x40px comme dans le Figma, via `$pied-swipe-largeur` et `$pied-swipe-hauteur` dans `_variables.scss`.
+
+---
+
 ## 15/12/2026 — Compétences et logiciels dans le formulaire de profil
 
 **Demande** : dans le formulaire, des cases à cocher pour les compétences / logiciels maîtrisés, différentes selon la spécialité (dev, créa, marketing).
