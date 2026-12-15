@@ -38,11 +38,7 @@
     }
 
     svg {
-        fill: none;
-        stroke: currentColor;
-        stroke-width: $pied-trait;
-        stroke-linejoin: round;
-        stroke-linecap: round;
+        @include icone-trait;
     }
 
     // non-scaling-stroke : le trait garde la même épaisseur malgré l'agrandissement du SVG

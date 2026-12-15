@@ -5,6 +5,17 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Icônes sans fond noir (branche adem-icone-fond)
+
+**Demande** : enlever le fond noir derrière les icônes des compétences/logiciels.
+
+**Comment j'ai fait**
+1. **SCSS** (`_badge.scss`) : j'ai supprimé `background: $couleur-noir` sur `.badge-icone` et l'image prend maintenant 100 % du carré (avant 70 %, pour laisser une marge dans le noir). Le texte de secours (2 lettres quand il n'y a pas d'icône) passe de blanc à noir.
+2. **Piège** : sans fond noir, les pictogrammes dessinés en **blanc** (`stroke="#fff"`) et le logo GitHub blanc devenaient invisibles. J'ai remplacé `#fff` par `#111` dans les 7 pictogrammes, et remis GitHub à sa couleur d'origine (`#181616`). J'ai aussi remis le MySQL d'origine (je l'avais éclairci pour le fond noir).
+3. **Mode sombre** (`_sombre.scss`) : la carte est sombre, donc les icônes foncées s'y perdraient. Chaque icône est posée sur une tuile blanche (`background` + `overflow: hidden` pour garder les coins arrondis).
+
+---
+
 ## 15/12/2026 — Vrais logos des compétences et logiciels (branche adem-icone)
 
 **Demande** : remplacer mes pictogrammes par les vrais logos (JS jaune, PHP, HTML5...), avec Photoshop, Illustrator et InDesign pour la suite Adobe.
