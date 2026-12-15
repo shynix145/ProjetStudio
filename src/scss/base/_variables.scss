@@ -252,3 +252,9 @@ $case-taille: 20px;
 
 // Espace admin
 $admin-largeur-max: 1200px;
+
+// Animations de l'accueil (fondu) : la sortie doit rester égale à DUREE_SORTIE dans js/accueil.js
+$duree-fondu: 0.6s;
+$decalage-fondu: 12px;
+$delai-fondu: 120ms; // retard entre chaque élément (titre, texte, boutons)
+$duree-sortie: 0.3s;

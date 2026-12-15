@@ -5,6 +5,31 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 15/12/2026 — Plus de blanc pendant la transition de l'accueil mobile (branche adem-anim_fond)
+
+**Problème** : quand l'écran de bienvenue s'efface en fondu (`opacity` vers 0), on voyait le fond blanc de la page derrière, parce que chaque écran a son propre dégradé et que rien ne se trouve sous lui.
+
+**Comment j'ai fait** : dans `_home.scss`, j'ai mis le **même dégradé rose -> bleu** sur le conteneur `.home`. Quand l'écran devient transparent, on voit le dégradé du conteneur (identique) au lieu du blanc, et l'écran de choix apparaît dessus. Un seul ajout de CSS, rien à changer dans le JS.
+
+**Vérifié** : à la fin du fondu, l'écran est à `opacity: 0` et la zone reste en dégradé (capture en 393px).
+
+---
+
+## 15/12/2026 — Animations de fondu sur l'accueil (branche adem-anim_acceuil)
+
+**Demande** : des animations légères en JS sur l'accueil PC et sur les 2 écrans mobile, comme un fondu dans un diaporama.
+
+**Comment j'ai fait**
+1. **Entrée en fondu** (`_home.scss`) : chaque enfant d'un écran (logo, titre, texte, boutons) a l'animation `home-fondu` (opacité 0 -> 1 + petit décalage de 12px vers le haut, 0,6 s). L'animation de CSS se rejoue toute seule quand un écran passe de `display: none` à affiché, donc l'écran de choix s'anime aussi sur mobile.
+2. **Apparition l'un après l'autre** (`public/js/accueil.js`) : le JS pose un numéro `--i` sur chaque élément (`style.setProperty`), et le CSS calcule `animation-delay: calc(var(--i) * 120ms)`. Le titre arrive, puis le texte, puis les boutons.
+3. **Mobile, passage de l'écran 1 à l'écran 2** : au clic sur « C'est parti ! », le JS fait `preventDefault`, ajoute la classe `home__ecran--sortie` (opacité 0 avec `transition`), attend 300 ms avec `setTimeout`, puis met `location.hash = 'choix'`. Le CSS (`:target`) affiche alors l'écran de choix, qui apparaît en fondu.
+4. **Sortie vers les autres pages** : les boutons `?url=...` ajoutent `home--sortie` sur toute la section, puis `location.href` après 300 ms. Je ne bloque pas Ctrl/Cmd/clic molette (ouvrir dans un nouvel onglet).
+5. **Pas de bug au retour arrière** : `pageshow` retire la classe de sortie, sinon la page resterait transparente quand on revient avec le bouton précédent du navigateur.
+6. **Léger et sûr** : uniquement `opacity` et `transform` (pas de recalcul de mise en page), aucune librairie. Le tout est dans `@media (prefers-reduced-motion: no-preference)` : si l'utilisateur a demandé moins d'animations, rien ne bouge. Sans JS, la page marche quand même.
+7. **Variables** dans `_variables.scss` : `$duree-fondu`, `$decalage-fondu`, `$delai-fondu`, `$duree-sortie` (à garder égale à `DUREE_SORTIE` dans le JS).
+
+---
+
 ## 15/12/2026 — Vrai logo InDesign
 
 **Problème** : `indesign.svg` était une image **PNG renommée en .svg** : le navigateur la lit comme un SVG et affiche une image cassée. Un fichier se reconnaît à son contenu, pas à son extension.

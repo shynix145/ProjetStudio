@@ -5,6 +5,8 @@
 .home {
     color: $couleur-blanc;
     text-align: center;
+    // même dégradé que les écrans : quand un écran s'efface en fondu, on voit le dégradé derrière et plus le blanc de la page
+    background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
 
     &__ecran {
         background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
@@ -100,5 +102,39 @@
         color: $couleur-blanc;
         text-decoration: none;
         white-space: nowrap;
+    }
+}
+
+// ============================================================
+// Animations (js/accueil.js) : fondu comme dans un diaporama
+// - entrée : chaque élément apparaît en fondu, l'un après l'autre
+//   (l'animation se rejoue à chaque fois qu'un écran passe de caché à affiché)
+// - sortie : l'écran s'efface avant de changer de page / d'écran
+// Rien si l'utilisateur a demandé moins d'animations.
+// ============================================================
+@media (prefers-reduced-motion: no-preference) {
+    .home__ecran {
+        transition: opacity $duree-sortie ease;
+
+        > * {
+            animation: home-fondu $duree-fondu ease-out both;
+            animation-delay: calc(var(--i, 0) * #{$delai-fondu}); // --i posé par le JS
+        }
+    }
+
+    .home__ecran--sortie,
+    .home--sortie {
+        opacity: 0;
+    }
+
+    .home {
+        transition: opacity $duree-sortie ease;
+    }
+}
+
+@keyframes home-fondu {
+    from {
+        opacity: 0;
+        transform: translateY($decalage-fondu);
     }
 }
