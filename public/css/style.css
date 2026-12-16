@@ -100,7 +100,7 @@ body {
 }
 [data-theme=sombre] .swipe-fil-trait {
   stroke: #fff;
-  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #fff) drop-shadow(0 0 20px rgba(255, 255, 255, 0.7));
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
 }
 [data-theme=sombre] .swipe-fleche {
   background: #4a8fc0;
@@ -620,7 +620,7 @@ main {
   gap: 6px;
 }
 .badge-competences li {
-  padding: 2px 8px;
+  padding: 4px 8px;
   border: 1px solid #111;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -648,6 +648,10 @@ main {
 .badge-bloc a {
   color: inherit;
   overflow-wrap: anywhere;
+}
+
+.badge-verso .badge-competences li {
+  padding-block: 6px;
 }
 
 .badge-bloc-titre {
@@ -1812,7 +1816,7 @@ main {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding: 1px 8px;
+  padding: 3px 8px;
   border: 1px solid #111;
   border-radius: 999px;
 }

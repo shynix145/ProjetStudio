@@ -5,6 +5,33 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : ce que le badge affiche + compte admin
+
+**Affichage** (tri par ordre alphabétique) :
+
+1. **Icônes au recto** : 3 au maximum, les logiciels d'abord, puis les compétences. Au verso (« Mes outils ») : tout.
+2. **Bulles au recto** : les 3 premières compétences pour un designer, seulement Back-end et Front-end pour un développeur (`repartirCompetences`). Les autres vont au verso.
+
+**Admin** : se donne à la main en base (`UPDATE compte SET est_admin = 1 WHERE email = ...`), puis se reconnecter pour voir le lien ADMIN.
+
+---
+
+## 16/12/2026 : halo du fil LED moins fort (branche `adem-footer`)
+
+**Demande** : un peu moins de brillance. Dans `_sombre.scss`, les trois `drop-shadow` sont plus petits (2, 6 et 12px au lieu de 3, 9 et 20px) et plus transparents. Puis, pour un effet léger, il n'en reste que deux (2 et 6px).
+
+---
+
+## 16/12/2026 : bulles de compétences plus aérées (branche `adem-footer`)
+
+**Demande** : le texte était serré dans les bulles.
+
+1. **Badges** (`_badge.scss`) : padding haut/bas de `2px` à `4px`.
+2. **Cartes favoris** (`_favoris.scss`) : de `1px` à `3px`.
+3. **Verso des badges** : `6px` (`.badge-verso .badge-competences li`), car les 4px ne se voyaient pas assez.
+
+---
+
 ## 16/12/2026 : footer visible seulement en descendant (branche `adem-footer`)
 
 **Demande** : ne plus voir le logo UPLY deux fois au chargement.
