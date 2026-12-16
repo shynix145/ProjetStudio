@@ -15,7 +15,7 @@ if (!empty($_SESSION['est_admin'])) {
 $retour = '?' . ($_SERVER['QUERY_STRING'] ?: 'url=accueil');
 ?>
 <header class="entete">
-    <a class="entete__logo" href="?url=accueil">UPLY</a>
+    <a class="entete__logo" href="?url=accueil"><img src="<?= logoUply() ?>" alt="UPLY"></a>
 
     <!-- Menu : uniquement sur PC -->
     <nav class="entete__nav" aria-label="Menu principal">

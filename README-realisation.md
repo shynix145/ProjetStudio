@@ -5,6 +5,38 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : étoile et cœur sur les cartes
+
+**Demande** : la forme du Figma selon la spécialité (cœur = développement, étoile = créa).
+
+1. **Fichiers** : `public/images/forme-etoile.svg` et `forme-coeur.svg`, exportés du Figma.
+2. **Vues** (`badge.php`, `Favoris/liste.php`) : un `<span class="badge-forme">`, avec `--coeur` si le titre est `DEVELOPER`.
+3. **CSS** (`_badge.scss`) : le SVG sert de masque, donc la forme prend la couleur de la carte. Position et taille en %, inclinaison avec `rotate`.
+
+**Vérifié** sur le swipe, le tableau et les favoris.
+
+---
+
+## 16/12/2026 : logo blanc sur l'accueil, « talent » sur le bouton
+
+1. **Vue** (`home.php`) : le texte « UPLY » est remplacé par `logo-blanc.svg` (le fond est coloré, donc toujours blanc).
+2. **CSS** (`_home.scss`) : l'image a la hauteur `$taille-logo`, le trait sous le logo reste.
+3. **Texte** : « Trouver mon étudiant parfait » devient « Trouver mon talent parfait ».
+
+---
+
+## 16/12/2026 : logo de la créa dans le header et le footer
+
+**Demande** : remplacer le texte « UPLY » par les logos SVG de Léa (un par thème).
+
+1. **Fichiers** : `public/images/logo-noir.svg` (mode clair) et `logo-blanc.svg` (mode sombre).
+2. **PHP** (`function.php`) : `logoUply()` choisit le fichier avec `themeSombre()`. Utilisée dans `header.php` et `footer.php`.
+3. **CSS** : on règle seulement la hauteur (`$logo-entete-hauteur`, `$logo-pied-hauteur`), la largeur suit.
+
+**Vérifié** en clair et en sombre, sur ordinateur et en 375px.
+
+---
+
 ## 16/12/2026 : flèches du carrousel bien centrées (branche `adem-footer`)
 
 **Problème** : les flèches étaient des caractères de texte (`‹` `›`). La police les place un peu bas ou de travers dans le rond.

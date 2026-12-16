@@ -28,17 +28,15 @@
         justify-self: end;
     }
 
-    &__logo,
     &__lien {
         color: inherit; // suit le mode clair / sombre
         text-decoration: none;
     }
 
-    &__logo {
-        font-family: $police-logo;
-        font-size: $taille-titre;
-        font-weight: $poids-gras;
-        font-style: italic;
+    &__logo img {
+        display: block;
+        height: $logo-pied-hauteur;
+        margin-bottom: $espace-s;
     }
 
     &__lien:hover,

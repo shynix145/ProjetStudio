@@ -29,7 +29,7 @@ $pageActuelle = rubriqueActuelle();
 <!-- Bas de page : uniquement sur PC (sur téléphone, c'est la barre ci-dessus) -->
 <footer class="bas-de-page">
     <div class="bas-de-page__marque">
-        <a class="bas-de-page__logo" href="?url=accueil">UPLY</a>
+        <a class="bas-de-page__logo" href="?url=accueil"><img src="<?= logoUply() ?>" alt="UPLY"></a>
         <p>Adopte un étudiant : stages et alternances à La Manu.</p>
     </div>
 

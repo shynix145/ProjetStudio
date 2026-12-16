@@ -48,7 +48,6 @@ $taille-titre-accueil: 2.5rem;
 $taille-logo: 6rem;
 $taille-bouton: 1.25rem;
 $interlettrage-titre: 0.1em;
-$interlettrage-logo: 0.2em;
 $interligne-titre: 1.1;
 
 // Espacements
@@ -285,3 +284,7 @@ $duree-fondu: 0.6s;
 $decalage-fondu: 12px;
 $delai-fondu: 120ms; // retard entre chaque élément (titre, texte, boutons)
 $duree-sortie: 0.3s;
+
+// logo image (header et footer)
+$logo-entete-hauteur: 2.25rem;
+$logo-pied-hauteur: 2.75rem;

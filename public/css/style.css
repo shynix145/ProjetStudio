@@ -167,7 +167,14 @@ main {
     grid-template-columns: 1fr auto 1fr;
   }
 }
-.entete__logo, .entete__lien {
+.entete__logo {
+  justify-self: start;
+}
+.entete__logo img {
+  display: block;
+  height: 2.25rem;
+}
+.entete__lien {
   font-family: "Agenda", "Manrope", sans-serif;
   font-size: 2rem;
   font-style: italic;
@@ -366,15 +373,14 @@ main {
 .bas-de-page__droits {
   justify-self: end;
 }
-.bas-de-page__logo, .bas-de-page__lien {
+.bas-de-page__lien {
   color: inherit;
   text-decoration: none;
 }
-.bas-de-page__logo {
-  font-family: "Agenda", "Manrope", sans-serif;
-  font-size: 2rem;
-  font-weight: 700;
-  font-style: italic;
+.bas-de-page__logo img {
+  display: block;
+  height: 2.75rem;
+  margin-bottom: 8px;
 }
 .bas-de-page__lien:hover, .bas-de-page__lien[aria-current=page] {
   color: #e02a88;
@@ -458,6 +464,37 @@ main {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: transform 0.7s;
+}
+
+.badge-face.badge-recto {
+  position: relative;
+}
+
+.badge-forme {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  width: 22%;
+  aspect-ratio: 64/56.5;
+  color: var(--couleur);
+  translate: 50% -50%;
+  rotate: 28.5deg;
+  pointer-events: none;
+  background: currentColor;
+  -webkit-mask: url("../images/forme-etoile.svg") center/contain no-repeat;
+  mask: url("../images/forme-etoile.svg") center/contain no-repeat;
+}
+.badge-forme--coeur {
+  width: 20%;
+  aspect-ratio: 57.3/45.5;
+  rotate: 204deg;
+  -webkit-mask-image: url("../images/forme-coeur.svg");
+  mask-image: url("../images/forme-coeur.svg");
+}
+
+.swipe--tableau .badge-forme,
+.favori-carte .badge-forme {
+  translate: 50% -75%;
 }
 
 .badge-verso {
@@ -793,12 +830,12 @@ main {
 .home__logo {
   display: none;
   margin: 0 0 8px;
-  padding: 0 0 6px 0.2em;
+  padding: 0 16px 12px;
   border-bottom: 1px solid #fff;
-  font-size: 6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1.1;
+}
+.home__logo img {
+  display: block;
+  height: 6rem;
 }
 @media (min-width: 768px) {
   .home__logo {
@@ -1719,6 +1756,7 @@ main {
 }
 
 .favori-carte {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 12px 16px 16px;
