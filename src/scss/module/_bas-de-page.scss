@@ -5,12 +5,27 @@
     display: none;
 
     @include pc {
-        display: flex;
-        justify-content: space-between;
+        // 3 colonnes : marque à gauche, liens au centre, copyright à droite
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: $espace-xl;
         align-items: center;
         padding: $espace-l $espace-xxl;
         border-top: 2px solid $couleur-bleu; // même bleu que le fil des badges
         font-size: $taille-petit;
+    }
+
+    p {
+        margin: 0;
+    }
+
+    &__liens {
+        display: flex;
+        gap: $espace-xl;
+    }
+
+    &__droits {
+        justify-self: end;
     }
 
     &__logo,
@@ -34,15 +49,10 @@
 }
 
 @include pc {
-    // le footer reste en bas, même quand la page est courte
-    .avec-pied {
-        display: flex;
-        flex-direction: column;
+    // la page prend au moins tout l'écran : le footer n'apparaît qu'en descendant
+    // (sinon on voit 2 fois le logo UPLY au chargement)
+    .avec-pied main {
         min-height: 100vh;
-
-        main {
-            flex: 1;
-        }
     }
 
     // sur PC le lien est dans le footer : on le retire du menu de l'engrenage

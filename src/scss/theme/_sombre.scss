@@ -105,8 +105,8 @@
 
     .swipe-fil-trait {
         stroke: $couleur-blanc;
-        // halo façon guirlande LED : un éclat serré puis deux plus larges
-        filter: drop-shadow(0 0 3px $couleur-blanc) drop-shadow(0 0 9px $couleur-blanc) drop-shadow(0 0 20px rgba($couleur-blanc, .7));
+        // halo façon guirlande LED : léger : un éclat serré puis un plus large
+        filter: drop-shadow(0 0 2px rgba($couleur-blanc, .6)) drop-shadow(0 0 6px rgba($couleur-blanc, .25));
     }
 
     .swipe-fleche {

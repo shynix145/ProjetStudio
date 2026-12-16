@@ -245,7 +245,7 @@
     gap: $espace-xs;
 
     li {
-        padding: 2px $espace-s;
+        padding: 4px $espace-s;
         border: $bordure-fine solid $couleur-texte;
         border-radius: $rayon-pilule;
         font-size: $taille-tag;
@@ -277,6 +277,11 @@
         color: inherit;
         overflow-wrap: anywhere;
     }
+}
+
+// verso : il y a de la place, les bulles sont un peu plus hautes qu'au recto
+.badge-verso .badge-competences li {
+    padding-block: 6px;
 }
 
 .badge-bloc-titre {

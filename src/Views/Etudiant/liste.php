@@ -17,7 +17,7 @@
         </svg>
     </button>
 
-    <button type="button" class="swipe-fleche swipe-fleche--precedent" aria-label="Badge précédent">&#8249;</button>
+    <button type="button" class="swipe-fleche swipe-fleche--precedent" aria-label="Badge précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
 
 <!-- $boucle = false (résultats du wizard) : pas de défilement à l'infini -->
 <div class="liste-badges"<?= ($boucle ?? true) ? '' : ' data-boucle="non"' ?>>
@@ -26,5 +26,5 @@
 } ?>
 </div>
 
-    <button type="button" class="swipe-fleche swipe-fleche--suivant" aria-label="Badge suivant">&#8250;</button>
+    <button type="button" class="swipe-fleche swipe-fleche--suivant" aria-label="Badge suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>

@@ -194,7 +194,7 @@
     overflow: hidden;
     white-space: nowrap;        // une seule ligne : "Intégration HT…" si trop long
     text-overflow: ellipsis;
-    padding: 1px $espace-s;
+    padding: 3px $espace-s;
     border: $bordure-fine solid $couleur-texte;
     border-radius: $rayon-pilule;
 }

@@ -100,7 +100,7 @@ body {
 }
 [data-theme=sombre] .swipe-fil-trait {
   stroke: #fff;
-  filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 9px #fff) drop-shadow(0 0 20px rgba(255, 255, 255, 0.7));
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
 }
 [data-theme=sombre] .swipe-fleche {
   background: #4a8fc0;
@@ -347,13 +347,24 @@ main {
 }
 @media (min-width: 768px) {
   .bas-de-page {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
     align-items: center;
     padding: 16px 28px;
     border-top: 2px solid #1c4e6d;
     font-size: 0.8rem;
   }
+}
+.bas-de-page p {
+  margin: 0;
+}
+.bas-de-page__liens {
+  display: flex;
+  gap: 20px;
+}
+.bas-de-page__droits {
+  justify-self: end;
 }
 .bas-de-page__logo, .bas-de-page__lien {
   color: inherit;
@@ -371,13 +382,8 @@ main {
 }
 
 @media (min-width: 768px) {
-  .avec-pied {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
   .avec-pied main {
-    flex: 1;
+    min-height: 100vh;
   }
   .entete__menu-option--legal {
     display: none;
@@ -614,7 +620,7 @@ main {
   gap: 6px;
 }
 .badge-competences li {
-  padding: 2px 8px;
+  padding: 4px 8px;
   border: 1px solid #111;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -642,6 +648,10 @@ main {
 .badge-bloc a {
   color: inherit;
   overflow-wrap: anywhere;
+}
+
+.badge-verso .badge-competences li {
+  padding-block: 6px;
 }
 
 .badge-bloc-titre {
@@ -980,13 +990,21 @@ main {
     height: 48px;
     border: none;
     border-radius: 50%;
-    font-size: 2rem;
-    line-height: 1;
+    padding: 0;
     color: #fff;
     background: #1c4e6d;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     transform: translateY(-50%);
+  }
+  .swipe-fleche svg {
+    width: 45%;
+    height: 45%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .swipe-fleche:disabled {
     opacity: 0.3;
@@ -1806,7 +1824,7 @@ main {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding: 1px 8px;
+  padding: 3px 8px;
   border: 1px solid #111;
   border-radius: 999px;
 }
