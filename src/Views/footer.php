@@ -25,3 +25,10 @@ $pageActuelle = rubriqueActuelle();
         </svg>
     </a>
 </nav>
+
+<!-- Bas de page : uniquement sur PC (sur téléphone, c'est la barre ci-dessus) -->
+<footer class="bas-de-page">
+    <a class="bas-de-page__logo" href="?url=accueil">UPLY</a>
+    <a class="bas-de-page__lien" href="?url=mentions-legales"
+       <?= ($_GET['url'] ?? '') === 'mentions-legales' ? 'aria-current="page"' : '' ?>>Mentions légales</a>
+</footer>

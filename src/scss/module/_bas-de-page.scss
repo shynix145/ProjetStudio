@@ -1,0 +1,52 @@
+@use '../base' as *;
+
+// Bas de page du site : sur PC seulement (Views/footer.php)
+.bas-de-page {
+    display: none;
+
+    @include pc {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $espace-l $espace-xxl;
+        border-top: 2px solid $couleur-bleu; // même bleu que le fil des badges
+        font-size: $taille-petit;
+    }
+
+    &__logo,
+    &__lien {
+        color: inherit; // suit le mode clair / sombre
+        text-decoration: none;
+    }
+
+    &__logo {
+        font-family: $police-logo;
+        font-size: $taille-titre;
+        font-weight: $poids-gras;
+        font-style: italic;
+    }
+
+    &__lien:hover,
+    &__lien[aria-current='page'] {
+        color: $couleur-rose;
+        text-decoration: underline;
+    }
+}
+
+@include pc {
+    // le footer reste en bas, même quand la page est courte
+    .avec-pied {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+
+        main {
+            flex: 1;
+        }
+    }
+
+    // sur PC le lien est dans le footer : on le retire du menu de l'engrenage
+    .entete__menu-option--legal {
+        display: none;
+    }
+}

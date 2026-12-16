@@ -5,6 +5,31 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : fil noir en mode clair, fil LED en mode sombre (branche `adem-footer`)
+
+**Demande** : le fil qui tient les badges en noir en clair, et blanc lumineux comme une guirlande LED en sombre.
+
+1. **Clair** (`_swipe.scss`) : `stroke: $couleur-noir` sur `.swipe-fil-trait`.
+2. **Sombre** (`_sombre.scss`) : trait blanc avec trois `drop-shadow` blancs superposés, du plus serré au plus large, ce qui fait le halo. Pas d'image ni de JavaScript.
+3. Le fil n'existe que sur ordinateur.
+
+**Vérifié** à 1440px dans les deux modes.
+
+---
+
+## 16/12/2026 : footer sur ordinateur (branche `adem-footer`)
+
+**Demande** : un footer sur la version PC avec un lien vers les mentions légales, sans passer par l'engrenage.
+
+1. **HTML** (`footer.php`) : une balise `<footer>` avec le logo et le lien `?url=mentions-legales`. La route existait déjà.
+2. **CSS** (`_bas-de-page.scss`) : caché sur téléphone, affiché dès 768px. `min-height: 100vh` + `flex: 1` sur `main` le gardent en bas même sur une page courte.
+3. **Engrenage** : sur PC le lien « Mentions légales » est retiré du menu ; sur téléphone il reste, faute de footer.
+4. Couleur du texte héritée : le footer suit le mode clair et sombre.
+
+**Vérifié** à 1440px (swipe, favoris, clic vers les mentions) et à 375px (pas de footer).
+
+---
+
 ## 16/12/2026 : vue tableau plus grande sur téléphone (sur `main`)
 
 **Demande** : grossir les cartes de la vue tableau sur téléphone.
