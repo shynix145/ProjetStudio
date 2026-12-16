@@ -50,22 +50,9 @@
         }
     }
 
-    // téléphone : formulaire du thème ; PC : menu de l'engrenage
-    &__theme {
-        display: flex;
-
-        @include pc {
-            display: none;
-        }
-    }
-
+    // menu de l'engrenage (téléphone et PC)
     &__menu {
-        display: none;
         position: relative;
-
-        @include pc {
-            display: block;
-        }
 
         // pas de petit triangle devant le summary
         summary {
@@ -147,8 +134,5 @@
         cursor: pointer;
         @include icone-masque('#{$chemin-images}gear.svg');
 
-        &[aria-pressed='true'] {
-            rotate: 90deg;
-        }
     }
 }

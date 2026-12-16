@@ -36,15 +36,7 @@ $retour = '?' . ($_SERVER['QUERY_STRING'] ?: 'url=accueil');
         </svg>
     </a>
 
-    <!-- Téléphone : l'engrenage change directement le thème -->
-    <form class="entete__theme" method="post" action="?url=theme">
-        <input type="hidden" name="retour" value="<?= e($retour) ?>">
-        <button type="submit" class="entete__reglages"
-                aria-pressed="<?= themeSombre() ? 'true' : 'false' ?>"
-                aria-label="<?= themeSombre() ? 'Activer le mode clair' : 'Activer le mode sombre' ?>"></button>
-    </form>
-
-    <!-- PC : l'engrenage ouvre un menu (details/summary : s'ouvre et se ferme sans JavaScript) -->
+    <!-- L'engrenage ouvre un menu (details/summary : s'ouvre et se ferme sans JavaScript) -->
     <details class="entete__menu">
         <summary class="entete__reglages" aria-label="Réglages"></summary>
         <div class="entete__menu-liste">
