@@ -347,13 +347,24 @@ main {
 }
 @media (min-width: 768px) {
   .bas-de-page {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
     align-items: center;
     padding: 16px 28px;
     border-top: 2px solid #1c4e6d;
     font-size: 0.8rem;
   }
+}
+.bas-de-page p {
+  margin: 0;
+}
+.bas-de-page__liens {
+  display: flex;
+  gap: 20px;
+}
+.bas-de-page__droits {
+  justify-self: end;
 }
 .bas-de-page__logo, .bas-de-page__lien {
   color: inherit;
@@ -371,13 +382,8 @@ main {
 }
 
 @media (min-width: 768px) {
-  .avec-pied {
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-  }
   .avec-pied main {
-    flex: 1;
+    min-height: 100vh;
   }
   .entete__menu-option--legal {
     display: none;

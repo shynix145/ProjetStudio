@@ -28,7 +28,17 @@ $pageActuelle = rubriqueActuelle();
 
 <!-- Bas de page : uniquement sur PC (sur téléphone, c'est la barre ci-dessus) -->
 <footer class="bas-de-page">
-    <a class="bas-de-page__logo" href="?url=accueil">UPLY</a>
-    <a class="bas-de-page__lien" href="?url=mentions-legales"
-       <?= ($_GET['url'] ?? '') === 'mentions-legales' ? 'aria-current="page"' : '' ?>>Mentions légales</a>
+    <div class="bas-de-page__marque">
+        <a class="bas-de-page__logo" href="?url=accueil">UPLY</a>
+        <p>Adopte un étudiant : stages et alternances à La Manu.</p>
+    </div>
+
+    <nav class="bas-de-page__liens" aria-label="Informations légales">
+        <a class="bas-de-page__lien" href="?url=mentions-legales"
+           <?= ($_GET['url'] ?? '') === 'mentions-legales' ? 'aria-current="page"' : '' ?>>Mentions légales</a>
+        <a class="bas-de-page__lien" href="?url=mentions-legales#donnees">Données personnelles</a>
+        <a class="bas-de-page__lien" href="?url=mentions-legales#cookies">Cookies</a>
+    </nav>
+
+    <p class="bas-de-page__droits">&copy; <?= date('Y') ?> UPLY. Tous droits réservés.</p>
 </footer>
