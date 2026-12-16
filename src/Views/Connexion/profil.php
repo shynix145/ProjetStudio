@@ -147,7 +147,7 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
         <div class="formulaire__champ">
             <label class="formulaire__label" for="photo">Photo (JPG, PNG ou WEBP, 2 Mo max)</label>
             <?php if ($photoActuelle !== ''): ?>
-                <img class="formulaire__photo" src="<?= e($photoActuelle) ?>" alt="Ta photo actuelle">
+                <img class="formulaire__photo" src="<?= image($photoActuelle) ?>" alt="Ta photo actuelle">
             <?php endif; ?>
             <input class="formulaire__saisie" type="file" id="photo" name="photo" accept="image/jpeg,image/png,image/webp">
             <?= $erreur('photo') ?>

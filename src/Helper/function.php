@@ -93,3 +93,13 @@ function jetonValide(): bool
 {
     return isset($_SESSION['jeton'], $_POST['jeton']) && hash_equals($_SESSION['jeton'], (string) $_POST['jeton']);
 }
+
+// Chemin d'une image (vu depuis public/), déjà échappé, avec ?v=date du fichier.
+// Quand le fichier change (icône recolorée, nouvelle photo de profil), l'adresse change
+// et le navigateur recharge l'image au lieu de garder l'ancienne en cache.
+function image(string $chemin): string
+{
+    $fichier = __DIR__ . '/../../public/' . $chemin;
+    $version = is_file($fichier) ? '?v=' . filemtime($fichier) : '';
+    return e($chemin . $version);
+}

@@ -33,7 +33,7 @@
 
                     <span class="favori-corps">
                         <span class="favori-photo">
-                            <img src="<?= e($etudiant->getPhoto()) ?>" alt="">
+                            <img src="<?= image($etudiant->getPhoto()) ?>" alt="">
                             <span class="favori-contrat">
                                 <?= e(ucfirst($etudiant->getContrat())) ?>
                                 <?php if ($etudiant->getDureeStage()): ?>
@@ -61,7 +61,7 @@
                                 <?php foreach ($mesLogiciels as $logiciel): ?>
                                     <span class="favori-logiciel" title="<?= e($logiciel->getNom()) ?>">
                                         <?php if ($logiciel->getIcone()): ?>
-                                            <img src="<?= e($logiciel->getIcone()) ?>" alt="<?= e($logiciel->getNom()) ?>">
+                                            <img src="<?= image($logiciel->getIcone()) ?>" alt="<?= e($logiciel->getNom()) ?>">
                                         <?php else: ?>
                                             <?= e($logiciel->getAbreviation()) ?>
                                         <?php endif; ?>

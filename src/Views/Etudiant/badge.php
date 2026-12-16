@@ -14,7 +14,7 @@ $mesIcones = array_merge($competences[$id]['logiciels'] ?? [], $competences[$id]
 // Un carré : l'icône de la base, ou 2 lettres si pas d'icône
 $carreIcone = function ($c): string {
     $contenu = $c->getIcone()
-        ? '<img src="' . e($c->getIcone()) . '" alt="">'
+        ? '<img src="' . image($c->getIcone()) . '" alt="">'
         : '<span class="badge-icone-texte">' . e($c->getAbreviation()) . '</span>';
     return '<li class="badge-icone" title="' . e($c->getNom()) . '">' . $contenu . '</li>';
 };
@@ -52,7 +52,7 @@ $mesReseaux = $reseaux[$id] ?? [];
                                 <?= e($etudiant->getVille()) ?>
                             </p>
                         <?php endif; ?>
-                        <img src="<?= e($etudiant->getPhoto()) ?>" alt="Photo de <?= e($etudiant->getPrenom()) ?>">
+                        <img src="<?= image($etudiant->getPhoto()) ?>" alt="Photo de <?= e($etudiant->getPrenom()) ?>">
                         <p class="badge-recherche">
                             Recherche : <?= e(ucfirst($etudiant->getContrat())) ?>
                             <?php if ($etudiant->getDureeStage()): ?>
