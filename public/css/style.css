@@ -74,9 +74,8 @@ body {
 [data-theme=sombre] .badge-carte:focus-visible .badge-face {
   box-shadow: 0 0 0 3px var(--couleur), 0 0 40px rgba(255, 255, 255, 0.16);
 }
-[data-theme=sombre] .badge-icone {
-  background: #fff;
-  overflow: hidden;
+[data-theme=sombre] .badge-icone-texte {
+  color: #fff;
 }
 [data-theme=sombre] .pied__lien[aria-current=page] {
   color: #e02a88;
@@ -944,18 +943,20 @@ main {
 }
 .swipe.swipe--tableau .liste-badges {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(153px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-items: center;
-  gap: 12px;
+  gap: 8px;
   overflow: visible;
   scroll-snap-type: none;
-  padding: 52px 12px 40px;
+  padding: 52px 8px 40px;
 }
 @media (min-width: 768px) {
   .swipe.swipe--tableau .liste-badges {
-    grid-template-columns: repeat(auto-fill, minmax(289px, 1fr));
-    gap: 40px;
-    padding: 56px 28px 40px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1750px;
+    margin-inline: auto;
+    gap: 16px;
+    padding: 56px 16px 40px;
   }
 }
 .swipe.swipe--tableau .liste-badges > .badge {
@@ -963,15 +964,40 @@ main {
   width: 340px;
   max-width: none;
   padding: 0;
-  zoom: 0.45;
+  zoom: 0.43;
   scale: none;
   filter: none;
   opacity: 1;
   cursor: pointer;
 }
+@media (min-width: 360px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.49;
+  }
+}
 @media (min-width: 768px) {
   .swipe.swipe--tableau .liste-badges > .badge {
-    zoom: 0.85;
+    zoom: 0.49;
+  }
+}
+@media (min-width: 1024px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.68;
+  }
+}
+@media (min-width: 1280px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.86;
+  }
+}
+@media (min-width: 1440px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.95;
+  }
+}
+@media (min-width: 1700px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 1.1;
   }
 }
 .swipe.swipe--tableau .badge-pendule,

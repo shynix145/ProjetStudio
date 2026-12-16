@@ -67,10 +67,9 @@
         box-shadow: 0 0 0 $bordure-verso var(--couleur), $sombre-lueur;
     }
 
-    // icônes : tuile blanche, sinon les pictogrammes foncés (GitHub, Front-end...) disparaissent sur la carte sombre
-    .badge-icone {
-        background: $sombre-texte;
-        overflow: hidden;
+    // icônes en couleur et sans fond ; seules les 2 lettres de secours passent en clair
+    .badge-icone-texte {
+        color: $sombre-texte;
     }
 
     // ----- Barre du bas (mobile) -----

@@ -231,17 +231,19 @@
 
     .liste-badges {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax($largeur-badge * $tableau-zoom, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr)); // téléphone : 2 par rangée
         justify-items: center;
         gap: $tableau-ecart;
         overflow: visible;
         scroll-snap-type: none;
-        padding: $vue-bouton-taille + $espace-m $espace-m $espace-xxxl;
+        padding: $vue-bouton-taille + $espace-m $tableau-ecart $espace-xxxl;
 
         @include pc {
-            grid-template-columns: repeat(auto-fill, minmax($largeur-badge * $tableau-zoom-pc, 1fr));
-            gap: $tableau-ecart-pc;
-            padding: $vue-bouton-taille + $espace-l $espace-xxl $espace-xxxl;
+            grid-template-columns: repeat(4, minmax(0, 1fr)); // ordi : 4 par rangée
+            max-width: $tableau-largeur-max;
+            margin-inline: auto;
+            gap: $espace-l;
+            padding: $vue-bouton-taille + $espace-l $espace-l $espace-xxxl;
         }
 
         > .badge {
@@ -249,13 +251,16 @@
             width: $largeur-badge;
             max-width: none;
             padding: 0;
-            zoom: $tableau-zoom;
+            zoom: $tableau-zoom-petit;
             scale: none;
             filter: none;
             opacity: 1;
             cursor: pointer;
 
-            @include pc { zoom: $tableau-zoom-pc; }
+            // du plus petit écran au plus grand : le dernier qui correspond gagne
+            @each $largeur, $zoom in $tableau-paliers {
+                @media (min-width: $largeur) { zoom: $zoom; }
+            }
         }
     }
 
