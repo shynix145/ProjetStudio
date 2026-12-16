@@ -5,6 +5,29 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : vue tableau plus grande sur téléphone (sur `main`)
+
+**Demande** : grossir les cartes de la vue tableau sur téléphone.
+
+1. **Cause** : entre 360 et 767px la carte gardait la même taille (167px), avec beaucoup de vide autour.
+2. **Correctif** (`_variables.scss`) : des paliers en plus dans `$tableau-paliers`, pour que la carte remplisse sa colonne. Toujours 2 par rangée.
+
+**Vérifié** de 320 à 767px : 2 cartes par rangée, sans chevauchement (ex. 258px à 570px de large, 177px à 390px).
+
+---
+
+## 16/12/2026 : cartes favoris plus grandes, 4 par rangée maximum (sur `main`)
+
+**Demande** : grossir les cartes de la page favoris comme en vue tableau, avec 4 par rangée au maximum.
+
+1. **Taille** (`_favoris.scss`) : `zoom` sur la carte entière (1.1, puis 1.25 dès 1700px), texte et icônes grossissent ensemble.
+2. **Grille** : 1 carte sur téléphone, 2 dès 768px, 3 dès 1100px, 4 dès 1440px et jamais plus. 2 par rangée sur téléphone rendrait le texte illisible.
+3. **Icônes sans fond** : les carrés noirs (clair) et blancs (sombre) derrière les logiciels sont retirés, comme sur les badges.
+
+**Vérifié** à 320, 375, 768, 1100, 1440 et 1920px.
+
+---
+
 ## 16/12/2026 : icônes en couleur et sans fond (branche `adem-card`)
 
 **Demande** : toutes les icônes des badges en couleur, sans fond derrière.

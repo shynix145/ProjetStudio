@@ -24,8 +24,7 @@
 
     // inversés : fond blanc, texte noir
     .swipe-message,
-    .favoris-message,
-    .favori-logiciel {
+    .favoris-message {
         background: $sombre-texte;
         color: $couleur-noir;
     }
@@ -41,6 +40,7 @@
     }
 
     // textes et icônes noirs qui passent en blanc
+    .favori-logiciel,
     .entete__logo,
     .entete__lien,
     .entete__compte,

@@ -41,8 +41,7 @@ body {
   box-shadow: 0 0 40px rgba(255, 255, 255, 0.16);
 }
 [data-theme=sombre] .swipe-message,
-[data-theme=sombre] .favoris-message,
-[data-theme=sombre] .favori-logiciel {
+[data-theme=sombre] .favoris-message {
   background: #fff;
   color: #000;
 }
@@ -54,6 +53,7 @@ body {
 [data-theme=sombre] .favori-tag {
   border-color: #fff;
 }
+[data-theme=sombre] .favori-logiciel,
 [data-theme=sombre] .entete__logo,
 [data-theme=sombre] .entete__lien,
 [data-theme=sombre] .entete__compte,
@@ -975,6 +975,36 @@ main {
     zoom: 0.49;
   }
 }
+@media (min-width: 375px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.5;
+  }
+}
+@media (min-width: 390px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.52;
+  }
+}
+@media (min-width: 420px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.56;
+  }
+}
+@media (min-width: 480px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.65;
+  }
+}
+@media (min-width: 560px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.76;
+  }
+}
+@media (min-width: 640px) {
+  .swipe.swipe--tableau .liste-badges > .badge {
+    zoom: 0.88;
+  }
+}
 @media (min-width: 768px) {
   .swipe.swipe--tableau .liste-badges > .badge {
     zoom: 0.49;
@@ -1466,7 +1496,7 @@ main {
 }
 
 .favoris {
-  max-width: 1100px;
+  max-width: 1750px;
   margin: 0 auto;
   padding: 16px 16px 40px;
 }
@@ -1502,15 +1532,40 @@ main {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  grid-template-columns: 1fr;
   justify-items: center;
-  gap: 28px;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .favoris-liste {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1100px) {
+  .favoris-liste {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (min-width: 1440px) {
+  .favoris-liste {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .favori {
   position: relative;
   width: 100%;
   max-width: 300px;
+}
+@media (min-width: 375px) {
+  .favori {
+    zoom: 1.1;
+  }
+}
+@media (min-width: 1700px) {
+  .favori {
+    zoom: 1.25;
+  }
 }
 
 .favori-supprimer {
@@ -1667,9 +1722,7 @@ main {
   height: 24px;
   display: grid;
   place-items: center;
-  border-radius: 4px;
-  background: #000;
-  color: #fff;
+  color: #111;
   font-size: 0.55rem;
   font-weight: 700;
 }
