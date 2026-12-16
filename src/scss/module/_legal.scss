@@ -1,0 +1,94 @@
+@use '../base' as *;
+
+// Page mentions légales et confidentialité : du texte long, donc une colonne étroite et lisible.
+.legal {
+    max-width: $legal-largeur;
+    margin: 0 auto;
+    padding: $espace-xxl $espace-l $espace-xxxl;
+    font-size: $taille-texte;
+    line-height: 1.6;
+
+    &__titre {
+        margin: 0 0 $espace-s;
+        font-size: $taille-titre-wizard;
+        font-weight: $poids-tres-gras;
+        line-height: $interligne-titre;
+        text-align: center;
+
+        @include pc {
+            font-size: $taille-titre-wizard-pc;
+        }
+    }
+
+    &__rose {
+        color: $couleur-rose;
+    }
+
+    &__maj {
+        margin: 0 0 $espace-xl;
+        font-size: $taille-petit;
+        text-align: center;
+    }
+
+    &__sommaire {
+        margin-bottom: $espace-xl;
+        padding: $espace-m $espace-l;
+        border: $bordure-fine solid $couleur-gris-bordure;
+        border-radius: $rayon-s;
+
+        ol {
+            margin: 0;
+            padding-left: $espace-xl;
+        }
+    }
+
+    // le sommaire renvoie aux ancres : on garde le titre sous le header fixe
+    &__partie {
+        scroll-margin-top: $espace-xxxl * 2;
+        margin-top: $espace-xxl;
+    }
+
+    &__sous-titre {
+        margin: 0 0 $espace-s;
+        font-size: $taille-bouton;
+        font-weight: $poids-tres-gras;
+    }
+
+    &__petit-titre {
+        margin: $espace-l 0 $espace-xs;
+        font-size: $taille-texte;
+        font-weight: $poids-tres-gras;
+    }
+
+    p,
+    ul {
+        margin: 0 0 $espace-s;
+    }
+
+    a {
+        color: inherit;
+    }
+
+    &__a-completer {
+        background: $legal-a-completer;
+        color: $couleur-texte;
+    }
+
+    // sur mobile, le tableau défile horizontalement au lieu de dépasser de l'écran
+    &__tableau {
+        overflow-x: auto;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: $espace-s;
+            border: $bordure-fine solid $couleur-gris-bordure;
+            text-align: left;
+            vertical-align: top;
+        }
+    }
+}

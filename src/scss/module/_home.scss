@@ -3,10 +3,22 @@
 // Page d'accueil (BEM) : .home > .home__ecran > titre, texte, boutons
 // Chaque écran a son propre dégradé rose -> bleu (comme dans la maquette)
 .home {
+    position: relative;
     color: $couleur-blanc;
     text-align: center;
     // même dégradé que les écrans : quand un écran s'efface en fondu, on voit le dégradé derrière et plus le blanc de la page
     background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
+
+    // lien posé en bas de l'écran visible : il n'agrandit pas la page (pas de défilement vers un autre écran)
+    &__legal {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: $espace-l;
+        z-index: 1;
+        color: inherit;
+        font-size: $taille-petit;
+    }
 
     &__ecran {
         background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);

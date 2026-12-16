@@ -54,6 +54,16 @@
         color: $couleur-bleu;
     }
 
+    &__mention {
+        margin: 0 0 $espace-l;
+        font-size: $taille-petit;
+        text-align: center;
+
+        a {
+            color: inherit;
+        }
+    }
+
     &__lien {
         margin: $espace-xl 0 0;
         font-size: $taille-texte;

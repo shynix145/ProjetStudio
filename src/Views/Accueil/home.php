@@ -18,4 +18,5 @@
             <a class="home__bouton" href="?url=wizard">Trouver mon étudiant parfait</a>
         </div>
     </div>
+    <a class="home__legal" href="?url=mentions-legales">Mentions légales et confidentialité</a>
 </section>

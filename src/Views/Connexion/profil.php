@@ -157,4 +157,5 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
     </form>
 
     <p class="connexion__lien"><a href="?url=deconnexion">Me déconnecter</a></p>
+    <p class="connexion__mention"><a href="?url=mentions-legales#droits">Supprimer mon compte, mes droits sur mes données</a></p>
 </section>

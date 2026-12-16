@@ -7,6 +7,7 @@ use App\Controllers\AdminControllers;
 use App\Controllers\ConnexionControllers;
 use App\Controllers\EtudiantControllers;
 use App\Controllers\FavorisControllers;
+use App\Controllers\LegalControllers;
 use App\Controllers\ThemeControllers;
 use App\Controllers\WizardControllers;
 
@@ -21,6 +22,7 @@ $FavorisController = new FavorisControllers;
 $ThemeController = new ThemeControllers;
 $ConnexionController = new ConnexionControllers;
 $AdminController = new AdminControllers;
+$LegalController = new LegalControllers;
 
 match ($url) {
     'accueil' => $AccueilController->index(),
@@ -39,5 +41,6 @@ match ($url) {
     'admin' => $AdminController->index(),
     'admin-valider' => $AdminController->valider(),
     'admin-masquer' => $AdminController->masquer(),
+    'mentions-legales' => $LegalController->index(),
     default => $EtudiantController->PageErreur()
 };

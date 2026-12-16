@@ -19,6 +19,10 @@
             <input class="formulaire__saisie" type="password" id="confirmation" name="confirmation" required minlength="8" autocomplete="new-password">
             <?php if (isset($erreurs['confirmation'])): ?><p class="formulaire__erreur" role="alert"><?= e($erreurs['confirmation']) ?></p><?php endif; ?>
         </div>
+        <p class="connexion__mention">
+            En créant un compte, tu acceptes que ton profil soit publié une fois validé.
+            <a href="?url=mentions-legales#donnees">Données personnelles et cookies</a>
+        </p>
         <button class="formulaire__bouton" type="submit">Créer mon compte</button>
     </form>
 
