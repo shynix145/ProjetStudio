@@ -152,13 +152,18 @@
         height: $swipe-fleche-taille;
         border: none;
         border-radius: 50%;
-        font-size: $taille-titre;
-        line-height: 1;
+        padding: 0;
         color: $couleur-blanc;
         background: $couleur-bleu;
         box-shadow: $ombre-carte;
         cursor: pointer;
         transform: translateY(-50%);
+
+        svg {
+            width: 45%;
+            height: 45%;
+            @include icone-trait(3);
+        }
 
         &:disabled {
             opacity: .3;

@@ -990,13 +990,21 @@ main {
     height: 48px;
     border: none;
     border-radius: 50%;
-    font-size: 2rem;
-    line-height: 1;
+    padding: 0;
     color: #fff;
     background: #1c4e6d;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     transform: translateY(-50%);
+  }
+  .swipe-fleche svg {
+    width: 45%;
+    height: 45%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .swipe-fleche:disabled {
     opacity: 0.3;

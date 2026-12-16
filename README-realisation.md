@@ -5,6 +5,17 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : flèches du carrousel bien centrées (branche `adem-footer`)
+
+**Problème** : les flèches étaient des caractères de texte (`‹` `›`). La police les place un peu bas ou de travers dans le rond.
+
+1. **Vue** (`liste.php`) : remplacées par un petit chevron dessiné en SVG.
+2. **CSS** (`_swipe.scss`) : `padding: 0` sur le bouton, et le SVG prend 45 % du rond avec le mixin `icone-trait`.
+
+**Vérifié** : écart de 0px avec le centre du rond pour les deux flèches, en clair et en sombre.
+
+---
+
 ## 16/12/2026 : ce que le badge affiche + compte admin
 
 **Affichage** (tri par ordre alphabétique) :
