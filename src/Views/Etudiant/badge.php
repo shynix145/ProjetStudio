@@ -138,10 +138,10 @@ $mesReseaux = $reseaux[$id] ?? [];
                         <h3 class="badge-bloc-titre">Contactez-moi !</h3>
                         <ul>
                             <?php if ($etudiant->getEmail() !== ''): ?>
-                                <li>email : <a href="mailto:<?= e($etudiant->getEmail()) ?>"><?= e($etudiant->getEmail()) ?></a></li>
+                                <li>Mail : <a href="mailto:<?= e($etudiant->getEmail()) ?>"><?= e($etudiant->getEmail()) ?></a></li>
                             <?php endif; ?>
                             <?php if ($etudiant->getTelephone() !== ''): ?>
-                                <li>numéro : <a href="tel:<?= e($etudiant->getTelephone()) ?>"><?= e($etudiant->getTelephone()) ?></a></li>
+                                <li>Téléphone : <a href="tel:<?= e($etudiant->getTelephone()) ?>"><?= e($etudiant->getTelephone()) ?></a></li>
                             <?php endif; ?>
                         </ul>
                     </div>

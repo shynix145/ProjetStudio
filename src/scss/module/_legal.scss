@@ -2,22 +2,13 @@
 
 // Page mentions légales et confidentialité : du texte long, donc une colonne étroite et lisible.
 .legal {
-    max-width: $legal-largeur;
-    margin: 0 auto;
-    padding: $espace-xxl $espace-l $espace-xxxl;
+    @include page($legal-largeur);
     font-size: $taille-texte;
     line-height: 1.6;
 
     &__titre {
-        margin: 0 0 $espace-s;
-        font-size: $taille-titre-wizard;
-        font-weight: $poids-tres-gras;
         line-height: $interligne-titre;
-        text-align: center;
-
-        @include pc {
-            font-size: $taille-titre-wizard-pc;
-        }
+        @include titre-page;
     }
 
     &__rose {

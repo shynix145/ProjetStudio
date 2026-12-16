@@ -7,7 +7,7 @@
     color: $couleur-blanc;
     text-align: center;
     // même dégradé que les écrans : quand un écran s'efface en fondu, on voit le dégradé derrière et plus le blanc de la page
-    background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
+    background: $degrade-accueil;
 
     // lien posé en bas de l'écran visible : il n'agrandit pas la page (pas de défilement vers un autre écran)
     &__legal {
@@ -21,11 +21,9 @@
     }
 
     &__ecran {
-        background: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);
+        background: $degrade-accueil;
         min-height: $hauteur-ecran;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        @include flex-column(center);
         justify-content: center;
         padding: $espace-xl;
 
@@ -98,9 +96,7 @@
     }
 
     &__boutons {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        @include flex-column(center);
         gap: $espace-xl;
     }
 

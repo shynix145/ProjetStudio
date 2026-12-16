@@ -2,9 +2,7 @@
 
 // Espace admin (Views/Admin/liste.php) : badges en attente en grille, puis la liste des profils visibles
 .admin {
-    max-width: $admin-largeur-max;
-    margin: 0 auto;
-    padding: $espace-xxl $espace-l $espace-xxxl;
+    @include page($admin-largeur-max);
 
     &__titre {
         margin: $espace-xxxl 0 $espace-l;
@@ -26,9 +24,7 @@
     &__profil {
         width: 100%;
         max-width: $largeur-badge;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        @include flex-column(center);
         gap: $espace-l;
 
         // pas de découpe ni de bout de lanière ici : ce n'est pas le swipe

@@ -7,7 +7,7 @@
 
     <form class="wizard__form wizard__form--<?= $sens ?>" method="get" action="">
         <ol class="wizard__etapes">
-            <?php foreach (['domaine', 'projet', 'contrat', 'niveau'] as $i => $nom): ?>
+            <?php foreach (['Domaine', 'Projet', 'Contrat', 'Niveau'] as $i => $nom): ?>
                 <?php
                 $classe = '';
                 if ($i + 1 < $etape) {
@@ -62,7 +62,7 @@
 
         <div class="wizard__actions">
             <a class="wizard__bouton wizard__bouton--retour" href="<?= e($retour) ?>">Retour</a>
-            <button class="wizard__bouton wizard__bouton--valider" type="submit">valider</button>
+            <button class="wizard__bouton wizard__bouton--valider" type="submit">Valider</button>
         </div>
     </form>
 </section>

@@ -14,6 +14,50 @@
     mask: url($fichier) center / contain no-repeat;
 }
 
+// Colonne flex (comme le mixin "flex-column" du cours) ; $align optionnel
+@mixin flex-column($align: false) {
+    display: flex;
+    flex-direction: column;
+
+    @if $align {
+        align-items: $align;
+    }
+}
+
+// Largeur et hauteur identiques (icônes, boutons ronds, photos carrées)
+@mixin taille($taille) {
+    width: $taille;
+    height: $taille;
+}
+
+// Page de texte centrée : connexion, mentions légales, admin
+@mixin page($largeur) {
+    max-width: $largeur;
+    margin: 0 auto;
+    padding: $espace-xxl $espace-l $espace-xxxl;
+}
+
+// Grand titre centré des pages de texte (connexion, mentions légales)
+@mixin titre-page {
+    margin: 0 0 $espace-s;
+    font-size: $taille-titre-wizard;
+    font-weight: $poids-tres-gras;
+    text-align: center;
+
+    @include pc {
+        font-size: $taille-titre-wizard-pc;
+    }
+}
+
+// L'élément monte un peu au survol (badges, bouton des formulaires)
+@mixin souleve {
+    transition: transform $duree-transition;
+
+    &:hover {
+        transform: translateY($decalage-survol);
+    }
+}
+
 // Contenu centré dans les deux sens (comme le mixin "center" du cours)
 @mixin centre {
     display: flex;

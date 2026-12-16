@@ -62,7 +62,7 @@ class WizardControllers
     ];
 
     // 'tous' = Sans importance : on ne filtre pas sur le niveau
-    private array $niveaux = ['B1' => 'B1', 'B2' => 'B2', 'B3' => 'B3', 'tous' => 'Sans importance'];
+    private array $niveaux = ['B1' => 'B1', 'B2' => 'B2', 'tous' => 'Sans importance'];
 
     // Lit une réponse dans l'URL ; si elle est absente ou invalide, on prend le 1er choix
     // (on n'accepte que les valeurs de la liste : l'URL peut être modifiée par n'importe qui)

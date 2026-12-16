@@ -79,8 +79,7 @@
         border-radius: $rayon-m;
         background: $couleur-blanc;
         box-shadow: $ombre-carte;
-        display: flex;
-        flex-direction: column;
+        @include flex-column;
         gap: $espace-xs;
     }
 
@@ -109,8 +108,7 @@
     &__compte {
         display: grid;
         place-items: center;
-        width: $bouton-entete;
-        height: $bouton-entete;
+        @include taille($bouton-entete);
         color: $couleur-noir;
 
         svg {
@@ -126,8 +124,7 @@
 
     // Bouton réglages : l'engrenage est coloré avec "color" (masque SVG)
     &__reglages {
-        width: $bouton-entete;
-        height: $bouton-entete;
+        @include taille($bouton-entete);
         padding: 0;
         border: none;
         color: $couleur-noir;

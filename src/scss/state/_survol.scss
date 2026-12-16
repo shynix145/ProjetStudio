@@ -1,11 +1,7 @@
 @use '../base' as *;
 
 .badge {
-    transition: transform $duree-transition;
-
-    &:hover {
-        transform: translateY($decalage-survol);
-    }
+    @include souleve;
 }
 
 .home__bouton {

@@ -267,6 +267,12 @@ $favori-supprimer-taille: 30px;
 // Connexion et formulaire de profil
 $couleur-erreur: #c62828;
 $couleur-succes: #2e7d32;
+// Messages des formulaires : nom de la classe => couleur (parcourue avec @each dans _connexion.scss)
+$messages-formulaire: (
+    alerte: $couleur-erreur,
+    succes: $couleur-succes,
+    attente: $couleur-bleu,
+);
 $formulaire-largeur: 420px;
 $formulaire-largeur-large: 640px;
 
@@ -285,3 +291,4 @@ $duree-fondu: 0.6s;
 $decalage-fondu: 12px;
 $delai-fondu: 120ms; // retard entre chaque élément (titre, texte, boutons)
 $duree-sortie: 0.3s;
+$degrade-accueil: linear-gradient(to bottom, $couleur-rose, $couleur-bleu);

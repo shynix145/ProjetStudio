@@ -12,8 +12,7 @@
 
     // l'en-tête est au-dessus, la barre du bas en dessous (mobile)
     min-height: calc(#{$hauteur-ecran} - #{$entete-hauteur} - #{$pied-hauteur});
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     background: $couleur-blanc;
     color: $couleur-noir;
 
@@ -61,8 +60,7 @@
     // ----- Formulaire : en colonne sur mobile, en grille sur PC -----
     &__form {
         flex: 1;
-        display: flex;
-        flex-direction: column;
+        @include flex-column;
 
         // PC (comme le Figma) : tout est centré, les uns sous les autres
         // étapes -> question -> choix sur 2 colonnes -> boutons
@@ -99,9 +97,7 @@
         // les ronds sont centrés, donc l'écart entre deux ronds est toujours
         // marge + trait + marge, et le trait ne touche jamais le rond suivant
         width: calc(var(--cercle) + var(--ligne) + 2 * var(--marge-etape));
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        @include flex-column(center);
         font-size: var(--nom-etape);
     }
 
@@ -212,10 +208,10 @@
             @include pc { gap: $gap-choix-pc-y $gap-choix-pc-x; }
         }
 
-        // niveaux : 3 petits carrés, sur mobile comme sur PC
+        // niveaux : 2 petits carrés (B1, B2), sur mobile comme sur PC
         // (écrit après la règle PC du dessus, donc il l'emporte)
         &--niveaux {
-            grid-template-columns: repeat(3, $choix-niveau-largeur);
+            grid-template-columns: repeat(2, $choix-niveau-largeur);
             justify-content: center;
             gap: $gap-niveaux;
         }
@@ -266,7 +262,7 @@
         font-weight: $poids-moyen;
     }
 
-    // "Sans importance" (dernier choix) : seul sur sa ligne, sous B1 B2 B3
+    // "Sans importance" (dernier choix) : seul sur sa ligne, sous B1 B2
     &__choix--niveaux &__item:last-child {
         grid-column: 1 / -1;
 
@@ -294,8 +290,7 @@
         position: absolute;
         top: 9px;
         right: 11px;
-        width: $coche-taille;
-        height: $coche-taille;
+        @include taille($coche-taille);
     }
 
     &__radio:checked + &__option &__coche {

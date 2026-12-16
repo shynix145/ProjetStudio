@@ -14,7 +14,7 @@
         <h2 class="home__titre">Que voulez-vous voir ?</h2>
         <p class="home__texte">Vous pourrez changer de mode à tout moment.</p>
         <div class="home__boutons">
-            <a class="home__bouton" href="?url=badges">Montrez moi tout</a>
+            <a class="home__bouton" href="?url=badges">Montrez-moi tout</a>
             <a class="home__bouton" href="?url=wizard">Trouver mon étudiant parfait</a>
         </div>
     </div>

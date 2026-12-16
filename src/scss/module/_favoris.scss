@@ -61,8 +61,7 @@
     position: absolute;
     right: $espace-l;
     bottom: $espace-m;
-    width: $favori-supprimer-taille;
-    height: $favori-supprimer-taille;
+    @include taille($favori-supprimer-taille);
     display: grid;
     place-items: center;
     padding: 0;
@@ -88,8 +87,7 @@
 }
 
 .favori-carte {
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     padding: $espace-m $espace-l $espace-l;
     background: $couleur-blanc;
     border-radius: $rayon-m;
@@ -131,8 +129,7 @@
 
 .favori-photo {
     aspect-ratio: 1 / 1.05;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     overflow: hidden;
     border: 4px solid var(--couleur);
     border-radius: $rayon-s;
@@ -155,9 +152,7 @@
 }
 
 .favori-infos {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    @include flex-column(flex-start);
     gap: $espace-xs;
     font-size: $taille-tag;
 }
@@ -233,9 +228,7 @@
     max-width: $favori-detail-largeur-pc;
     margin: 0 auto;
     padding: $espace-l $espace-l $espace-xxxl;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    @include flex-column(center);
     gap: $espace-l;
 
     // pas de bout coupé ni de pointillés ici

@@ -87,19 +87,8 @@ INSERT INTO specialite (nom, titre) VALUES
 ('Développement Web', 'DEVELOPER'),
 ('Création/Design', 'DESIGNER');
 
--- photo : chemin vu depuis public/ (fichier dans public/images/ -> 'images/lea.jpg')
-INSERT INTO etudiant (prenom, nom, age, contrat, niveau, description, portfolio_url, linkedin_url, photo, specialite_id) VALUES
-('Léa','Gallou',19,'stage et alternance', 'B2', 'En B2 Création, je cherche un stage et une alternance pour ma B3.',
-    'https://portfolio-lea-gallou.vercel.app/', 'https://www.linkedin.com/in/l%C3%A9a-gallou-9453623a6/', 'images/lea.jpg', 1),
-('Adem', 'Merhom',19, 'stage et alternance', 'B2', 'En B2 Développement, je cherche un stage et une alternance pour ma B3.',
-    'https.//portfolio-b2-seven.vercel.app', 'https://www.linkedin.com/in/adem-merhom-940012364/', 'images/adem.jpg', 2),
-('Léonin','Charron',20,'stage et alternance','B2', 'En B2 Développement, je cherche un stage et une alternance pour ma B3.',
-    'https://portefoliopoke.vercel.app/', 'https://www.linkedin.com/in/leonin-charron-308a873a5/', 'images/leonin.jpg', 2),
-('Rina', 'Andre',19, 'stage', 'B1', 'En B1, je cherche un stage.',
-    'https://exemple.fr/rina','https://exemple.fr/linkedin-rina', 'images/rina.jpg', 3);
-
--- les 4 profils de départ sont déjà validés (les nouveaux inscrits attendent un admin)
-UPDATE etudiant SET valide = 1;
+-- Aucun badge de départ : chaque élève crée le sien avec le formulaire du site
+-- (?url=inscription puis ?url=profil), puis un admin le valide (?url=admin).
 
 -- icone : chemin vu depuis public/ (images/icones/...). Carré noir du badge : icônes dessinées en blanc
 INSERT INTO competence (nom, type, icone) VALUES
@@ -122,26 +111,10 @@ INSERT INTO competence (nom, type, icone) VALUES
 ('Illustrator','logiciel', 'images/icones/illustrator.svg'),
 ('InDesign','logiciel', 'images/icones/indesign.svg');
 
--- l'id de l'étudiant lié a l'id de la compétence 
-INSERT INTO etudiant_competence (etudiant_id, competence_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 17), (1, 18), (1, 9), (1, 10), (1, 11),
-(2, 5), (2, 6), (2, 8), (2, 10), (2, 11), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16),
-(3, 5), (3, 6), (3, 8), (3, 10), (3, 11), (3, 12), (3, 13), (3, 14), (3, 15), (3, 16),
-(4, 1), (4, 2), (4, 3), (4, 17), (4, 18), (4, 5), (4, 11), (4, 12), (4, 14);
-
-
 -- choix proposés dans le formulaire de profil (specialite_id, competence_id)
 -- 1 = Création/Design/Marketing, 3 = Création/Design, 2 = Développement
 INSERT INTO specialite_competence (specialite_id, competence_id) VALUES
 (1, 1), (1, 2), (1, 3), (1, 4), (1, 17), (1, 18), (1, 9), (1, 10), (1, 11),
 (3, 1), (3, 2), (3, 3), (3, 4), (3, 17), (3, 18), (3, 11),
 (2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);
-
--- réseaux de chaque étudiant (etudiant_id = id de l'étudiant)
--- pour l'instant : les LinkedIn déjà connus, ajouter Instagram / TikTok / X sur le même modèle
-INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES
-('LinkedIn', 'Léa Gallou',      'https://www.linkedin.com/in/l%C3%A9a-gallou-9453623a6/', 1),
-('LinkedIn', 'Adem Merhom',     'https://www.linkedin.com/in/adem-merhom-940012364/',     2),
-('LinkedIn', 'Léonin Charron',  'https://www.linkedin.com/in/leonin-charron-308a873a5/',  3),
-('LinkedIn', 'Rina Andre',      'https://exemple.fr/linkedin-rina',                       4);
 

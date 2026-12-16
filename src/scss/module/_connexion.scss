@@ -3,23 +3,14 @@
 // Pages de connexion, d'inscription et formulaire de profil (élèves).
 // Mobile first : une colonne, puis deux colonnes pour les champs "ligne" sur PC.
 .connexion {
-    max-width: $formulaire-largeur;
-    margin: 0 auto;
-    padding: $espace-xxl $espace-l $espace-xxxl;
+    @include page($formulaire-largeur);
 
     &--large {
         max-width: $formulaire-largeur-large;
     }
 
     &__titre {
-        margin: 0 0 $espace-s;
-        font-size: $taille-titre-wizard;
-        font-weight: $poids-tres-gras;
-        text-align: center;
-
-        @include pc {
-            font-size: $taille-titre-wizard-pc;
-        }
+        @include titre-page;
     }
 
     &__rose {
@@ -42,16 +33,10 @@
         font-size: $taille-texte;
     }
 
-    &__alerte {
-        color: $couleur-erreur;
-    }
-
-    &__succes {
-        color: $couleur-succes;
-    }
-
-    &__attente {
-        color: $couleur-bleu;
+    @each $nom, $couleur in $messages-formulaire {
+        &__#{$nom} {
+            color: $couleur;
+        }
     }
 
     &__mention {
@@ -154,8 +139,7 @@
         cursor: pointer;
 
         input {
-            width: $case-taille;
-            height: $case-taille;
+            @include taille($case-taille);
             accent-color: $couleur-rose;
         }
     }
@@ -167,8 +151,7 @@
     }
 
     &__photo {
-        width: $photo-formulaire;
-        height: $photo-formulaire;
+        @include taille($photo-formulaire);
         object-fit: cover;
         border: $bordure-photo solid $couleur-rose;
         border-radius: $rayon-s;
@@ -186,10 +169,6 @@
         font-size: $taille-texte;
         font-weight: $poids-gras;
         cursor: pointer;
-        transition: transform $duree-transition;
-
-        &:hover {
-            transform: translateY($decalage-survol);
-        }
+        @include souleve;
     }
 }

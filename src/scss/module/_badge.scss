@@ -5,9 +5,7 @@
     --decoupe-haut: #{$decoupe-haut};
     width: 100%;
     max-width: $largeur-badge;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    @include flex-column(center);
 }
 
 // ============================================================
@@ -17,9 +15,7 @@
 // ============================================================
 .badge-pendule {
     width: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    @include flex-column(center);
     transform-origin: 50% 0;           // accroché en haut de la lanière
     rotate: var(--balancement, 0deg);
     will-change: rotate;
@@ -169,8 +165,7 @@
     text-shadow: 0 1px 3px $couleur-ombre;
 
     svg {
-        width: $icone-ville;
-        height: $icone-ville;
+        @include taille($icone-ville);
         fill: currentColor;
     }
 }
@@ -185,17 +180,14 @@
 }
 
 .badge-cote {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    @include flex-column(center);
     gap: $espace-xs;
 }
 
 // Niveau (B1 / B2) : même taille que les carrés noirs
 .badge-niveau {
     @include centre;
-    width: $cote-taille;
-    height: $cote-taille;
+    @include taille($cote-taille);
     font-size: $taille-petit;
     font-weight: $poids-gras;
     color: $couleur-blanc;
@@ -205,8 +197,7 @@
 // Carrés noirs : une icône par compétence / logiciel (3 au recto, tous au verso)
 .badge-icones {
     @include liste-vide;
-    display: flex;
-    flex-direction: column;
+    @include flex-column;
     gap: $espace-xs;
 
     // verso : tous les carrés sur une ligne
@@ -218,8 +209,7 @@
 
 .badge-icone {
     @include centre;
-    width: $cote-taille;
-    height: $cote-taille;
+    @include taille($cote-taille);
     border-radius: $rayon-s;
 
     img {

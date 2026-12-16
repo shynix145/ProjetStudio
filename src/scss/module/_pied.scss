@@ -27,8 +27,7 @@
         justify-self: center;
         display: grid;
         place-items: center;
-        width: $pied-hauteur;
-        height: $pied-hauteur;
+        @include taille($pied-hauteur);
         color: $couleur-texte;
         transition: color $duree-transition;
 
@@ -49,8 +48,7 @@
 
     // Une taille par icône (1er lien = wizard, 2e = swipe, 3e = favoris)
     &__lien:nth-child(1) svg {
-        width: $pied-icone-wizard;
-        height: $pied-icone-wizard;
+        @include taille($pied-icone-wizard);
     }
 
     // Icône swipe de la créa : dessin plein (fill) et non tracé (stroke)
@@ -62,8 +60,7 @@
     }
 
     &__lien:nth-child(3) svg {
-        width: $pied-icone-favoris;
-        height: $pied-icone-favoris;
+        @include taille($pied-icone-favoris);
     }
 }
 

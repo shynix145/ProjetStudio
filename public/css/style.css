@@ -1323,7 +1323,7 @@ main {
   }
 }
 .wizard__choix--niveaux {
-  grid-template-columns: repeat(3, 82px);
+  grid-template-columns: repeat(2, 82px);
   justify-content: center;
   gap: 14px;
 }
@@ -2062,10 +2062,10 @@ main {
   line-height: 1.6;
 }
 .legal__titre {
+  line-height: 1.1;
   margin: 0 0 8px;
   font-size: 1.5rem;
   font-weight: 800;
-  line-height: 1.1;
   text-align: center;
 }
 @media (min-width: 768px) {
