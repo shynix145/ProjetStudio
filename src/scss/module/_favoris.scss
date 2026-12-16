@@ -37,15 +37,22 @@
 .favoris-liste {
     @include liste-vide;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax($favori-largeur, 1fr));
+    grid-template-columns: 1fr; // téléphone : une carte par rangée
     justify-items: center;
-    gap: $espace-xxl;
+    gap: $favori-ecart;
+
+    @include pc { grid-template-columns: repeat(2, 1fr); }
+    @media (min-width: 1100px) { grid-template-columns: repeat(3, 1fr); }
+    @media (min-width: 1440px) { grid-template-columns: repeat(4, 1fr); }
 }
 
 .favori {
     position: relative;     // repère du bouton de suppression
     width: 100%;
     max-width: $favori-largeur;
+
+    @media (min-width: 375px) { zoom: $favori-zoom; }
+    @media (min-width: 1700px) { zoom: $favori-zoom-large; }
 }
 
 // en bas à droite : aligné sur le bord droit du contenu (B2, étiquettes)
@@ -204,9 +211,7 @@
     height: 24px;
     display: grid;
     place-items: center;
-    border-radius: 4px;
-    background: $couleur-noir;
-    color: $couleur-blanc;
+    color: $couleur-texte;
     font-size: .55rem;
     font-weight: $poids-gras;
 

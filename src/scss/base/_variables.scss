@@ -129,10 +129,28 @@ $duree-chute: 0.9s; // à garder égal à DUREE_CHUTE (js/decoupe.js)
 $duree-retour-badge: 0.5s;
 
 // Vue tableau : les badges sont réduits (zoom) et rangés en grille
-$tableau-zoom: 0.45; // mobile : 340px -> 153px (2 colonnes)
-$tableau-zoom-pc: 0.85; // PC : 340px -> 289px (4 colonnes sur 1440px)
-$tableau-ecart: 12px;
-$tableau-ecart-pc: $espace-xxxl;
+// 2 cartes par rangée sur téléphone, 4 sur PC : la carte (340px) grandit avec l'écran
+$tableau-zoom-petit: 0.43; // téléphone étroit (moins de 360px)
+$tableau-zoom: 0.49; // téléphone
+$tableau-zoom-pc: 0.49; // dès 768px
+$breakpoint-tableau-pc: 768px;
+$tableau-paliers: (
+    360px: $tableau-zoom,
+    // téléphone : la carte remplit sa colonne (toujours 2 par rangée)
+    375px: 0.5,
+    390px: 0.52,
+    420px: 0.56,
+    480px: 0.65,
+    560px: 0.76,
+    640px: 0.88,
+    $breakpoint-tableau-pc: $tableau-zoom-pc,
+    1024px: 0.68,
+    1280px: 0.86,
+    1440px: 0.95,
+    1700px: 1.1,
+);
+$tableau-largeur-max: 1750px;
+$tableau-ecart: 8px;
 $vue-bouton-taille: 40px;
 
 // Typographie du wizard (polices de la maquette, pas encore chargées)
@@ -236,7 +254,11 @@ $duree-slide: 0.4s; // défilement d'une étape du wizard
 $decalage-slide: 60px;
 
 // Page favoris
-$favoris-largeur-max: 1100px;
+$favoris-largeur-max: 1750px;
+// la carte entière grossit (zoom) ; 4 par rangée au maximum
+$favori-zoom: 1.1;
+$favori-zoom-large: 1.25; // grand écran
+$favori-ecart: 20px;
 $favori-largeur: 300px; // carte compacte (Figma : 295px)
 $favori-detail-largeur-pc: 460px; // fenêtre du badge complet sur PC
 $favori-supprimer-taille: 30px;

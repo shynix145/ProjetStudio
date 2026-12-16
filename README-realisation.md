@@ -5,6 +5,54 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : vue tableau plus grande sur téléphone (sur `main`)
+
+**Demande** : grossir les cartes de la vue tableau sur téléphone.
+
+1. **Cause** : entre 360 et 767px la carte gardait la même taille (167px), avec beaucoup de vide autour.
+2. **Correctif** (`_variables.scss`) : des paliers en plus dans `$tableau-paliers`, pour que la carte remplisse sa colonne. Toujours 2 par rangée.
+
+**Vérifié** de 320 à 767px : 2 cartes par rangée, sans chevauchement (ex. 258px à 570px de large, 177px à 390px).
+
+---
+
+## 16/12/2026 : cartes favoris plus grandes, 4 par rangée maximum (sur `main`)
+
+**Demande** : grossir les cartes de la page favoris comme en vue tableau, avec 4 par rangée au maximum.
+
+1. **Taille** (`_favoris.scss`) : `zoom` sur la carte entière (1.1, puis 1.25 dès 1700px), texte et icônes grossissent ensemble.
+2. **Grille** : 1 carte sur téléphone, 2 dès 768px, 3 dès 1100px, 4 dès 1440px et jamais plus. 2 par rangée sur téléphone rendrait le texte illisible.
+3. **Icônes sans fond** : les carrés noirs (clair) et blancs (sombre) derrière les logiciels sont retirés, comme sur les badges.
+
+**Vérifié** à 320, 375, 768, 1100, 1440 et 1920px.
+
+---
+
+## 16/12/2026 : icônes en couleur et sans fond (branche `adem-card`)
+
+**Demande** : toutes les icônes des badges en couleur, sans fond derrière.
+
+1. **Logos** (Photoshop, Illustrator, InDesign, Canva, Javascript) : on a retiré le carré ou le rond dans le SVG, mis les lettres à la couleur de la marque et recadré avec `viewBox`.
+2. **GitHub, Back-end, SQL** : couleur changée pour rester lisible sur carte claire et sombre.
+3. **Pictogrammes** (front-end, base de données, community, identité visuelle, maquettage, stratégie) : remplacés par **Fluent Emoji Flat** de Microsoft (licence MIT), récupérés via `api.iconify.design` et enregistrés dans le projet.
+4. **Mode sombre** (`_sombre.scss`) : la tuile blanche derrière les icônes est supprimée.
+
+Aucun nom de fichier changé : rien à modifier dans la base.
+
+---
+
+## 16/12/2026 : vue tableau en 4 / 2 et cartes plus grandes (branche `adem-card`)
+
+**Demande** : 4 cartes par rangée sur ordi, 2 sur téléphone, et des cartes plus grandes.
+
+1. **Grille** (`_swipe.scss`) : `repeat(2, ...)` sur mobile, `repeat(4, ...)` sur PC, centrée.
+2. **Taille** (`_variables.scss`) : une liste `$tableau-paliers` donne le `zoom` de la carte selon la largeur d'écran, parcourue avec `@each`. Sur un écran de 1920px la carte passe d'environ 289 à 374px.
+3. **Pourquoi des paliers** : 4 cartes doivent toujours tenir, donc elles grossissent seulement quand l'écran a la place.
+
+**Vérifié** à 320, 375, 768, 1024, 1280, 1440, 1700 et 1920px : bon nombre par rangée, pas de chevauchement.
+
+---
+
 ## 15/12/2026 — Plus de blanc pendant la transition de l'accueil mobile (branche adem-anim_fond)
 
 **Problème** : quand l'écran de bienvenue s'efface en fondu (`opacity` vers 0), on voyait le fond blanc de la page derrière, parce que chaque écran a son propre dégradé et que rien ne se trouve sous lui.
