@@ -50,8 +50,72 @@
         }
     }
 
+    // téléphone : formulaire du thème ; PC : menu de l'engrenage
     &__theme {
         display: flex;
+
+        @include pc {
+            display: none;
+        }
+    }
+
+    &__menu {
+        display: none;
+        position: relative;
+
+        @include pc {
+            display: block;
+        }
+
+        // pas de petit triangle devant le summary
+        summary {
+            display: block;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+        }
+
+        &[open] .entete__reglages {
+            rotate: 90deg;
+        }
+    }
+
+    &__menu-liste {
+        position: absolute;
+        top: calc(100% + #{$espace-s});
+        right: 0;
+        z-index: $z-pied;
+        width: $menu-reglages-largeur;
+        padding: $espace-s;
+        border-radius: $rayon-m;
+        background: $couleur-blanc;
+        box-shadow: $ombre-carte;
+        display: flex;
+        flex-direction: column;
+        gap: $espace-xs;
+    }
+
+    &__menu-option {
+        display: block;
+        width: 100%;
+        padding: $espace-m $espace-l;
+        border: none;
+        border-radius: $rayon-s;
+        background: none;
+        color: $couleur-noir;
+        font: inherit;
+        font-size: $taille-texte;
+        font-weight: $poids-gras;
+        text-align: left;
+        text-decoration: none;
+        cursor: pointer;
+
+        &:hover,
+        &:focus-visible {
+            background: $couleur-gris-clair;
+        }
     }
 
     // Bouton connexion : même taille que l'engrenage, trait fin comme les icônes du footer

@@ -11,6 +11,8 @@ $liens = [
 if (!empty($_SESSION['est_admin'])) {
     $liens['admin'] = 'ADMIN';
 }
+// page où revenir après un changement de thème
+$retour = '?' . ($_SERVER['QUERY_STRING'] ?: 'url=accueil');
 ?>
 <header class="entete">
     <a class="entete__logo" href="?url=accueil">UPLY</a>
@@ -34,11 +36,26 @@ if (!empty($_SESSION['est_admin'])) {
         </svg>
     </a>
 
+    <!-- Téléphone : l'engrenage change directement le thème -->
     <form class="entete__theme" method="post" action="?url=theme">
-        <input type="hidden" name="retour" value="?<?= e($_SERVER['QUERY_STRING'] ?: 'url=accueil') ?>">
+        <input type="hidden" name="retour" value="<?= e($retour) ?>">
         <button type="submit" class="entete__reglages"
                 aria-pressed="<?= themeSombre() ? 'true' : 'false' ?>"
                 aria-label="<?= themeSombre() ? 'Activer le mode clair' : 'Activer le mode sombre' ?>"></button>
     </form>
+
+    <!-- PC : l'engrenage ouvre un menu (details/summary : s'ouvre et se ferme sans JavaScript) -->
+    <details class="entete__menu">
+        <summary class="entete__reglages" aria-label="Réglages"></summary>
+        <div class="entete__menu-liste">
+            <form method="post" action="?url=theme">
+                <input type="hidden" name="retour" value="<?= e($retour) ?>">
+                <button type="submit" class="entete__menu-option">
+                    <?= themeSombre() ? 'Passer en mode jour' : 'Passer en mode nuit' ?>
+                </button>
+            </form>
+            <a class="entete__menu-option" href="?url=mentions-legales">Mentions légales</a>
+        </div>
+    </details>
     </div>
 </header>

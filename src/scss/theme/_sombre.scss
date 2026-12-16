@@ -57,6 +57,20 @@
         background: $sombre-fond;
     }
 
+    .entete__menu-liste {
+        background: $sombre-carte;
+        box-shadow: $sombre-lueur;
+    }
+
+    .entete__menu-option {
+        color: $sombre-texte;
+
+        &:hover,
+        &:focus-visible {
+            background: $sombre-bordure;
+        }
+    }
+
     // ----- Badges -----
     // Développement : bleu éclairci pour la lanière, le titre, le cadre photo...
     .badge-2 {

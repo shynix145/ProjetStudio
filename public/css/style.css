@@ -67,6 +67,16 @@ body {
 [data-theme=sombre] .entete {
   background: #121212;
 }
+[data-theme=sombre] .entete__menu-liste {
+  background: #1c1c1c;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.16);
+}
+[data-theme=sombre] .entete__menu-option {
+  color: #fff;
+}
+[data-theme=sombre] .entete__menu-option:hover, [data-theme=sombre] .entete__menu-option:focus-visible {
+  background: #3d3d3d;
+}
 [data-theme=sombre] .badge-2 {
   --couleur: #4a8fc0;
   --teinte: rgba(74, 143, 192, 0.25);
@@ -189,6 +199,62 @@ main {
 }
 .entete__theme {
   display: flex;
+}
+@media (min-width: 768px) {
+  .entete__theme {
+    display: none;
+  }
+}
+.entete__menu {
+  display: none;
+  position: relative;
+}
+@media (min-width: 768px) {
+  .entete__menu {
+    display: block;
+  }
+}
+.entete__menu summary {
+  display: block;
+  list-style: none;
+}
+.entete__menu summary::-webkit-details-marker {
+  display: none;
+}
+.entete__menu[open] .entete__reglages {
+  rotate: 90deg;
+}
+.entete__menu-liste {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 20;
+  width: 220px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.entete__menu-option {
+  display: block;
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: #000;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.entete__menu-option:hover, .entete__menu-option:focus-visible {
+  background: #d7d7d7;
 }
 .entete__compte {
   display: grid;

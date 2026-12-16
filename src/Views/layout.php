@@ -23,5 +23,6 @@
     <script src="js/profil.js?v=<?= filemtime(__DIR__ . '/../../public/js/profil.js') ?>" defer></script>
     <script src="js/accueil.js?v=<?= filemtime(__DIR__ . '/../../public/js/accueil.js') ?>" defer></script>
     <script src="js/decoupe.js?v=<?= filemtime(__DIR__ . '/../../public/js/decoupe.js') ?>" defer></script>
+    <script src="js/menu.js?v=<?= filemtime(__DIR__ . '/../../public/js/menu.js') ?>" defer></script>
 </body>
 </html>
