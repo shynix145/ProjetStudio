@@ -5,6 +5,124 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 16/12/2026 : étoile et cœur sur les cartes
+
+**Demande** : la forme du Figma selon la spécialité (cœur = développement, étoile = créa).
+
+1. **Fichiers** : `public/images/forme-etoile.svg` et `forme-coeur.svg`, exportés du Figma.
+2. **Vues** (`badge.php`, `Favoris/liste.php`) : un `<span class="badge-forme">`, avec `--coeur` si le titre est `DEVELOPER`.
+3. **CSS** (`_badge.scss`) : le SVG sert de masque, donc la forme prend la couleur de la carte. Position et taille en %, inclinaison avec `rotate`.
+
+**Vérifié** sur le swipe, le tableau et les favoris.
+
+---
+
+## 16/12/2026 : logo blanc sur l'accueil, « talent » sur le bouton
+
+1. **Vue** (`home.php`) : le texte « UPLY » est remplacé par `logo-blanc.svg` (le fond est coloré, donc toujours blanc).
+2. **CSS** (`_home.scss`) : l'image a la hauteur `$taille-logo`, le trait sous le logo reste.
+3. **Texte** : « Trouver mon étudiant parfait » devient « Trouver mon talent parfait ».
+
+---
+
+## 16/12/2026 : logo de la créa dans le header et le footer
+
+**Demande** : remplacer le texte « UPLY » par les logos SVG de Léa (un par thème).
+
+1. **Fichiers** : `public/images/logo-noir.svg` (mode clair) et `logo-blanc.svg` (mode sombre).
+2. **PHP** (`function.php`) : `logoUply()` choisit le fichier avec `themeSombre()`. Utilisée dans `header.php` et `footer.php`.
+3. **CSS** : on règle seulement la hauteur (`$logo-entete-hauteur`, `$logo-pied-hauteur`), la largeur suit.
+
+**Vérifié** en clair et en sombre, sur ordinateur et en 375px.
+
+---
+
+## 16/12/2026 : flèches du carrousel bien centrées (branche `adem-footer`)
+
+**Problème** : les flèches étaient des caractères de texte (`‹` `›`). La police les place un peu bas ou de travers dans le rond.
+
+1. **Vue** (`liste.php`) : remplacées par un petit chevron dessiné en SVG.
+2. **CSS** (`_swipe.scss`) : `padding: 0` sur le bouton, et le SVG prend 45 % du rond avec le mixin `icone-trait`.
+
+**Vérifié** : écart de 0px avec le centre du rond pour les deux flèches, en clair et en sombre.
+
+---
+
+## 16/12/2026 : ce que le badge affiche + compte admin
+
+**Affichage** (tri par ordre alphabétique) :
+
+1. **Icônes au recto** : 3 au maximum, les logiciels d'abord, puis les compétences. Au verso (« Mes outils ») : tout.
+2. **Bulles au recto** : les 3 premières compétences pour un designer, seulement Back-end et Front-end pour un développeur (`repartirCompetences`). Les autres vont au verso.
+
+**Admin** : se donne à la main en base (`UPDATE compte SET est_admin = 1 WHERE email = ...`), puis se reconnecter pour voir le lien ADMIN.
+
+---
+
+## 16/12/2026 : halo du fil LED moins fort (branche `adem-footer`)
+
+**Demande** : un peu moins de brillance. Dans `_sombre.scss`, les trois `drop-shadow` sont plus petits (2, 6 et 12px au lieu de 3, 9 et 20px) et plus transparents. Puis, pour un effet léger, il n'en reste que deux (2 et 6px).
+
+---
+
+## 16/12/2026 : bulles de compétences plus aérées (branche `adem-footer`)
+
+**Demande** : le texte était serré dans les bulles.
+
+1. **Badges** (`_badge.scss`) : padding haut/bas de `2px` à `4px`.
+2. **Cartes favoris** (`_favoris.scss`) : de `1px` à `3px`.
+3. **Verso des badges** : `6px` (`.badge-verso .badge-competences li`), car les 4px ne se voyaient pas assez.
+
+---
+
+## 16/12/2026 : footer visible seulement en descendant (branche `adem-footer`)
+
+**Demande** : ne plus voir le logo UPLY deux fois au chargement.
+
+1. **CSS** (`_bas-de-page.scss`) : `min-height: 100vh` sur `main` (sur PC). La page fait au moins la hauteur de l'écran, donc le footer commence juste en dessous.
+2. Cela remplace le montage `flex` de la première version : moins de code.
+
+**Vérifié** à 1900×950 sur swipe, favoris, wizard et mentions légales.
+
+---
+
+## 16/12/2026 : footer complété (branche `adem-footer`)
+
+**Demande** : un footer un peu plus riche, sans alourdir la page.
+
+1. **3 colonnes** (`display: grid` avec `1fr auto 1fr`) : logo + phrase de présentation, liens, copyright.
+2. **Liens** : Mentions légales, Données personnelles et Cookies, qui visent les ancres `#donnees` et `#cookies` de la page existante.
+3. **Année** : `date('Y')`, pas besoin de la changer à la main.
+
+**Vérifié** à 768 et 1440px, en clair et en sombre.
+
+---
+
+## 16/12/2026 : fil noir en mode clair, fil LED en mode sombre (branche `adem-footer`)
+
+**Demande** : le fil qui tient les badges en noir en clair, et blanc lumineux comme une guirlande LED en sombre.
+
+1. **Clair** (`_swipe.scss`) : `stroke: $couleur-noir` sur `.swipe-fil-trait`.
+2. **Sombre** (`_sombre.scss`) : trait blanc avec trois `drop-shadow` blancs superposés, du plus serré au plus large, ce qui fait le halo. Pas d'image ni de JavaScript.
+3. Le fil n'existe que sur ordinateur.
+
+**Vérifié** à 1440px dans les deux modes.
+
+---
+
+## 16/12/2026 : footer sur ordinateur (branche `adem-footer`)
+
+**Demande** : un footer sur la version PC avec un lien vers les mentions légales, sans passer par l'engrenage.
+
+1. **HTML** (`footer.php`) : une balise `<footer>` avec le logo et le lien `?url=mentions-legales`. La route existait déjà.
+2. **CSS** (`_bas-de-page.scss`) : caché sur téléphone, affiché dès 768px. `min-height: 100vh` + `flex: 1` sur `main` le gardent en bas même sur une page courte.
+3. **Engrenage** : sur PC le lien « Mentions légales » est retiré du menu ; sur téléphone il reste, faute de footer.
+4. Couleur du texte héritée : le footer suit le mode clair et sombre.
+
+**Vérifié** à 1440px (swipe, favoris, clic vers les mentions) et à 375px (pas de footer).
+
+---
+
 ## 16/12/2026 : vue tableau plus grande sur téléphone (sur `main`)
 
 **Demande** : grossir les cartes de la vue tableau sur téléphone.

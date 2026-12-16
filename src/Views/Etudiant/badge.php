@@ -37,6 +37,9 @@ $mesReseaux = $reseaux[$id] ?? [];
 
             <!-- ===== RECTO ===== -->
             <div class="badge-face badge-recto">
+                <!-- forme de la spécialité (Figma) : cœur = dev, étoile = créa -->
+                <span class="badge-forme <?= $specialite?->getTitre() === 'DEVELOPER' ? 'badge-forme--coeur' : '' ?>" aria-hidden="true"></span>
+
                 <div class="badge-entete">
                     <span class="badge-nom"><?= e($etudiant->getPrenom()) ?> <?= e($etudiant->getNom()) ?></span>
                     <span class="badge-age"><?= e($etudiant->getAge()) ?></span>

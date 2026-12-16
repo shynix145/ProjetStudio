@@ -103,3 +103,9 @@ function image(string $chemin): string
     $version = is_file($fichier) ? '?v=' . filemtime($fichier) : '';
     return e($chemin . $version);
 }
+
+// Logo de la créa : lettres noires en mode clair, blanches en mode sombre.
+function logoUply(): string
+{
+    return 'images/logo-' . (themeSombre() ? 'blanc' : 'noir') . '.svg';
+}

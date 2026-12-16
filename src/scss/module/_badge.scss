@@ -80,6 +80,41 @@
     transition: transform $duree-retournement;
 }
 
+// ============================================================
+// Forme de la spécialité, à cheval sur le coin haut droit (Figma)
+// Masque SVG : elle prend la couleur de la carte (--couleur)
+// ============================================================
+.badge-face.badge-recto {
+    position: relative;
+}
+
+.badge-forme {
+    position: absolute;
+    top: 0;
+    right: 12%;
+    width: 22%;                 // en % : suit la taille de la carte
+    aspect-ratio: 64 / 56.5;
+    color: var(--couleur);
+    translate: 50% -50%;        // centre de la forme sur le bord de la carte
+    rotate: 28.5deg;
+    pointer-events: none;
+    @include icone-masque('../images/forme-etoile.svg');
+
+    &--coeur {
+        width: 20%;
+        aspect-ratio: 57.3 / 45.5;
+        rotate: 204deg;         // le dessin de Figma a la pointe en haut
+        -webkit-mask-image: url('../images/forme-coeur.svg');
+        mask-image: url('../images/forme-coeur.svg');
+    }
+}
+
+// tableau et favoris : cartes plus petites, on remonte la forme pour ne pas cacher l'âge
+.swipe--tableau .badge-forme,
+.favori-carte .badge-forme {
+    translate: 50% -75%;
+}
+
 .badge-verso {
     transform: rotateY(180deg);
     border: $bordure-verso solid var(--couleur);
@@ -235,7 +270,7 @@
     gap: $espace-xs;
 
     li {
-        padding: 2px $espace-s;
+        padding: 4px $espace-s;
         border: $bordure-fine solid $couleur-texte;
         border-radius: $rayon-pilule;
         font-size: $taille-tag;
@@ -267,6 +302,11 @@
         color: inherit;
         overflow-wrap: anywhere;
     }
+}
+
+// verso : il y a de la place, les bulles sont un peu plus hautes qu'au recto
+.badge-verso .badge-competences li {
+    padding-block: 6px;
 }
 
 .badge-bloc-titre {

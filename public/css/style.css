@@ -99,7 +99,8 @@ body {
   fill: #121212;
 }
 [data-theme=sombre] .swipe-fil-trait {
-  stroke: #4a8fc0;
+  stroke: #fff;
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.6)) drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
 }
 [data-theme=sombre] .swipe-fleche {
   background: #4a8fc0;
@@ -166,7 +167,14 @@ main {
     grid-template-columns: 1fr auto 1fr;
   }
 }
-.entete__logo, .entete__lien {
+.entete__logo {
+  justify-self: start;
+}
+.entete__logo img {
+  display: block;
+  height: 2.25rem;
+}
+.entete__lien {
   font-family: "Agenda", "Manrope", sans-serif;
   font-size: 2rem;
   font-style: italic;
@@ -341,6 +349,52 @@ main {
   }
 }
 
+.bas-de-page {
+  display: none;
+}
+@media (min-width: 768px) {
+  .bas-de-page {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 20px;
+    align-items: center;
+    padding: 16px 28px;
+    border-top: 2px solid #1c4e6d;
+    font-size: 0.8rem;
+  }
+}
+.bas-de-page p {
+  margin: 0;
+}
+.bas-de-page__liens {
+  display: flex;
+  gap: 20px;
+}
+.bas-de-page__droits {
+  justify-self: end;
+}
+.bas-de-page__lien {
+  color: inherit;
+  text-decoration: none;
+}
+.bas-de-page__logo img {
+  display: block;
+  height: 2.75rem;
+  margin-bottom: 8px;
+}
+.bas-de-page__lien:hover, .bas-de-page__lien[aria-current=page] {
+  color: #e02a88;
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .avec-pied main {
+    min-height: 100vh;
+  }
+  .entete__menu-option--legal {
+    display: none;
+  }
+}
 .badge {
   position: relative;
   --decoupe-haut: 45px;
@@ -410,6 +464,37 @@ main {
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   transition: transform 0.7s;
+}
+
+.badge-face.badge-recto {
+  position: relative;
+}
+
+.badge-forme {
+  position: absolute;
+  top: 0;
+  right: 12%;
+  width: 22%;
+  aspect-ratio: 64/56.5;
+  color: var(--couleur);
+  translate: 50% -50%;
+  rotate: 28.5deg;
+  pointer-events: none;
+  background: currentColor;
+  -webkit-mask: url("../images/forme-etoile.svg") center/contain no-repeat;
+  mask: url("../images/forme-etoile.svg") center/contain no-repeat;
+}
+.badge-forme--coeur {
+  width: 20%;
+  aspect-ratio: 57.3/45.5;
+  rotate: 204deg;
+  -webkit-mask-image: url("../images/forme-coeur.svg");
+  mask-image: url("../images/forme-coeur.svg");
+}
+
+.swipe--tableau .badge-forme,
+.favori-carte .badge-forme {
+  translate: 50% -75%;
 }
 
 .badge-verso {
@@ -572,7 +657,7 @@ main {
   gap: 6px;
 }
 .badge-competences li {
-  padding: 2px 8px;
+  padding: 4px 8px;
   border: 1px solid #111;
   border-radius: 999px;
   font-size: 0.7rem;
@@ -600,6 +685,10 @@ main {
 .badge-bloc a {
   color: inherit;
   overflow-wrap: anywhere;
+}
+
+.badge-verso .badge-competences li {
+  padding-block: 6px;
 }
 
 .badge-bloc-titre {
@@ -741,12 +830,12 @@ main {
 .home__logo {
   display: none;
   margin: 0 0 8px;
-  padding: 0 0 6px 0.2em;
+  padding: 0 16px 12px;
   border-bottom: 1px solid #fff;
-  font-size: 6rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1.1;
+}
+.home__logo img {
+  display: block;
+  height: 6rem;
 }
 @media (min-width: 768px) {
   .home__logo {
@@ -893,7 +982,7 @@ main {
   }
   .swipe-fil-trait {
     fill: none;
-    stroke: #1c4e6d;
+    stroke: #000;
     stroke-width: 8px;
     stroke-linecap: round;
     vector-effect: non-scaling-stroke;
@@ -938,13 +1027,21 @@ main {
     height: 48px;
     border: none;
     border-radius: 50%;
-    font-size: 2rem;
-    line-height: 1;
+    padding: 0;
     color: #fff;
     background: #1c4e6d;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     cursor: pointer;
     transform: translateY(-50%);
+  }
+  .swipe-fleche svg {
+    width: 45%;
+    height: 45%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .swipe-fleche:disabled {
     opacity: 0.3;
@@ -1659,6 +1756,7 @@ main {
 }
 
 .favori-carte {
+  position: relative;
   display: flex;
   flex-direction: column;
   padding: 12px 16px 16px;
@@ -1764,7 +1862,7 @@ main {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  padding: 1px 8px;
+  padding: 3px 8px;
   border: 1px solid #111;
   border-radius: 999px;
 }

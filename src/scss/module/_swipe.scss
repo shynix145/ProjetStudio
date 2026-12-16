@@ -96,7 +96,7 @@
 
     .swipe-fil-trait {
         fill: none;
-        stroke: $couleur-bleu;
+        stroke: $couleur-noir; // mode sombre : voir theme/_sombre.scss
         stroke-width: $fil-epaisseur;
         stroke-linecap: round;
         vector-effect: non-scaling-stroke; // épaisseur constante même si le dessin est étiré
@@ -151,13 +151,18 @@
         @include taille($swipe-fleche-taille);
         border: none;
         border-radius: 50%;
-        font-size: $taille-titre;
-        line-height: 1;
+        padding: 0;
         color: $couleur-blanc;
         background: $couleur-bleu;
         box-shadow: $ombre-carte;
         cursor: pointer;
         transform: translateY(-50%);
+
+        svg {
+            width: 45%;
+            height: 45%;
+            @include icone-trait(3);
+        }
 
         &:disabled {
             opacity: .3;

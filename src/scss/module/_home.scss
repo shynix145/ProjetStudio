@@ -57,12 +57,13 @@
     &__logo {
         display: none;
         margin: 0 0 $espace-s;
-        padding: 0 0 $espace-xs $interlettrage-logo; // équilibre l'espace de fin de lettre
+        padding: 0 $espace-l $espace-m;
         border-bottom: $bordure-fine solid $couleur-blanc;
-        font-size: $taille-logo;
-        font-weight: $poids-gras;
-        letter-spacing: $interlettrage-logo;
-        line-height: $interligne-titre;
+
+        img {
+            display: block;
+            height: $taille-logo;
+        }
 
         @include pc {
             display: inline-block;
