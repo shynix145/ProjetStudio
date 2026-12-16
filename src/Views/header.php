@@ -46,7 +46,7 @@ $retour = '?' . ($_SERVER['QUERY_STRING'] ?: 'url=accueil');
                     <?= themeSombre() ? 'Passer en mode jour' : 'Passer en mode nuit' ?>
                 </button>
             </form>
-            <a class="entete__menu-option" href="?url=mentions-legales">Mentions légales</a>
+            <a class="entete__menu-option entete__menu-option--legal" href="?url=mentions-legales">Mentions légales</a>
         </div>
     </details>
     </div>
