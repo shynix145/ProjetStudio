@@ -2,7 +2,8 @@
 <html lang="fr"<?= themeSombre() ? ' data-theme="sombre"' : '' ?>>
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- initial-scale 0.85 : sur téléphone tout le site est affiché 15 % plus petit (les ordinateurs ignorent cette balise) -->
+    <meta name="viewport" content="width=device-width, initial-scale=0.85">
     <?php if (!empty($sansEntete)): ?>
         <!-- accueil : la barre de Safari iPhone prend la couleur du haut du dégradé -->
         <meta name="theme-color" content="#e02a88">
