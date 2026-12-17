@@ -2,6 +2,10 @@
     <h1 class="connexion__titre">Connexion <strong class="connexion__rose">élèves</strong></h1>
     <p class="connexion__intro">Connecte-toi avec ton mail scolaire (<?= e($domaine) ?>) pour présenter ton profil.</p>
 
+    <?php if ($message !== ''): ?>
+        <p class="connexion__succes" role="status"><?= e($message) ?></p>
+    <?php endif; ?>
+
     <?php if ($erreur !== ''): ?>
         <p class="connexion__alerte" role="alert"><?= e($erreur) ?></p>
     <?php endif; ?>

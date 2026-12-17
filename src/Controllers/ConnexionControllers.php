@@ -22,6 +22,7 @@ class ConnexionControllers
     private const NIVEAUX = ['B1', 'B2'];
     private const DESCRIPTION_MIN = 30;
     private const DESCRIPTION_MAX = 150; // = VARCHAR(150) de etudiant.description
+    private const FACULTATIFS = ['portfolio_url', 'linkedin_url']; // champs qu'on peut laisser vides
 
     public function connexion(): void
     {
@@ -42,8 +43,13 @@ class ConnexionControllers
             }
         }
 
+        // message posé par supprimer() (affiché une seule fois)
+        $message = $_SESSION['message_connexion'] ?? '';
+        unset($_SESSION['message_connexion']);
+
         render('Connexion/connexion', [
             'erreur' => $erreur,
+            'message' => $message,
             'email' => $email,
             'domaine' => self::DOMAINE_ECOLE,
             'titre' => 'Connexion'
@@ -97,7 +103,35 @@ class ConnexionControllers
         $this->rediriger('connexion');
     }
 
-    // Formulaire du profil : tous les champs sont obligatoires
+    // POST ?url=compte-supprimer : l'élève supprime son compte, son badge et sa photo.
+    // Le bouton est dans un formulaire POST avec le jeton : un simple lien ne peut pas supprimer un compte.
+    public function supprimer(): void
+    {
+        $comptes = new CompteRepository();
+        $compte = $comptes->findById((int) ($_SESSION['compte_id'] ?? 0));
+        if ($compte === null) {
+            $this->rediriger('connexion'); // pas connecté
+        }
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !jetonValide()) {
+            $this->rediriger('profil');
+        }
+
+        $etudiants = new EtudiantRepository();
+        $etudiant = $compte->getEtudiantId() === null ? null : $etudiants->findById($compte->getEtudiantId());
+        if ($etudiant !== null) {
+            supprimerPhoto($etudiant->getPhoto());
+            $etudiants->supprimer($etudiant->getId());
+        }
+        $comptes->supprimer($compte->getId());
+
+        // déconnexion, puis message sur la page de connexion
+        unset($_SESSION['compte_id'], $_SESSION['est_admin']);
+        session_regenerate_id(true);
+        $_SESSION['message_connexion'] = 'Ton compte a bien été supprimé, ainsi que ton badge et ta photo.';
+        $this->rediriger('connexion');
+    }
+
+    // Formulaire du profil : tous les champs sont obligatoires, sauf le portfolio et le LinkedIn
     public function profil(): void
     {
         $comptes = new CompteRepository();
@@ -175,6 +209,7 @@ class ConnexionControllers
         }
 
         render('Connexion/profil', [
+            'jeton' => jetonCsrf(),
             'valeurs' => $valeurs,
             'erreurs' => $erreurs,
             'enregistre' => $enregistre,
@@ -255,9 +290,9 @@ class ConnexionControllers
     {
         $erreurs = [];
 
-        // 1. tous les champs doivent être remplis
+        // 1. tous les champs doivent être remplis (sauf les facultatifs)
         foreach ($v as $nom => $valeur) {
-            if ($valeur === '') {
+            if ($valeur === '' && !in_array($nom, self::FACULTATIFS, true)) {
                 $erreurs[$nom] = 'Ce champ est obligatoire.';
             }
         }
@@ -269,8 +304,8 @@ class ConnexionControllers
             'niveau' => [!isset($erreurs['niveau']) && !in_array($v['niveau'], self::NIVEAUX, true), 'Choisis B1 ou B2.'],
             'description' => [!isset($erreurs['description']) && mb_strlen($v['description']) < self::DESCRIPTION_MIN,
                 'La description doit faire ' . self::DESCRIPTION_MIN . ' caractères minimum.'],
-            'portfolio_url' => [!isset($erreurs['portfolio_url']) && filter_var($v['portfolio_url'], FILTER_VALIDATE_URL) === false, 'Lien invalide (https://...).'],
-            'linkedin_url' => [!isset($erreurs['linkedin_url']) && filter_var($v['linkedin_url'], FILTER_VALIDATE_URL) === false, 'Lien invalide (https://...).'],
+            'portfolio_url' => [$v['portfolio_url'] !== '' && filter_var($v['portfolio_url'], FILTER_VALIDATE_URL) === false, 'Lien invalide (https://...).'],
+            'linkedin_url' => [$v['linkedin_url'] !== '' && filter_var($v['linkedin_url'], FILTER_VALIDATE_URL) === false, 'Lien invalide (https://...).'],
             'email' => [!isset($erreurs['email']) && filter_var($v['email'], FILTER_VALIDATE_EMAIL) === false, 'Mail invalide.'],
             'telephone' => [!isset($erreurs['telephone']) && !preg_match('/^[0-9 .+-]{10,20}$/', $v['telephone']), 'Téléphone invalide (10 à 20 chiffres).'],
             'date_disponibilite' => [!isset($erreurs['date_disponibilite']) && !$this->dateValide($v['date_disponibilite']), 'Date invalide.'],

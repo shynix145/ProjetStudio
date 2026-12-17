@@ -37,10 +37,12 @@ match ($url) {
     'inscription' => $ConnexionController->inscription(),
     'deconnexion' => $ConnexionController->deconnexion(),
     'profil' => $ConnexionController->profil(),
+    'compte-supprimer' => $ConnexionController->supprimer(),
     'theme' => $ThemeController->basculer(),
     'admin' => $AdminController->index(),
     'admin-valider' => $AdminController->valider(),
     'admin-masquer' => $AdminController->masquer(),
+    'admin-supprimer' => $AdminController->supprimer(),
     'mentions-legales' => $LegalController->index(),
     default => $EtudiantController->PageErreur()
 };

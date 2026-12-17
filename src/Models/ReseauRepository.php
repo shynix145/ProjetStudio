@@ -55,6 +55,11 @@ class ReseauRepository
         $query->bindValue(':etudiant_id', $etudiantId, PDO::PARAM_INT);
         $query->execute();
 
+        // LinkedIn laissé vide (facultatif) : on s'arrête là, il n'apparaît plus dans "Mes réseaux"
+        if ($url === '') {
+            return;
+        }
+
         $sql = "INSERT INTO reseau (nom, pseudo, url, etudiant_id) VALUES ('LinkedIn', :pseudo, :url, :etudiant_id)";
         $query = $this->pdo->prepare($sql);
         $query->bindValue(':pseudo', $pseudo);

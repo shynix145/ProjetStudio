@@ -25,7 +25,6 @@
                 <a class="favori-carte" href="?url=favori&amp;id=<?= e($id) ?>"
                    aria-label="Voir le badge de <?= e($etudiant->getPrenom()) ?>">
                     <span class="favori-fente"></span>
-                    <span class="badge-forme <?= ($specialites[$etudiant->getSpecialiteId()] ?? null)?->getTitre() === 'DEVELOPER' ? 'badge-forme--coeur' : '' ?>" aria-hidden="true"></span>
 
                     <span class="favori-entete">
                         <span class="favori-nom"><?= e($etudiant->getPrenom()) ?> <?= e($etudiant->getNom()) ?></span>

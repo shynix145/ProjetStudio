@@ -44,6 +44,7 @@ class AdminControllers
             'enAttente' => $enAttente,
             'valides' => $valides,
             'specialites' => $specialites,
+            'sansBadge' => (new CompteRepository())->findSansEtudiant(),
             'reseaux' => (new ReseauRepository())->findAllParEtudiant(),
             'competences' => (new CompetenceRepository())->findAllParEtudiant(),
             'message' => $message,
@@ -62,6 +63,57 @@ class AdminControllers
     public function masquer(): void
     {
         $this->changer(0, ' est masqué et repasse en attente.');
+    }
+
+    // POST ?url=admin-supprimer : supprime un badge et le compte qui va avec,
+    // ou un compte qui n'a pas encore de badge (champ "compte").
+    public function supprimer(): void
+    {
+        $this->verifierAdmin();
+
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !jetonValide()) {
+            $this->retour('Action refusée, recharge la page et réessaie.');
+        }
+
+        $comptes = new CompteRepository();
+        $etudiants = new EtudiantRepository();
+        $etudiantId = filter_input(INPUT_POST, 'id', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+        $compteId = filter_input(INPUT_POST, 'compte', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+
+        $etudiant = is_int($etudiantId) ? $etudiants->findById($etudiantId) : null;
+        if ($etudiant !== null) {
+            $compte = $comptes->findByEtudiantId($etudiant->getId());
+            $nom = $etudiant->getPrenom() . ' ' . $etudiant->getNom();
+        } else {
+            $compte = is_int($compteId) ? $comptes->findById($compteId) : null;
+            $nom = $compte?->getEmail() ?? '';
+        }
+
+        if ($etudiant === null && $compte === null) {
+            $this->retour('Ce profil n\'existe plus.');
+        }
+        // un admin ne se supprime pas d'ici, et ne supprime pas un autre admin
+        // (sinon on pourrait perdre l'accès à l'espace admin)
+        if ($compte !== null && $compte->estAdmin()) {
+            $this->retour($nom . ' est admin : retire d\'abord son droit admin dans phpMyAdmin.');
+        }
+
+        if ($etudiant !== null) {
+            supprimerPhoto($etudiant->getPhoto());
+            $etudiants->supprimer($etudiant->getId());
+        }
+        if ($compte !== null) {
+            $comptes->supprimer($compte->getId());
+        }
+        $this->retour($nom . ' a été supprimé.');
+    }
+
+    // Message puis retour sur la page admin (Post / Redirect / Get)
+    private function retour(string $message): never
+    {
+        $_SESSION['message_admin'] = $message;
+        header('Location: ?url=admin');
+        exit;
     }
 
     private function changer(int $valide, string $texte): void

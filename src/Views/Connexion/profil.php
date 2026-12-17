@@ -5,7 +5,7 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
 ?>
 <section class="connexion connexion--large">
     <h1 class="connexion__titre">Mon <strong class="connexion__rose">profil</strong></h1>
-    <p class="connexion__intro">Tous les champs sont obligatoires. Ce profil apparaîtra sur ton badge.</p>
+    <p class="connexion__intro">Tous les champs sont obligatoires, sauf le portfolio et le LinkedIn. Ce profil apparaîtra sur ton badge.</p>
 
     <?php if ($enregistre): ?>
         <p class="connexion__succes" role="status">Profil enregistré ! Ton badge sera visible sur le site dès qu'un admin l'aura validé.</p>
@@ -102,13 +102,13 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
         </div>
 
         <div class="formulaire__champ">
-            <label class="formulaire__label" for="portfolio_url">Lien du portfolio</label>
+            <label class="formulaire__label" for="portfolio_url">Lien du portfolio (facultatif)</label>
             <input class="formulaire__saisie" type="url" id="portfolio_url" name="portfolio_url" maxlength="255" placeholder="https://" value="<?= e($valeurs['portfolio_url']) ?>">
             <?= $erreur('portfolio_url') ?>
         </div>
 
         <div class="formulaire__champ">
-            <label class="formulaire__label" for="linkedin_url">Lien LinkedIn</label>
+            <label class="formulaire__label" for="linkedin_url">Lien LinkedIn (facultatif)</label>
             <input class="formulaire__saisie" type="url" id="linkedin_url" name="linkedin_url" maxlength="255" placeholder="https://www.linkedin.com/in/..." value="<?= e($valeurs['linkedin_url']) ?>">
             <?= $erreur('linkedin_url') ?>
         </div>
@@ -157,5 +157,15 @@ $erreur = fn(string $nom) => isset($erreurs[$nom])
     </form>
 
     <p class="connexion__lien"><a href="?url=deconnexion">Me déconnecter</a></p>
-    <p class="connexion__mention"><a href="?url=mentions-legales#droits">Supprimer mon compte, mes droits sur mes données</a></p>
+    <!-- Suppression : il faut ouvrir le bloc puis confirmer (pas de suppression en un seul clic) -->
+    <details class="suppression">
+        <summary class="suppression__ouvrir">Supprimer mon compte</summary>
+        <p class="suppression__texte">Ton compte, ton badge et ta photo seront supprimés définitivement. Cette action est irréversible.</p>
+        <form method="post" action="?url=compte-supprimer">
+            <input type="hidden" name="jeton" value="<?= e($jeton) ?>">
+            <button type="submit" class="suppression__bouton">Oui, supprimer définitivement</button>
+        </form>
+    </details>
+
+    <p class="connexion__mention"><a href="?url=mentions-legales#droits">Mes droits sur mes données</a></p>
 </section>

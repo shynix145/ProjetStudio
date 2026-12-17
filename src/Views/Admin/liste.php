@@ -20,6 +20,15 @@
                         <input type="hidden" name="id" value="<?= e($etudiant->getId()) ?>">
                         <button type="submit" class="formulaire__bouton">Valider <?= e($etudiant->getPrenom()) ?></button>
                     </form>
+                    <details class="suppression suppression--admin">
+                        <summary class="suppression__ouvrir">Supprimer</summary>
+                        <p class="suppression__texte">Supprimer définitivement le badge et le compte de <?= e($etudiant->getPrenom()) ?> ? Irréversible.</p>
+                        <form method="post" action="?url=admin-supprimer">
+                            <input type="hidden" name="jeton" value="<?= e($jeton) ?>">
+                            <input type="hidden" name="id" value="<?= e($etudiant->getId()) ?>">
+                            <button type="submit" class="suppression__bouton">Oui, supprimer</button>
+                        </form>
+                    </details>
                 </div>
             <?php endforeach; ?>
         </div>
@@ -40,7 +49,41 @@
                     <input type="hidden" name="id" value="<?= e($etudiant->getId()) ?>">
                     <button type="submit" class="favori-retirer">Masquer</button>
                 </form>
+                <details class="suppression suppression--admin">
+                    <summary class="suppression__ouvrir">Supprimer</summary>
+                    <p class="suppression__texte">Supprimer définitivement le badge et le compte de <?= e($etudiant->getPrenom()) ?> ? Irréversible.</p>
+                    <form method="post" action="?url=admin-supprimer">
+                        <input type="hidden" name="jeton" value="<?= e($jeton) ?>">
+                        <input type="hidden" name="id" value="<?= e($etudiant->getId()) ?>">
+                        <button type="submit" class="suppression__bouton">Oui, supprimer</button>
+                    </form>
+                </details>
             </li>
         <?php endforeach; ?>
     </ul>
+
+    <h2 class="admin__titre">Inscrits sans badge (<?= count($sansBadge) ?>)</h2>
+
+    <?php if ($sansBadge === []): ?>
+        <p class="admin__vide">Aucun compte sans badge.</p>
+    <?php else: ?>
+        <ul class="admin__valides">
+            <?php foreach ($sansBadge as $compte): ?>
+                <li class="admin__ligne">
+                    <span><?= e($compte->getEmail()) ?><?= $compte->estAdmin() ? ' · admin' : '' ?></span>
+                    <?php if (!$compte->estAdmin()): ?>
+                        <details class="suppression suppression--admin">
+                            <summary class="suppression__ouvrir">Supprimer</summary>
+                            <p class="suppression__texte">Supprimer définitivement le compte <?= e($compte->getEmail()) ?> ? Irréversible.</p>
+                            <form method="post" action="?url=admin-supprimer">
+                                <input type="hidden" name="jeton" value="<?= e($jeton) ?>">
+                                <input type="hidden" name="compte" value="<?= e($compte->getId()) ?>">
+                                <button type="submit" class="suppression__bouton">Oui, supprimer</button>
+                            </form>
+                        </details>
+                    <?php endif; ?>
+                </li>
+            <?php endforeach; ?>
+        </ul>
+    <?php endif; ?>
 </section>

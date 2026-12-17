@@ -49,7 +49,7 @@ function themeSombre(): bool
     return ($_COOKIE['theme'] ?? '') === 'sombre';
 }
 
-// Sépare les compétences entre le recto (3 au maximum) et le verso (le reste).
+// Sépare les compétences entre le recto (3 au maximum) et le verso.
 // Développeurs : seulement Back-end et Front-end au recto.
 function repartirCompetences(array $competences, bool $estDev): array
 {
@@ -62,11 +62,15 @@ function repartirCompetences(array $competences, bool $estDev): array
                 }
             }
         }
+        // dev : le reste des compétences au dos
+        $verso = array_values(array_filter($competences, fn($c) => !in_array($c, $recto, true)));
     } else {
+        // design / marketing : 3 compétences devant, et toutes au dos
+        // (sinon un profil avec 3 compétences ou moins n'aurait rien dans "Mes compétences")
         $recto = array_slice($competences, 0, 3);
+        $verso = $competences;
     }
 
-    $verso = array_values(array_filter($competences, fn($c) => !in_array($c, $recto, true)));
     return [$recto, $verso];
 }
 
@@ -108,4 +112,14 @@ function image(string $chemin): string
 function logoUply(): string
 {
     return 'images/logo-' . (themeSombre() ? 'blanc' : 'noir') . '.svg';
+}
+
+// Supprime la photo d'un élève sur le serveur.
+// Seulement les photos envoyées par les élèves (images/profils/), jamais les autres images du site.
+function supprimerPhoto(string $chemin): void
+{
+    $fichier = __DIR__ . '/../../public/' . $chemin;
+    if (str_starts_with($chemin, 'images/profils/') && is_file($fichier)) {
+        unlink($fichier);
+    }
 }

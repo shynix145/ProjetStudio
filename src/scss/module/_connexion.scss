@@ -172,3 +172,51 @@
         @include souleve;
     }
 }
+
+// Suppression d'un compte (page profil et espace admin).
+// <details> : il faut ouvrir le bloc puis confirmer, pas de suppression en un seul clic.
+.suppression {
+    margin: $espace-xl 0 0;
+    text-align: center;
+
+    &__ouvrir {
+        display: inline-block;
+        list-style: none;
+        color: $couleur-erreur;
+        font-size: $taille-petit;
+        font-weight: $poids-gras;
+        text-decoration: underline;
+        cursor: pointer;
+
+        &::-webkit-details-marker {
+            display: none;
+        }
+    }
+
+    &__texte {
+        margin: $espace-s 0;
+        font-size: $taille-petit;
+    }
+
+    &__bouton {
+        padding: $espace-s $espace-xl;
+        border: $bordure-fine solid $couleur-erreur;
+        border-radius: $rayon-pilule;
+        background: $couleur-erreur;
+        color: $couleur-blanc;
+        font: inherit;
+        font-size: $taille-petit;
+        font-weight: $poids-gras;
+        cursor: pointer;
+    }
+
+    // dans une ligne de l'espace admin : à droite, et prend toute la largeur une fois ouvert
+    &--admin {
+        margin: 0;
+
+        &[open] {
+            flex-basis: 100%;
+            text-align: right;
+        }
+    }
+}

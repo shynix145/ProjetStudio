@@ -109,9 +109,8 @@
     }
 }
 
-// tableau et favoris : cartes plus petites, on remonte la forme pour ne pas cacher l'âge
-.swipe--tableau .badge-forme,
-.favori-carte .badge-forme {
+// tableau : cartes plus petites, on remonte la forme pour ne pas cacher l'âge
+.swipe--tableau .badge-forme {
     translate: 50% -75%;
 }
 
@@ -227,6 +226,7 @@
     font-weight: $poids-gras;
     color: $couleur-blanc;
     background: var(--couleur);
+    margin-bottom: $espace-m; // un vrai trou entre le niveau et les logiciels
 }
 
 // Carrés noirs : une icône par compétence / logiciel (3 au recto, tous au verso)

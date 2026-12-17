@@ -87,7 +87,6 @@
 }
 
 .favori-carte {
-    position: relative; // repère de la forme de spécialité
     @include flex-column;
     padding: $espace-m $espace-l $espace-l;
     background: $couleur-blanc;

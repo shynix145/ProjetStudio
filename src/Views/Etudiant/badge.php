@@ -5,14 +5,12 @@
 $id = $etudiant->getId();
 $specialite = $specialites[$etudiant->getSpecialiteId()] ?? null;
 $titreBadge = $specialite ? ($specialite->getTitre() ?: $specialite->getNom()) : '';
-// Compétences (Webdesign, Branding...) : en étiquettes. Recto : une sélection, verso : toutes.
-$mesCompetences = $competences[$id]['competences'] ?? [];
-[$competencesRecto] = repartirCompetences(
-    $mesCompetences,
+[$competencesRecto, $competencesVerso] = repartirCompetences(
+    $competences[$id]['competences'] ?? [],
     $specialite?->getTitre() === 'DEVELOPER'
 );
-// Logiciels (Figma, Photoshop...) : en icônes. 3 au recto, tous au verso ("Mes outils").
-$mesIcones = $competences[$id]['logiciels'] ?? [];
+// Carrés noirs : logiciels puis compétences (3 au recto, tous au verso)
+$mesIcones = array_merge($competences[$id]['logiciels'] ?? [], $competences[$id]['competences'] ?? []);
 // Un carré : l'icône de la base, ou 2 lettres si pas d'icône
 $carreIcone = function ($c): string {
     $contenu = $c->getIcone()
@@ -106,11 +104,11 @@ $mesReseaux = $reseaux[$id] ?? [];
                     </div>
                 <?php endif; ?>
 
-                <?php if ($mesCompetences): ?>
+                <?php if ($competencesVerso): ?>
                     <div class="badge-bloc">
                         <h3 class="badge-bloc-titre">Mes compétences</h3>
                         <ul class="badge-competences">
-                            <?php foreach ($mesCompetences as $competence): ?>
+                            <?php foreach ($competencesVerso as $competence): ?>
                                 <li><?= e($competence->getNom()) ?></li>
                             <?php endforeach; ?>
                         </ul>

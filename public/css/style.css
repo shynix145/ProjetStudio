@@ -492,8 +492,7 @@ main {
   mask-image: url("../images/forme-coeur.svg");
 }
 
-.swipe--tableau .badge-forme,
-.favori-carte .badge-forme {
+.swipe--tableau .badge-forme {
   translate: 50% -75%;
 }
 
@@ -611,6 +610,7 @@ main {
   font-weight: 700;
   color: #fff;
   background: var(--couleur);
+  margin-bottom: 12px;
 }
 
 .badge-icones {
@@ -1759,7 +1759,6 @@ body:not(.avec-pied) {
 }
 
 .favori-carte {
-  position: relative;
   display: flex;
   flex-direction: column;
   padding: 12px 16px 16px;
@@ -2108,6 +2107,45 @@ body:not(.avec-pied) {
   transform: translateY(-4px);
 }
 
+.suppression {
+  margin: 20px 0 0;
+  text-align: center;
+}
+.suppression__ouvrir {
+  display: inline-block;
+  list-style: none;
+  color: #c62828;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.suppression__ouvrir::-webkit-details-marker {
+  display: none;
+}
+.suppression__texte {
+  margin: 8px 0;
+  font-size: 0.8rem;
+}
+.suppression__bouton {
+  padding: 8px 20px;
+  border: 1px solid #c62828;
+  border-radius: 999px;
+  background: #c62828;
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.suppression--admin {
+  margin: 0;
+}
+.suppression--admin[open] {
+  flex-basis: 100%;
+  text-align: right;
+}
+
 .admin {
   max-width: 1200px;
   margin: 0 auto;
@@ -2147,6 +2185,7 @@ body:not(.avec-pied) {
 }
 .admin__ligne {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 12px;

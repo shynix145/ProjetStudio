@@ -141,4 +141,21 @@ class EtudiantRepository
         $query->bindValue(':id', $id, PDO::PARAM_INT);
         $query->execute();
     }
+
+    // Supprime le badge et ses compétences.
+    // Les réseaux partent avec (ON DELETE CASCADE) ; compte.etudiant_id repasse à NULL (ON DELETE SET NULL).
+    public function supprimer(int $id): void
+    {
+        $this->pdo->beginTransaction();
+
+        $query = $this->pdo->prepare('DELETE FROM etudiant_competence WHERE etudiant_id = :id');
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
+
+        $query = $this->pdo->prepare('DELETE FROM etudiant WHERE id = :id');
+        $query->bindValue(':id', $id, PDO::PARAM_INT);
+        $query->execute();
+
+        $this->pdo->commit();
+    }
 }
