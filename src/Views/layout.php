@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <?php if (!empty($sansEntete)): ?>
+        <!-- accueil : la barre de Safari iPhone prend la couleur du haut du dégradé -->
+        <meta name="theme-color" content="#e02a88">
+    <?php endif; ?>
     <title>Adopte un étudiant | <?= e($titre ?? '') ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

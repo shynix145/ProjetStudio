@@ -5,6 +5,24 @@ Il est complété à chaque nouvelle demande (le plus récent en haut). Le `READ
 
 ---
 
+## 17/12/2026 : logo sur les 2 écrans d'accueil du téléphone
+
+1. **Vue** (`home.php`) : le même logo blanc est ajouté au-dessus de « Bienvenue sur Uply ! ».
+2. **CSS** (`_home.scss`) : on retire le `display: none` du logo mobile. Hauteur `$taille-logo-mobile` (4rem) sur téléphone, `$taille-logo` (6rem) à partir de 768px.
+
+**Vérifié** à 375px (écran de bienvenue et écran de choix) et sur PC.
+
+---
+
+## 17/12/2026 : bande blanche de Safari iPhone sur l'accueil
+
+**Problème** : l'écran dégradé fait `100svh` (hauteur quand les barres de Safari sont affichées). En dessous, Safari montrait le fond de la page, blanc.
+
+1. **CSS** (`_home.scss`) : `body:not(.avec-pied)` (la page sans header, donc l'accueil) a le fond bleu de fin de dégradé.
+2. **HTML** (`layout.php`) : `<meta name="theme-color">` rose sur l'accueil, pour la barre du haut de Safari.
+
+---
+
 ## 16/12/2026 : étoile et cœur sur les cartes
 
 **Demande** : la forme du Figma selon la spécialité (cœur = développement, étoile = créa).

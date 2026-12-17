@@ -1,6 +1,7 @@
 <section class="home">
     <!-- Écran 1 : bienvenue (mobile seulement) -->
     <div class="home__ecran home__ecran--bienvenue">
+        <p class="home__logo"><img src="images/logo-blanc.svg" alt="UPLY"></p>
         <h1 class="home__titre">Bienvenue sur Uply !</h1>
         <p class="home__texte">Recrutez vos prochains talents en quelques minutes.</p>
         <div class="home__boutons">
