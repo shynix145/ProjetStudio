@@ -13,8 +13,8 @@ body {
 }
 
 .badge-1 {
-  --couleur: #e02a88;
-  --teinte: rgba(224, 42, 136, 0.25);
+  --couleur: #50b9a8;
+  --teinte: rgba(80, 185, 168, 0.25);
 }
 
 .badge-2 {
@@ -23,8 +23,8 @@ body {
 }
 
 .badge-3 {
-  --couleur: #50b9a8;
-  --teinte: rgba(80, 185, 168, 0.25);
+  --couleur: #e02a88;
+  --teinte: rgba(224, 42, 136, 0.25);
 }
 
 [data-theme=sombre] {

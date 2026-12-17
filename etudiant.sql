@@ -83,7 +83,7 @@ CREATE TABLE compte (
 );
 
 INSERT INTO specialite (nom, titre) VALUES
-('Création/Design/Marketing Digital', 'DESIGNER'),
+('Marketing Digital', 'MARKETING'),
 ('Développement Web', 'DEVELOPER'),
 ('Création/Design', 'DESIGNER');
 
@@ -112,9 +112,9 @@ INSERT INTO competence (nom, type, icone) VALUES
 ('InDesign','logiciel', 'images/icones/indesign.svg');
 
 -- choix proposés dans le formulaire de profil (specialite_id, competence_id)
--- 1 = Création/Design/Marketing, 3 = Création/Design, 2 = Développement
+-- 1 = Marketing Digital, 2 = Développement Web, 3 = Création/Design
 INSERT INTO specialite_competence (specialite_id, competence_id) VALUES
-(1, 1), (1, 2), (1, 3), (1, 4), (1, 17), (1, 18), (1, 9), (1, 10), (1, 11),
+(1, 9), (1, 10), (1, 11), (1, 3), (1, 4),
 (3, 1), (3, 2), (3, 3), (3, 4), (3, 17), (3, 18), (3, 11),
 (2, 5), (2, 6), (2, 7), (2, 8), (2, 12), (2, 13), (2, 14), (2, 15), (2, 16);
 

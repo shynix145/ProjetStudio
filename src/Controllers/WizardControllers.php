@@ -181,12 +181,12 @@ class WizardControllers
         $niveau = $this->lire('niveau', $this->niveaux);
 
         // Domaine choisi -> id des spécialités en base (table specialite) :
-        // 1 = Création/Design/Marketing, 2 = Développement, 3 = Création/Design
+        // 1 = Marketing Digital, 2 = Développement Web, 3 = Création/Design
         $specialites = [1];
         if ($domaine === 'dev') {
             $specialites = [2];
         } elseif ($domaine === 'creation') {
-            $specialites = [1, 3];
+            $specialites = [3];
         }
 
         // Contrats acceptés ("alternance" doit aussi trouver "stage et alternance")

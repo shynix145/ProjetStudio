@@ -26,9 +26,9 @@ $sombre-lueur: 0 0 40px rgba(255, 255, 255, 0.16);
 // Couleur du badge selon l'id de la spécialité en base
 // 1 = Création / Design / Marketing, 2 = Développement web, 3 = Général (provisoire)
 $couleurs-specialite: (
-    1: $couleur-rose,
-    2: $couleur-bleu,
-    3: $couleur-turquoise,
+    1: $couleur-turquoise, // Marketing Digital
+    2: $couleur-bleu,      // Développement Web
+    3: $couleur-rose,      // Création/Design
 );
 $opacite-teinte: 0.25;
 
