@@ -2,6 +2,13 @@
 
 // Page d'accueil (BEM) : .home > .home__ecran > titre, texte, boutons
 // Chaque écran a son propre dégradé rose -> bleu (comme dans la maquette)
+
+// Page sans header (= l'accueil) : le fond de la page prend la fin du dégradé.
+// Sur iPhone, Safari montre ce fond sous la barre du bas : plus de bande blanche.
+body:not(.avec-pied) {
+    background: $couleur-bleu;
+}
+
 .home {
     position: relative;
     color: $couleur-blanc;
@@ -55,18 +62,17 @@
     }
 
     &__logo {
-        display: none;
         margin: 0 0 $espace-s;
         padding: 0 $espace-l $espace-m;
         border-bottom: $bordure-fine solid $couleur-blanc;
 
         img {
             display: block;
-            height: $taille-logo;
-        }
+            height: $taille-logo-mobile;
 
-        @include pc {
-            display: inline-block;
+            @include pc {
+                height: $taille-logo;
+            }
         }
     }
 

@@ -784,6 +784,10 @@ main {
     animation-duration: 0.01s;
   }
 }
+body:not(.avec-pied) {
+  background: #1c4e6d;
+}
+
 .home {
   position: relative;
   color: #fff;
@@ -828,18 +832,17 @@ main {
   display: none;
 }
 .home__logo {
-  display: none;
   margin: 0 0 8px;
   padding: 0 16px 12px;
   border-bottom: 1px solid #fff;
 }
 .home__logo img {
   display: block;
-  height: 6rem;
+  height: 4rem;
 }
 @media (min-width: 768px) {
-  .home__logo {
-    display: inline-block;
+  .home__logo img {
+    height: 6rem;
   }
 }
 .home__titre {
